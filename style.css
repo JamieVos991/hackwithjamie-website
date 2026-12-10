@@ -122,12 +122,13 @@ kbd {
   border-radius: var(--radius-pill);
 }
 .switch a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 36px;
-  padding: 0 var(--space-2xs);
+  /* De regel wordt bijgesneden tot hoofdletterhoogte (10px), met 13px erboven en eronder:
+     zo staan de zichtbare letters precies in het midden van de 36px hoge knop. */
+  display: block;
+  padding: 13px var(--space-2xs);
   font-size: var(--text-sm);
+  line-height: 1;
+  text-box: trim-both cap alphabetic;
   text-align: center;
   white-space: nowrap;
   font-weight: 500;
