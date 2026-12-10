@@ -54,7 +54,8 @@
     3. data-date="JJJJ-MM-DD" en de datum in <time>
     4. de titel en de vakken: In het kort, Kernpunten, Begrippen
        (een vak dat je niet nodig hebt, haal je weg van <section> tot </section>)
-    5. de tags onderaan (haal "voorbeeld" weg)
+    5. optioneel labels om op te zoeken: <ul class="tags"><li class="chip">sql</li></ul> onder de panels
+  Zolang het vak "Voorbeeldvak" heet, telt de samenvatting niet mee.
   De volgorde, de groepen per vak, de lijst links en de teller regelt de pagina zelf.
 -->
 
@@ -97,14 +98,16 @@
             <pre class="log"><code>SELECT naam FROM studenten WHERE klas = 'CS1';</code></pre>
           </section>
         </div>
-
-        <ul class="tags">
-          <li class="chip chip--example">voorbeeld</li>
-        </ul>
       </article>
 
     </div>
   </main>
+
+  <button class="to-top" id="to-top" type="button" aria-label="Naar boven" hidden>
+    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+      <path d="M10 15V5M5 10l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
 </div>
 
 <script>
@@ -135,8 +138,8 @@
     if (v) v.textContent = vakOf(a);
   });
 
-  // Een samenvatting met het label "voorbeeld" telt niet mee.
-  const isExample = (a) => [...a.querySelectorAll('.chip')].some((c) => c.textContent.trim().toLowerCase() === 'voorbeeld');
+  // De samenvatting van het vak "Voorbeeldvak" is het voorbeeld en telt niet mee.
+  const isExample = (a) => vakOf(a).toLowerCase() === 'voorbeeldvak';
   const real = ordered.filter((a) => !isExample(a)).length;
   countEl.textContent = real;
   countLabel.textContent = real === 1 ? 'samenvatting' : 'samenvattingen';
@@ -229,6 +232,18 @@
     const box = e.target.closest('.days');
     if (!(box && box.scrollHeight > box.clientHeight)) e.preventDefault();
   }, { passive: false });
+
+  // Naar-boven-knop, alleen op smalle schermen en pas als je een stuk naar beneden bent.
+  const toTop = document.getElementById('to-top');
+  toTop.hidden = false;
+  const syncTop = () => toTop.classList.toggle('is-off', !(narrow.matches && scrollY > innerHeight));
+  addEventListener('scroll', syncTop, { passive: true });
+  narrow.addEventListener('change', syncTop);
+  syncTop();
+  toTop.addEventListener('click', () => {
+    scrollTo({ top: 0 });
+    document.querySelector('.switch a').focus({ preventScroll: true });
+  });
 
   // Op smalle schermen is de lijst een uitklapmenu.
   const sync = () => { days.open = !narrow.matches; };

@@ -579,6 +579,12 @@
 
     </div>
   </main>
+
+  <button class="to-top" id="to-top" type="button" aria-label="Naar boven" hidden>
+    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+      <path d="M10 15V5M5 10l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
 </div>
 
 <script>
@@ -736,6 +742,18 @@
     const canScroll = box && box.scrollHeight > box.clientHeight;
     if (!canScroll) e.preventDefault();
   }, { passive: false });
+
+  // Naar-boven-knop, alleen op smalle schermen en pas als je een stuk naar beneden bent.
+  const toTop = document.getElementById('to-top');
+  toTop.hidden = false;
+  const syncTop = () => toTop.classList.toggle('is-off', !(narrow.matches && scrollY > innerHeight));
+  addEventListener('scroll', syncTop, { passive: true });
+  narrow.addEventListener('change', syncTop);
+  syncTop();
+  toTop.addEventListener('click', () => {
+    scrollTo({ top: 0 });
+    document.querySelector('.switch a').focus({ preventScroll: true });
+  });
 
   // Op smalle schermen is de lijst een uitklapmenu.
   const sync = () => { days.open = !narrow.matches; };

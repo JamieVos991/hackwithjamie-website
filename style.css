@@ -2,6 +2,7 @@
  * nav: aside with every day on one spine, a menu under 60rem · signature: the day spine, newest first, the open day marked in amber · states: empty, filtered-empty, full · console: graphite
  * axes: dark/grotesk-sans/chromatic-amber · posture: restrained · contrast: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V4 · weakest: P, a logbook is a known form; gave each day one large date in the measured face so the record itself is the page */
+/* Hallmark · waive 24b · .switch a padding 13px around a 10px cap-trimmed line · centres the page buttons optically in a 36px box */
 @import url("./tokens.css");
 @import url("./base.css");
 
@@ -175,13 +176,15 @@ kbd {
 
 .panels {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--rule-hair);
   background: var(--color-rule);
   border: var(--rule-hair) solid var(--color-rule);
   border-radius: var(--radius-card);
   overflow: hidden;
 }
-.panels > section { padding: var(--space-lg); background: var(--color-paper-2); color: var(--color-ink-2); }
+.panels > section { min-width: 0; padding: var(--space-lg); background: var(--color-paper-2); color: var(--color-ink-2); overflow-wrap: break-word; }
+@media (max-width: 40rem) { .panels > section { padding: var(--space-md); } }
 .panels h3 { margin-bottom: var(--space-xs); font-family: var(--font-body); font-size: var(--text-sm); font-weight: 500; letter-spacing: 0; color: var(--color-muted); }
 .panels p, .panels li { color: var(--color-ink-2); }
 .panels ul { margin: 0; padding-inline-start: 1.1em; display: grid; gap: var(--space-2xs); }
@@ -215,6 +218,30 @@ pre.log {
 .chip--example { background: var(--color-accent-soft); }
 
 .day[hidden] { display: none; }
+
+/* ---------- naar boven (alleen telefoon) ---------- */
+.to-top {
+  position: fixed;
+  right: var(--gutter);
+  bottom: calc(var(--space-lg) + env(safe-area-inset-bottom, 0px));
+  z-index: var(--z-sticky);
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  color: var(--color-ink);
+  background: var(--color-paper-2);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out), visibility var(--dur-short), background-color var(--dur-short) var(--ease-out);
+}
+.to-top.is-off { opacity: 0; visibility: hidden; transform: translateY(8px); }
+.to-top:hover { background: var(--color-rule); }
+.to-top:active { transform: translateY(1px); }
+.to-top:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+@media (min-width: 60.001rem) { .to-top { display: none; } }
 
 /* ---------- narrow: the aside becomes a menu ---------- */
 @media (max-width: 60rem) {
