@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Logboek</title>
+  <meta name="description" content="Mijn logboek: elke dag van mijn opleiding, wat ik deed en wat ik leerde.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+
+  <aside class="aside" aria-label="Alle dagen">
+    <div class="who">
+      <h1>Logboek</h1>
+      <!-- Vul hier je opleiding of stageplek in -->
+      <p>Jamie Vos<br>Opleiding, school of stageplek</p>
+    </div>
+
+    <p class="count"><span class="measured" id="count">1</span> <span id="count-label">dag gelogd</span></p>
+
+    <div class="search">
+      <label for="q">Zoek in je dagen</label>
+      <input id="q" type="search" placeholder="bijv. git, presentatie" autocomplete="off">
+    </div>
+
+    <details class="days" id="days" open>
+      <summary>Alle dagen</summary>
+      <nav id="day-nav" aria-label="Dagen">
+        <!-- Deze lijst wordt automatisch gemaakt uit de dagen hiernaast -->
+      </nav>
+      <p class="none" id="none" hidden>Geen dagen gevonden.</p>
+    </details>
+
+    <p class="keys"><kbd>j</kbd> <kbd>k</kbd> vorige en volgende dag, <kbd>/</kbd> zoeken</p>
+  </aside>
+
+  <main class="main" id="main">
+    <div class="entries" id="entries">
+
+<!--
+  NIEUWE DAG TOEVOEGEN
+  Kopieer het hele <article> hieronder en plak het erboven of eronder.
+  Pas dan aan:
+    1. id="d-JJJJ-MM-DD" en data-date="JJJJ-MM-DD"  (de datum van die dag)
+    2. de tijden, de titel en de tekst
+    3. de tags onderaan (haal "leeg" weg zodra je de dag invult; lege dagen tellen niet mee)
+  De volgorde, het dagnummer, de week en de lijst links regelt de pagina zelf.
+-->
+
+      <article class="day" id="d-2026-12-23" data-date="2026-12-23">
+        <p class="day__meta">
+          <span class="day__num">Dag</span>
+          <span class="measured">09:00 tot 17:00</span>
+        </p>
+        <time class="day__date" datetime="2026-12-23">2026-12-23</time>
+        <h2>Nog in te vullen</h2>
+
+        <div class="panels">
+          <section>
+            <h3>Wat ik deed</h3>
+            <p>Nog in te vullen.</p>
+          </section>
+          <section>
+            <h3>Wat ik leerde</h3>
+            <ul>
+              <li>Nog in te vullen.</li>
+            </ul>
+          </section>
+          <section>
+            <h3>Wat ik meeneem naar morgen</h3>
+            <p>Nog in te vullen.</p>
+          </section>
+        </div>
+
+        <ul class="tags">
+          <li class="chip chip--example">leeg</li>
+        </ul>
+      </article>
+
+      <article class="day" id="d-2026-12-22" data-date="2026-12-22">
+        <p class="day__meta">
+          <span class="day__num">Dag</span>
+          <span class="measured">09:00 tot 17:00</span>
+        </p>
+        <time class="day__date" datetime="2026-12-22">2026-12-22</time>
+        <h2>Nog in te vullen</h2>
+
+        <div class="panels">
+          <section>
+            <h3>Wat ik deed</h3>
+            <p>Nog in te vullen.</p>
+          </section>
+          <section>
+            <h3>Wat ik leerde</h3>
+            <ul>
+              <li>Nog in te vullen.</li>
+            </ul>
+          </section>
+          <section>
+            <h3>Wat ik meeneem naar morgen</h3>
+            <p>Nog in te vullen.</p>
+          </section>
+        </div>
+
+        <ul class="tags">
+          <li class="chip chip--example">leeg</li>
+        </ul>
+      </article>
+
+      <article class="day" id="d-2026-12-21" data-date="2026-12-21">
+        <p class="day__meta">
+          <span class="day__num">Dag</span>
+          <span class="measured">09:00 tot 17:00</span>
+        </p>
+        <time class="day__date" datetime="2026-12-21">2026-12-21</time>
+        <h2>Nog in te vullen</h2>
+
+        <div class="panels">
+          <section>
+            <h3>Wat ik deed</h3>
+            <p>Nog in te vullen.</p>
+          </section>
+          <section>
+            <h3>Wat ik leerde</h3>
+            <ul>
+              <li>Nog in te vullen.</li>
+            </ul>
+          </section>
+          <section>
+            <h3>Wat ik meeneem naar morgen</h3>
+            <p>Nog in te vullen.</p>
+          </section>
+        </div>
+
+        <ul class="tags">
+          <li class="chip chip--example">leeg</li>
+        </ul>
+      </article>
+
+      <article class="day" id="d-2026-12-18" data-date="2026-12-18">
+        <p class="day__meta">
+          <span class="day__num">Dag</span>
+          <span class="measured">09:00 tot 17:00</span>
+        </p>
+        <time class="day__date" datetime="2026-12-18">2026-12-18</time>
+        <h2>Nog in te vullen</h2>
+
+        <div class="panels">
+          <section>
+            <h3>Wat ik deed</h3>
+            <p>Nog in te vullen.</p>
+          </section>
+          <section>
+            <h3>Wat ik leerde</h3>
+            <ul>
+              <li>Nog in te vullen.</li>
+            </ul>
+          </section>
+          <section>
+            <h3>Wat ik meeneem naar morgen</h3>
+            <p>Nog in te vullen.</p>
+          </section>
+        </div>
+
+        <ul class="tags">
+          <li class="chip chip--example">leeg</li>
+        </ul>
+      </article>
+
+      <article class="day" id="d-2026-12-17" data-date="2026-12-17">
+        <p class="day__meta">
+          <span class="day__num">Dag</span>
+          <span class="measured">09:00 tot 17:00</span>
+        </p>
+        <time class="day__date" datetime="2026-12-17">2026-12-17</time>
+        <h2>Nog in te vullen</h2>
+
+        <div class="panels">
+          <section>
+            <h3>Wat ik deed</h3>
+            <p>Nog in te vullen.</p>
+          </section>
+          <section>
+            <h3>Wat ik leerde</h3>
+            <ul>
+              <li>Nog in te vullen.</li>
+            </ul>
+          </section>
+          <section>
+            <h3>Wat ik meeneem naar morgen</h3>
+            <p>Nog in te vullen.</p>
+          </section>
+        </div>
+
+        <ul class="tags">
+          <li class="chip chip--example">leeg</li>
+        </ul>
+      </article>
+
+      <article class="day" id="d-2026-12-16" data-date="2026-12-16">
+        <p class="day__meta">
+          <span class="day__num">Dag</span>
+          <span class="measured">09:00 tot 17:00</span>
+        </p>
+        <time class="day__date" datetime="2026-12-16">2026-12-16</time>
+        <h2>Nog in te vullen</h2>
+
+        <div class="panels">
+          <section>
+            <h3>Wat ik deed</h3>
+            <p>Nog in te vullen.</p>
+          </section>
+          <section>
+            <h3>Wat ik leerde</h3>
+            <ul>
+              <li>Nog in te vullen.</li>
+            </ul>
+          </section>
+          <section>
+            <h3>Wat ik meeneem naar morgen</h3>
+            <p>Nog in te vullen.</p>
+          </section>
+        </div>
+
+        <ul class="tags">
+          <li class="chip chip--example">leeg</li>
+        </ul>
+      </article>
+
+      <article class="day" id="d-2026-12-15" data-date="2026-12-15">
+        <p class="day__meta">
+          <span class="day__num">Dag</span>
+          <span class="measured">09:00 tot 17:00</span>
+        </p>
+        <time class="day__date" datetime="2026-12-15">2026-12-15</time>
+        <h2>Nog in te vullen</h2>
+
+        <div class="panels">
+          <section>
+            <h3>Wat ik deed</h3>
+            <p>Nog in te vullen.</p>
+          </section>
+          <section>
+            <h3>Wat ik leerde</h3>
+            <ul>
+              <li>Nog in te vullen.</li>
+            </ul>
+          </section>
+          <section>
+            <h3>Wat ik meeneem naar morgen</h3>
+            <p>Nog in te vullen.</p>
+          </section>
+        </div>
+
+        <ul class="tags">
+          <li class="chip chip--example">leeg</li>
+        </ul>
+      </article>
+
+      <article class="day" id="d-2026-12-14" data-date="2026-12-14">
+        <p class="day__meta">
+          <span class="day__num">Dag</span>
+          <span class="measured">09:00 tot 17:00</span>
+        </p>
+        <time class="day__date" datetime="2026-12-14">2026-12-14</time>
+        <h2>Nog in te vullen</h2>
+
+        <div class="panels">
+          <section>
+            <h3>Wat ik deed</h3>
+            <p>Nog in te vullen.</p>
+          </section>
+          <section>
+            <h3>Wat ik leerde</h3>
+            <ul>
+              <li>Nog in te vullen.</li>
+            </ul>
+          </section>
+          <section>
+            <h3>Wat ik meeneem naar morgen</h3>
+            <p>Nog in te vullen.</p>
+          </section>
+        </div>
+
+        <ul class="tags">
+          <li class="chip chip--example">leeg</li>
+        </ul>
+      </article>
+
+      <article class="day" id="d-2026-12-11" data-date="2026-12-11">
+        <p class="day__meta">
+          <span class="day__num">Dag</span>
+          <span class="measured">09:00 tot 17:00</span>
+        </p>
+        <time class="day__date" datetime="2026-12-11">2026-12-11</time>
+        <h2>Nog in te vullen</h2>
+
+        <div class="panels">
+          <section>
+            <h3>Wat ik deed</h3>
+            <p>Nog in te vullen.</p>
+          </section>
+          <section>
+            <h3>Wat ik leerde</h3>
+            <ul>
+              <li>Nog in te vullen.</li>
+            </ul>
+          </section>
+          <section>
+            <h3>Wat ik meeneem naar morgen</h3>
+            <p>Nog in te vullen.</p>
+          </section>
+        </div>
+
+        <ul class="tags">
+          <li class="chip chip--example">leeg</li>
+        </ul>
+      </article>
+
+      <article class="day" id="d-2026-12-10" data-date="2026-12-10">
+        <p class="day__meta">
+          <span class="day__num">Dag 1</span>
+          <span class="measured">09:00 tot 17:00</span>
+        </p>
+        <time class="day__date" datetime="2026-12-10">2026-12-10</time>
+        <h2>Zo ziet een dag in je logboek eruit</h2>
+
+        <div class="panels">
+          <section>
+            <h3>Wat ik deed</h3>
+            <p>Schrijf hier in een paar zinnen wat je vandaag hebt gedaan: welke lessen of opdrachten, met wie je hebt samengewerkt en waar je de meeste tijd aan kwijt was.</p>
+          </section>
+          <section>
+            <h3>Wat ik leerde</h3>
+            <ul>
+              <li>Een nieuw begrip, commando of hulpmiddel, met één regel uitleg.</li>
+              <li>Iets over hoe je opleiding, je team of het bedrijf werkt.</li>
+              <li>Een fout die je maakte en hoe je hem hebt opgelost.</li>
+            </ul>
+            <pre class="log"><code>$ git commit -m "eerste dag in mijn logboek"</code></pre>
+          </section>
+          <section>
+            <h3>Wat ik meeneem naar morgen</h3>
+            <p>Een vraag die nog openstaat, iets wat je wilt uitproberen, of wat je de volgende keer anders doet.</p>
+          </section>
+        </div>
+
+        <ul class="tags">
+          <li class="chip chip--example">voorbeeld</li>
+        </ul>
+      </article>
+
+    </div>
+  </main>
+</div>
+
+<script>
+(() => {
+  const entries = document.getElementById('entries');
+  const nav = document.getElementById('day-nav');
+  const days = document.getElementById('days');
+  const q = document.getElementById('q');
+  const none = document.getElementById('none');
+  const countEl = document.getElementById('count');
+  const countLabel = document.getElementById('count-label');
+
+  const fmtDate = new Intl.DateTimeFormat('nl-NL', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  const fmtShort = new Intl.DateTimeFormat('nl-NL', { day: 'numeric', month: 'short' });
+  const parse = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+
+  const isoWeek = (date) => {
+    const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+    const day = d.getUTCDay() || 7;
+    d.setUTCDate(d.getUTCDate() + 4 - day);
+    const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+    return { year: d.getUTCFullYear(), week: Math.ceil(((d - yearStart) / 86400000 + 1) / 7) };
+  };
+
+  // Oudste dag is dag 1 en staat bovenaan; naar beneden scrollen gaat naar de volgende dag.
+  const articles = [...entries.querySelectorAll('article.day[data-date]')]
+    .sort((a, b) => a.dataset.date.localeCompare(b.dataset.date));
+
+  articles.forEach((a, i) => {
+    const date = parse(a.dataset.date);
+    a.dataset.n = i + 1;
+    const num = a.querySelector('.day__num');
+    if (num) num.textContent = 'Dag ' + (i + 1);
+    const t = a.querySelector('.day__date');
+    if (t) t.textContent = fmtDate.format(date);
+  });
+
+  const ordered = articles;
+  ordered.forEach((a) => entries.appendChild(a));
+
+  // Een dag met het label "leeg" is nog niet ingevuld en telt niet mee.
+  const isEmpty = (a) => [...a.querySelectorAll('.chip')].some((c) => c.textContent.trim().toLowerCase() === 'leeg');
+  const filled = articles.filter((a) => !isEmpty(a)).length;
+  countEl.textContent = filled;
+  countLabel.textContent = filled === 1 ? 'dag gelogd' : 'dagen gelogd';
+
+  // Lijst links, gegroepeerd per week.
+  const links = new Map();
+  let currentKey = null, list = null;
+  ordered.forEach((a) => {
+    const date = parse(a.dataset.date);
+    const { year, week } = isoWeek(date);
+    const key = year + '-' + week;
+    if (key !== currentKey) {
+      currentKey = key;
+      const group = document.createElement('div');
+      group.className = 'week';
+      group.dataset.week = key;
+      const h = document.createElement('h2');
+      h.textContent = 'Week ' + week + (year !== new Date().getFullYear() ? ', ' + year : '');
+      list = document.createElement('ol');
+      list.className = 'spine';
+      group.append(h, list);
+      nav.appendChild(group);
+    }
+    const li = document.createElement('li');
+    const link = document.createElement('a');
+    link.href = '#' + a.id;
+    const d = document.createElement('span');
+    d.className = 'measured';
+    d.textContent = fmtShort.format(date).replace('.', '');
+    const title = document.createElement('span');
+    title.className = 't';
+    title.textContent = (a.querySelector('h2')?.textContent || 'Dag ' + a.dataset.n).trim();
+    if (isEmpty(a)) link.classList.add('is-empty');
+    link.append(d, title);
+    li.appendChild(link);
+    list.appendChild(li);
+    links.set(a, link);
+  });
+
+  if (!articles.length) {
+    entries.innerHTML = '<p class="none">Nog geen dagen. Kopieer het voorbeeld uit de uitleg bovenin index.html om je eerste dag toe te voegen.</p>';
+  }
+
+  // Huidige dag markeren in de lijst.
+  const setCurrent = (a) => {
+    links.forEach((l, art) => l.setAttribute('aria-current', art === a ? 'true' : 'false'));
+  };
+  const visible = () => ordered.filter((a) => !a.hidden);
+  // De huidige dag is de laatste dag waarvan de bovenkant boven de leeslijn staat.
+  let ticking = false;
+  const track = () => {
+    ticking = false;
+    const line = innerHeight * 0.3;
+    const list = visible();
+    let cur = list[0];
+    for (const a of list) { if (a.getBoundingClientRect().top <= line) cur = a; else break; }
+    if (cur) setCurrent(cur);
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(track); } }, { passive: true });
+  const fromHash = articles.find((a) => '#' + a.id === location.hash);
+  const now = new Date();
+  const todayIso = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, '0'), String(now.getDate()).padStart(2, '0')].join('-');
+  const today = [...ordered].reverse().find((a) => a.dataset.date <= todayIso) || ordered[0];
+  const start = fromHash || today;
+  setCurrent(start);
+  if (!fromHash && start && start !== ordered[0]) {
+    history.scrollRestoration = 'manual';
+    const jump = () => {
+      start.scrollIntoView({ block: 'start', behavior: 'instant' });
+      const link = links.get(start);
+      if (days.open) link.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    };
+    if (document.readyState === 'complete') jump(); else addEventListener('load', jump, { once: true });
+  }
+
+  // Zoeken.
+  q.addEventListener('input', () => {
+    const term = q.value.trim().toLowerCase();
+    let shown = 0;
+    ordered.forEach((a) => {
+      const match = !term || a.textContent.toLowerCase().includes(term);
+      a.hidden = !match;
+      links.get(a).parentElement.hidden = !match;
+      if (match) shown++;
+    });
+    nav.querySelectorAll('.week').forEach((g) => {
+      g.hidden = !g.querySelector('li:not([hidden])');
+    });
+    none.hidden = shown > 0;
+  });
+
+  // Toetsen: j = volgende dag, k = vorige dag, / = zoeken.
+  document.addEventListener('keydown', (e) => {
+    if ((e.target instanceof Element && e.target.closest('input, textarea')) || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === '/') { e.preventDefault(); q.focus(); return; }
+    if (e.key !== 'j' && e.key !== 'k') return;
+    const list = visible();
+    const cur = list.findIndex((a) => links.get(a).getAttribute('aria-current') === 'true');
+    const next = list[Math.max(0, Math.min(list.length - 1, cur + (e.key === 'j' ? 1 : -1)))];
+    if (next) {
+      next.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      history.replaceState(null, '', '#' + next.id);
+      setCurrent(next);
+    }
+  });
+
+  const narrow = matchMedia('(max-width: 60rem)');
+  // Scrollen boven de zijbalk blijft in de zijbalk, ook als de lijst niet hoeft te scrollen.
+  const aside = document.querySelector('.aside');
+  aside.addEventListener('wheel', (e) => {
+    if (narrow.matches) return;
+    const box = e.target.closest('.days');
+    const canScroll = box && box.scrollHeight > box.clientHeight;
+    if (!canScroll) e.preventDefault();
+  }, { passive: false });
+
+  // Op smalle schermen is de lijst een uitklapmenu.
+  const sync = () => { days.open = !narrow.matches; };
+  sync();
+  narrow.addEventListener('change', sync);
+  nav.addEventListener('click', (e) => { if (e.target.closest('a') && narrow.matches) days.open = false; });
+  days.querySelector('summary').textContent = 'Alle dagen (' + articles.length + ')';
+})();
+</script>
+</body>
+</html>
