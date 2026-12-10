@@ -15,8 +15,10 @@
 
   <aside class="aside" aria-label="Alle dagen">
     <nav class="switch" aria-label="Pagina's">
-      <a href="index.html" aria-current="page">Logboek</a>
+      <a href="./" aria-current="page">Logboek</a>
       <a href="samenvattingen.html">Samenvattingen</a>
+      <a href="links.html">Links</a>
+      <a href="hacks.html">Hacks</a>
     </nav>
 
     <div class="who">
@@ -43,6 +45,11 @@
   </aside>
 
   <main class="main" id="main">
+    <div class="no-results" id="no-results" role="status" hidden>
+      <h2>Niets gevonden</h2>
+      <p>Er staat nergens <strong id="no-results-term"></strong>. Probeer een ander of korter woord.</p>
+      <button type="button" class="btn" id="clear-search">Zoekopdracht wissen</button>
+    </div>
     <div class="entries" id="entries">
 
 <!--
@@ -701,6 +708,30 @@
     if (document.readyState === 'complete') jump(); else addEventListener('load', jump, { once: true });
   }
 
+  // Zoekwoorden markeren in de content en in de lijst (zonder de tekst zelf aan te passen).
+  const canMark = 'highlights' in CSS && typeof Highlight === 'function';
+  const mark = (term) => {
+    if (!canMark) return;
+    CSS.highlights.delete('zoek');
+    if (!term) return;
+    const ranges = [];
+    for (const root of [entries, nav]) {
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+        acceptNode: (n) => n.parentElement.closest('[hidden]') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT,
+      });
+      for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+        const text = n.textContent.toLowerCase();
+        for (let i = text.indexOf(term); i !== -1; i = text.indexOf(term, i + term.length)) {
+          const r = new Range();
+          r.setStart(n, i);
+          r.setEnd(n, i + term.length);
+          ranges.push(r);
+        }
+      }
+    }
+    if (ranges.length) CSS.highlights.set('zoek', new Highlight(...ranges));
+  };
+
   // Zoeken.
   q.addEventListener('input', () => {
     const term = q.value.trim().toLowerCase();
@@ -715,6 +746,19 @@
       g.hidden = !g.querySelector('li:not([hidden])');
     });
     none.hidden = shown > 0;
+    noResults.hidden = shown > 0 || !term;
+    setSummary(shown, term);
+    noResultsTerm.textContent = '“' + q.value.trim() + '”';
+    mark(term);
+  });
+
+  // Knop in de melding: zoekopdracht wissen en terug naar het zoekveld.
+  const noResults = document.getElementById('no-results');
+  const noResultsTerm = document.getElementById('no-results-term');
+  document.getElementById('clear-search').addEventListener('click', () => {
+    q.value = '';
+    q.dispatchEvent(new Event('input'));
+    q.focus();
   });
 
   // Toetsen: k = volgende dag, j = vorige dag, / = zoeken.
@@ -759,7 +803,13 @@
   sync();
   narrow.addEventListener('change', sync);
   nav.addEventListener('click', (e) => { if (e.target.closest('a') && narrow.matches) days.open = false; });
-  days.querySelector('summary').textContent = 'Alle dagen (' + articles.length + ')';
+  // Label van het menu: het totaal, of tijdens het zoeken hoeveel er gevonden zijn.
+  const setSummary = (shown, term) => {
+    days.querySelector('summary').textContent = term
+      ? 'Gevonden (' + shown + ' van ' + articles.length + ')'
+      : 'Alle dagen (' + articles.length + ')';
+  };
+  setSummary(articles.length, '');
 })();
 </script>
 </body>

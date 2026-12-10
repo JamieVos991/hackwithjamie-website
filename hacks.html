@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hacks</title>
+  <meta name="description" content="Mijn hacks: handige trucs en oplossingen, per categorie.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+
+  <aside class="aside" aria-label="Alle hacks">
+    <nav class="switch" aria-label="Pagina's">
+      <a href="./">Logboek</a>
+      <a href="samenvattingen.html">Samenvattingen</a>
+      <a href="links.html">Links</a>
+      <a href="hacks.html" aria-current="page">Hacks</a>
+    </nav>
+
+    <div class="who">
+      <h1>Hacks</h1>
+      <p>Jamie Vos</p>
+    </div>
+
+    <p class="count"><span class="measured" id="count">0</span> <span id="count-label">hacks</span></p>
+
+    <div class="search">
+      <label for="q">Zoek in je hacks</label>
+      <input id="q" type="search" placeholder="bijv. terminal, git" autocomplete="off">
+    </div>
+
+    <details class="days" id="days" open>
+      <summary>Alle hacks</summary>
+      <nav id="day-nav" aria-label="Hacks">
+        <!-- Deze lijst wordt automatisch gemaakt uit de hacks hiernaast -->
+      </nav>
+      <p class="none" id="none" hidden>Geen hacks gevonden.</p>
+    </details>
+
+    <p class="keys"><kbd>j</kbd> <kbd>k</kbd> vorige en volgende, <kbd>/</kbd> zoeken</p>
+  </aside>
+
+  <main class="main" id="main">
+    <div class="no-results" id="no-results" role="status" hidden>
+      <h2>Niets gevonden</h2>
+      <p>Er staat nergens <strong id="no-results-term"></strong>. Probeer een ander of korter woord.</p>
+      <button type="button" class="btn" id="clear-search">Zoekopdracht wissen</button>
+    </div>
+    <div class="entries" id="entries">
+
+<!--
+  NIEUWE HACK TOEVOEGEN
+  Kopieer het blok hieronder (van <article tot en met </article>), plak het
+  buiten deze uitleg en pas aan:
+    1. id="h-een-korte-naam"  (uniek, zonder spaties, bijv. h-git-alias)
+    2. data-vak="Categorie"  (hacks met dezelfde categorie komen bij elkaar, bijv. Terminal, Git, Browser)
+    3. data-date="JJJJ-MM-DD" en de datum in <time>
+    4. de titel en de vakken: Wat het doet, Hoe, Let op
+       (een vak dat je niet nodig hebt, haal je weg van <section> tot </section>)
+  De volgorde, de groepen per categorie, de lijst links en de teller regelt de pagina zelf.
+
+      <article class="day" id="h-een-korte-naam" data-vak="Categorie" data-date="2027-08-30">
+        <p class="day__meta">
+          <span class="day__num">Categorie</span>
+          <time class="measured" datetime="2027-08-30">2027-08-30</time>
+        </p>
+        <h2 class="note__title">Titel van je hack</h2>
+
+        <div class="panels">
+          <section>
+            <h3>Wat het doet</h3>
+            <p>Welk probleem dit oplost, in een of twee zinnen.</p>
+          </section>
+          <section>
+            <h3>Hoe</h3>
+            <pre class="log"><code>het commando of de code</code></pre>
+          </section>
+          <section>
+            <h3>Let op</h3>
+            <p>Waar het niet werkt, of wat je moet weten voor je het gebruikt.</p>
+          </section>
+        </div>
+
+        <ul class="tags">
+          <li class="chip">label</li>
+        </ul>
+      </article>
+-->
+
+    </div>
+  </main>
+
+  <button class="to-top" id="to-top" type="button" aria-label="Naar boven" hidden>
+    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+      <path d="M10 15V5M5 10l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+</div>
+
+<script>
+(() => {
+  const entries = document.getElementById('entries');
+  const nav = document.getElementById('day-nav');
+  const days = document.getElementById('days');
+  const q = document.getElementById('q');
+  const none = document.getElementById('none');
+  const countEl = document.getElementById('count');
+  const countLabel = document.getElementById('count-label');
+  const narrow = matchMedia('(max-width: 60rem)');
+
+  const fmtDate = new Intl.DateTimeFormat('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });
+  const fmtShort = new Intl.DateTimeFormat('nl-NL', { day: 'numeric', month: 'short' });
+  const parse = (s) => { const [y, m, d] = (s || '').split('-').map(Number); return y ? new Date(y, m - 1, d) : null; };
+  const vakOf = (a) => (a.dataset.vak || 'Overig').trim();
+
+  // Gesorteerd per vak (A tot Z), binnen een vak op datum (oud naar nieuw).
+  const ordered = [...entries.querySelectorAll('article.day')].sort((a, b) =>
+    vakOf(a).localeCompare(vakOf(b), 'nl') || (a.dataset.date || '').localeCompare(b.dataset.date || ''));
+  ordered.forEach((a) => {
+    entries.appendChild(a);
+    const date = parse(a.dataset.date);
+    const t = a.querySelector('.day__meta time');
+    if (t && date) t.textContent = fmtDate.format(date);
+    const v = a.querySelector('.day__num');
+    if (v) v.textContent = vakOf(a);
+  });
+
+  // Alle hacks tellen mee.
+  const isExample = () => false;
+  const real = ordered.filter((a) => !isExample(a)).length;
+  countEl.textContent = real;
+  countLabel.textContent = real === 1 ? 'hack' : 'hacks';
+  // Label van het menu: het totaal, of tijdens het zoeken hoeveel er gevonden zijn.
+  const setSummary = (shown, term) => {
+    days.querySelector('summary').textContent = term
+      ? 'Gevonden (' + shown + ' van ' + ordered.length + ')'
+      : 'Alle hacks (' + ordered.length + ')';
+  };
+  setSummary(ordered.length, '');
+
+  // Lijst links, gegroepeerd per vak.
+  const links = new Map();
+  let currentVak = null, list = null;
+  ordered.forEach((a) => {
+    const vak = vakOf(a);
+    if (vak !== currentVak) {
+      currentVak = vak;
+      const group = document.createElement('div');
+      group.className = 'week';
+      const h = document.createElement('h2');
+      h.textContent = vak;
+      list = document.createElement('ol');
+      list.className = 'spine';
+      group.append(h, list);
+      nav.appendChild(group);
+    }
+    const li = document.createElement('li');
+    const link = document.createElement('a');
+    link.href = '#' + a.id;
+    const d = document.createElement('span');
+    d.className = 'measured';
+    const date = parse(a.dataset.date);
+    d.textContent = date ? fmtShort.format(date).replace('.', '') : '';
+    const title = document.createElement('span');
+    title.className = 't';
+    title.textContent = (a.querySelector('h2')?.textContent || a.id).trim();
+    if (isExample(a)) link.classList.add('is-empty');
+    link.append(d, title);
+    li.appendChild(link);
+    list.appendChild(li);
+    links.set(a, link);
+  });
+
+  if (!ordered.length) {
+    entries.innerHTML = '<div class="no-results"><h2>Nog geen hacks</h2><p>Hier komen je handige trucs en oplossingen. Bovenin hacks.html staat een blok dat je kunt kopi\u00ebren om je eerste hack toe te voegen.</p></div>';
+  }
+
+  // Huidige hack markeren in de lijst.
+  const setCurrent = (a) => links.forEach((l, art) => l.setAttribute('aria-current', art === a ? 'true' : 'false'));
+  const visible = () => ordered.filter((a) => !a.hidden);
+  let ticking = false;
+  const track = () => {
+    ticking = false;
+    const line = innerHeight * 0.3;
+    const shown = visible();
+    let cur = shown[0];
+    for (const a of shown) { if (a.getBoundingClientRect().top <= line) cur = a; else break; }
+    if (cur) setCurrent(cur);
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(track); } }, { passive: true });
+  setCurrent(ordered.find((a) => '#' + a.id === location.hash) || ordered[0]);
+
+  // Zoekwoorden markeren in de content en in de lijst (zonder de tekst zelf aan te passen).
+  const canMark = 'highlights' in CSS && typeof Highlight === 'function';
+  const mark = (term) => {
+    if (!canMark) return;
+    CSS.highlights.delete('zoek');
+    if (!term) return;
+    const ranges = [];
+    for (const root of [entries, nav]) {
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+        acceptNode: (n) => n.parentElement.closest('[hidden]') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT,
+      });
+      for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+        const text = n.textContent.toLowerCase();
+        for (let i = text.indexOf(term); i !== -1; i = text.indexOf(term, i + term.length)) {
+          const r = new Range();
+          r.setStart(n, i);
+          r.setEnd(n, i + term.length);
+          ranges.push(r);
+        }
+      }
+    }
+    if (ranges.length) CSS.highlights.set('zoek', new Highlight(...ranges));
+  };
+
+  // Zoeken.
+  q.addEventListener('input', () => {
+    const term = q.value.trim().toLowerCase();
+    let shown = 0;
+    ordered.forEach((a) => {
+      const match = !term || a.textContent.toLowerCase().includes(term);
+      a.hidden = !match;
+      links.get(a).parentElement.hidden = !match;
+      if (match) shown++;
+    });
+    nav.querySelectorAll('.week').forEach((g) => { g.hidden = !g.querySelector('li:not([hidden])'); });
+    none.hidden = shown > 0;
+    noResults.hidden = shown > 0 || !term;
+    setSummary(shown, term);
+    noResultsTerm.textContent = '“' + q.value.trim() + '”';
+    mark(term);
+  });
+
+  // Knop in de melding: zoekopdracht wissen en terug naar het zoekveld.
+  const noResults = document.getElementById('no-results');
+  const noResultsTerm = document.getElementById('no-results-term');
+  document.getElementById('clear-search').addEventListener('click', () => {
+    q.value = '';
+    q.dispatchEvent(new Event('input'));
+    q.focus();
+  });
+
+  // Toetsen: k = volgende, j = vorige, / = zoeken.
+  document.addEventListener('keydown', (e) => {
+    if ((e.target instanceof Element && e.target.closest('input, textarea')) || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === '/') { e.preventDefault(); q.focus(); return; }
+    if (e.key !== 'j' && e.key !== 'k') return;
+    const shown = visible();
+    const cur = shown.findIndex((a) => links.get(a).getAttribute('aria-current') === 'true');
+    const next = shown[Math.max(0, Math.min(shown.length - 1, cur + (e.key === 'k' ? 1 : -1)))];
+    if (next) {
+      next.scrollIntoView({ block: 'start' });
+      history.replaceState(null, '', '#' + next.id);
+      setCurrent(next);
+    }
+  });
+
+  // Scrollen boven de zijbalk blijft in de zijbalk.
+  document.querySelector('.aside').addEventListener('wheel', (e) => {
+    if (narrow.matches) return;
+    const box = e.target.closest('.days');
+    if (!(box && box.scrollHeight > box.clientHeight)) e.preventDefault();
+  }, { passive: false });
+
+  // Naar-boven-knop, alleen op smalle schermen en pas als je een stuk naar beneden bent.
+  const toTop = document.getElementById('to-top');
+  toTop.hidden = false;
+  const syncTop = () => toTop.classList.toggle('is-off', !(narrow.matches && scrollY > innerHeight));
+  addEventListener('scroll', syncTop, { passive: true });
+  narrow.addEventListener('change', syncTop);
+  syncTop();
+  toTop.addEventListener('click', () => {
+    scrollTo({ top: 0 });
+    document.querySelector('.switch a').focus({ preventScroll: true });
+  });
+
+  // Op smalle schermen is de lijst een uitklapmenu.
+  const sync = () => { days.open = !narrow.matches; };
+  sync();
+  narrow.addEventListener('change', sync);
+  nav.addEventListener('click', (e) => { if (e.target.closest('a') && narrow.matches) days.open = false; });
+})();
+</script>
+</body>
+</html>
