@@ -489,14 +489,14 @@
     none.hidden = shown > 0;
   });
 
-  // Toetsen: j = volgende dag, k = vorige dag, / = zoeken.
+  // Toetsen: k = volgende dag, j = vorige dag, / = zoeken.
   document.addEventListener('keydown', (e) => {
     if ((e.target instanceof Element && e.target.closest('input, textarea')) || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key === '/') { e.preventDefault(); q.focus(); return; }
     if (e.key !== 'j' && e.key !== 'k') return;
     const list = visible();
     const cur = list.findIndex((a) => links.get(a).getAttribute('aria-current') === 'true');
-    const next = list[Math.max(0, Math.min(list.length - 1, cur + (e.key === 'j' ? 1 : -1)))];
+    const next = list[Math.max(0, Math.min(list.length - 1, cur + (e.key === 'k' ? 1 : -1)))];
     if (next) {
       next.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
       history.replaceState(null, '', '#' + next.id);
