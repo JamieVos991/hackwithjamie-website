@@ -127,7 +127,7 @@
           else if (l && items.length && /^\s{2,}/.test(lines[i])) items[items.length - 1] += ' ' + l;
           else { i--; break; }
         }
-        const terms = items.map((it) => /^\*\*([^*]+)\*\*\s*[:–-]\s*(.+)$/.exec(it));
+        const terms = items.map((it) => /^\*\*([^*]+)\*\*\s*[:–-]\s*(.+)$/.exec(it) || /^(`[^`]+`)\s*:\s*(.+)$/.exec(it));
         if (!ordered && terms.every(Boolean)) {
           out.push('<dl class="terms">' + terms.map((m) => '<div><dt>' + inline(m[1]) + '</dt><dd>' + inline(m[2]) + '</dd></div>').join('') + '</dl>');
         } else {

@@ -26,7 +26,7 @@
 vak: Webontwikkeling
 datum: 2026-12-10
 titel: De basis van HTML
-labels: html, web
+labels: HTML, Web
 
 ## In het kort
 HTML (HyperText Markup Language) beschrijft de structuur en inhoud van een webpagina. De browser leest de HTML en bouwt daaruit de pagina. CSS bepaalt hoe het eruitziet, JavaScript wat het doet.
@@ -64,3 +64,144 @@ Een complete, kleine pagina.
 </body>
 </html>
 ```
+
+---
+vak: Besturingssystemen 
+datum: 2026-12-11
+titel: Linux CLI Basics 1
+labels: Linux, Terminal, Bash, Commando's
+
+## In het kort
+In cybersecurity zit Linux overal: op servers, in securitytools en in hacking omgevingen. Maar voordat je iets kunt verdedigen of onderzoeken, moet je eerst weten hoe je je door Linux beweegt met de command line (CLI).
+
+## Kernpunten
+- De terminal is een tekstgebaseerde interface waarmee je een Linux-systeem bedient. In plaats van te klikken in een GUI typ je commando's die de computer vertellen wat hij moet doen.
+- Professionals gebruiken de terminal omdat het sneller is dan klikken en omdat het meer controle geeft. Sommige securitytools werken bovendien alleen in de terminal.
+
+## Begrippen
+- **Terminal**: Het venster waarin je commando's typt.
+- **CLI**: Command-line interface: een computer bedienen door tekst te typen.
+- **GUI**: Graphical user interface: een computer bedienen met vensters, knoppen en de muis.
+- **Shell**: Het programma dat je commando's leest en uitvoert, meestal Bash.
+- **Map**: Een plek waar bestanden staan, in het Engels directory.
+
+## Waar ben ik?
+Met `pwd` (print working directory) zie je in welke map je nu staat.
+
+```
+$ pwd
+/home/jamie
+```
+
+## Wie ben ik?
+Met `whoami` zie je met welke gebruiker je bent ingelogd. Bij een onderzoek of CTF is dit vaak het eerste wat je checkt: ben je een gewone gebruiker of `root`?
+
+```
+$ whoami
+jamie
+```
+
+## Op welk systeem zit ik?
+Met `uname -a` (all) krijg je in één regel alle informatie over het systeem.
+
+```
+$ uname -a
+Linux laptop 6.8.0-45-generic #45-Ubuntu SMP x86_64 x86_64 x86_64 GNU/Linux
+```
+
+- **Linux**: Het systeem draait op de Linux-kernel.
+- **laptop**: De hostnaam, de naam van de computer.
+- **6.8.0-45-generic**: De versie van de kernel. Handig om op te zoeken of er bekende lekken in zitten.
+- **x86_64**: Het type processor, hier 64-bit.
+- **GNU/Linux**: Het soort besturingssysteem: de Linux-kernel plus de GNU-tools.
+
+Met alleen `uname` zie je alleen de naam: `Linux`.
+
+## Wat staat er in deze map?
+Met `ls` (list) zie je welke bestanden en mappen er in de map staan waar je nu bent.
+
+```
+$ ls
+Bureaublad  Documenten  Downloads  notities.txt
+```
+
+Met extra opties zie je meer:
+
+- `ls -l`: Laat alles onder elkaar zien, met rechten, eigenaar, grootte en datum.
+- `ls -a`: Laat ook verborgen bestanden zien, dat zijn bestanden die met een punt beginnen, zoals `.bashrc`.
+- `ls -la`: Combineert de twee: alles, ook verborgen bestanden, met details.
+
+```
+$ ls -la
+drwxr-xr-x  5 jamie jamie 4096 dec 11 10:12 .
+drwxr-xr-x  3 root  root  4096 dec  1 09:00 ..
+-rw-r--r--  1 jamie jamie  220 dec  1 09:00 .bashrc
+drwxr-xr-x  2 jamie jamie 4096 dec 11 10:05 Documenten
+-rw-r--r--  1 jamie jamie   42 dec 11 10:12 notities.txt
+```
+
+## Waar staat dit bestand?
+Met `find` zoek je een bestand op naam, in een map en alle mappen daaronder.
+
+```
+find <beginpunt> -name <bestandsnaam>
+```
+
+- `~`: Je eigen thuismap, bijvoorbeeld `/home/jamie`. Een handig beginpunt.
+- `-name`: Zoek op de precieze naam van het bestand.
+
+```
+$ find ~ -name mission_brief.txt
+/home/jamie/Documenten/missie/mission_brief.txt
+```
+
+Linux doorzoekt elke map onder het beginpunt, dus het kan even duren. Vindt hij het bestand, dan krijg je het volledige pad terug.
+
+## Naar een map gaan
+Met `cd` (change directory) ga je naar een andere map. Gebruik het pad uit `find`, maar zonder de bestandsnaam aan het eind. Met `ls` controleer je daarna of het bestand er echt staat.
+
+```
+$ cd /home/jamie/Documenten/missie
+$ ls
+mission_brief.txt
+```
+
+- `cd ~`: Terug naar je thuismap.
+- `cd ..`: Eén map omhoog.
+
+## Hoeveel ruimte is er nog?
+Met `df -h` zie je hoe vol de schijven zijn. Handig voordat je grote tools draait of logbestanden gaat bekijken. De `-h` staat voor *human readable*: je ziet `2G` of `500M` in plaats van lange getallen in bytes.
+
+```
+$ df -h
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        70G   12G   58G  17% /
+tmpfs           1.9G     0  1.9G   0% /dev/shm
+tmpfs           774M  1.2M  773M   1% /run
+```
+
+- `/dev/root`: De hoofdschijf. Hier 70G groot, 12G gebruikt en 17% vol.
+- `tmpfs`: Tijdelijke opslag in het werkgeheugen (RAM), niet op de schijf. Na een herstart is het leeg.
+- `/dev/shm`: Gedeeld geheugen dat programma's gebruiken om gegevens uit te wisselen.
+
+## Een systeembestand lezen
+In de map `/etc` bewaart Linux instellingen en informatie over het systeem. Met `cat` laat je de inhoud van een bestand zien.
+
+```
+$ cd /etc
+$ ls
+fstab  hosts  os-release  passwd  resolv.conf  ...
+$ cat os-release
+PRETTY_NAME="Ubuntu 24.04.1 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.1 LTS (Noble Numbat)"
+ID=ubuntu
+ID_LIKE=debian
+```
+
+`os-release` vertelt welke Linux-versie (distributie) er draait, duidelijker dan `uname`. Hier is het Ubuntu 24.04, gebaseerd op Debian.
+
+- `/etc`: De map met instellingen van het systeem.
+- `cat`: Laat de inhoud van een bestand zien.
+- `os-release`: Bestand met de naam en versie van de distributie.

@@ -28,6 +28,49 @@
   De volgorde, het dagnummer, de weken en de lijst links regelt de pagina zelf.
 -->
 
+<!-- TESTDAG: laat zien wat er allemaal kan. Haal dit hele blok weg als je het niet meer nodig hebt,
+     samen met afbeeldingen/test.svg. -->
+---
+datum: 2026-12-11
+tijd: 09:00 tot 17:00
+titel: Testdag: zo ziet een ingevulde dag eruit
+labels: test, git, markdown
+afbeelding: afbeeldingen/test.svg
+onderschrift: Een afbeelding bovenaan, onder de titel
+
+## Wat ik deed
+Vandaag heb ik mijn logboek omgebouwd naar **Markdown-bestanden**. Ik typ nu gewoon tekst in `inhoud/logboek.md` en de site maakt er zelf een mooie pagina van.
+
+Een lege regel begint een nieuwe alinea, zoals deze. Een link ziet er zo uit: [mijn site](https://hackwithjamie.nl).
+
+## Wat ik leerde
+- Elke dag begint met drie streepjes
+- Elke kop met twee hekjes wordt een eigen vak
+- `code` zet je tussen backticks
+- **Vet** zet je tussen twee sterretjes
+
+Een genummerde lijst kan ook:
+
+1. Tekst schrijven
+2. Opslaan
+3. Pagina verversen
+
+![Een afbeelding midden in een vak](afbeeldingen/test.svg)
+
+## Begrippen
+- **Markdown**: Een simpele manier om opmaak te typen, zonder HTML.
+- **Commit**: Een vastgelegde versie van je bestanden in git.
+
+## Commando's
+```
+git add .
+git commit -m "feat: testdag"
+git push
+```
+
+## Wat ik meeneem naar morgen
+Deze testdag weghalen en mijn eerste echte dag invullen.
+
 ---
 datum: 2027-08-30
 tijd: 09:00 tot 17:00

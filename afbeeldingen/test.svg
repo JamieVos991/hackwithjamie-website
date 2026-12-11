@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420">
+  <rect width="960" height="420" fill="#14161a"/>
+  <rect x="40" y="40" width="880" height="340" rx="10" fill="#1b1e23" stroke="#2c3038"/>
+  <circle cx="72" cy="70" r="6" fill="#e5484d"/><circle cx="92" cy="70" r="6" fill="#f0b429"/><circle cx="112" cy="70" r="6" fill="#46a758"/>
+  <g font-family="Consolas, monospace" font-size="22">
+    <text x="72" y="130" fill="#7aa2f7">$ git status</text>
+    <text x="72" y="170" fill="#c9ccd3">On branch main</text>
+    <text x="72" y="210" fill="#c9ccd3">Your branch is up to date with 'origin/main'.</text>
+    <text x="72" y="270" fill="#7aa2f7">$ git push</text>
+    <text x="72" y="310" fill="#f0b429">Everything up-to-date</text>
+  </g>
+</svg>
