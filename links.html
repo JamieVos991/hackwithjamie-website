@@ -9,8 +9,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
 </head>
-<body>
+<!-- De inhoud van deze pagina staat in inhoud/links.md -->
+<body data-page="links" data-bron="inhoud/links.md">
 <div class="shell">
 
   <aside class="aside" aria-label="Alle onderwerpen">
@@ -26,7 +28,7 @@
       <p>Jamie Vos</p>
     </div>
 
-    <p class="count"><span class="measured" id="count">0</span> <span id="count-label">links</span></p>
+    <p class="count"><span class="measured" id="count">0</span> <span id="count-label"></span></p>
 
     <div class="search">
       <label for="q">Zoek in je links</label>
@@ -35,10 +37,8 @@
 
     <details class="days" id="days" open>
       <summary>Alle onderwerpen</summary>
-      <nav id="day-nav" aria-label="Onderwerpen">
-        <!-- Deze lijst wordt automatisch gemaakt uit de onderwerpen hiernaast -->
-      </nav>
-      <p class="none" id="none" hidden>Geen links gevonden.</p>
+      <nav id="day-nav" aria-label="Onderwerpen"></nav>
+      <p class="none" id="none" hidden>Niets gevonden.</p>
     </details>
 
     <p class="keys"><kbd>j</kbd> <kbd>k</kbd> vorige en volgende, <kbd>/</kbd> zoeken</p>
@@ -51,59 +51,7 @@
       <button type="button" class="btn" id="clear-search">Zoekopdracht wissen</button>
     </div>
     <div class="entries" id="entries">
-
-<!--
-  NIEUWE LINK TOEVOEGEN
-  Kopieer een <li class="link"> ... </li> en plak hem in het juiste onderwerp.
-  Pas aan: het adres (href), de naam van de link en de zin eronder.
-  Het korte adres (zoals developer.mozilla.org) vult de pagina zelf in.
-
-  NIEUW ONDERWERP
-  Kopieer een heel <article> ... </article> en geef het een eigen
-  id="o-naam-zonder-spaties" en data-onderwerp="Naam van het onderwerp".
-  Onderwerpen komen vanzelf op alfabet te staan.
--->
-
-      <article class="day" id="o-webontwikkeling" data-onderwerp="Webontwikkeling">
-        <h2 class="note__title">Webontwikkeling</h2>
-        <ul class="panels links">
-          <li class="link">
-            <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank" rel="noopener">HTML-naslagwerk van MDN</a>
-            <p>Uitleg en voorbeelden van elk HTML-element.</p>
-          </li>
-          <li class="link">
-            <a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank" rel="noopener">CSS-naslagwerk van MDN</a>
-            <p>Alles over CSS-eigenschappen, met voorbeelden die je kunt uitproberen.</p>
-          </li>
-          <li class="link">
-            <a href="https://caniuse.com/" target="_blank" rel="noopener">Can I use</a>
-            <p>Zien welke browsers een HTML-, CSS- of JavaScript-functie ondersteunen.</p>
-          </li>
-          <li class="link">
-            <a href="https://validator.w3.org/" target="_blank" rel="noopener">W3C Markup Validator</a>
-            <p>Je HTML laten controleren op fouten.</p>
-          </li>
-        </ul>
-      </article>
-
-      <article class="day" id="o-git-en-github" data-onderwerp="Git en GitHub">
-        <h2 class="note__title">Git en GitHub</h2>
-        <ul class="panels links">
-          <li class="link">
-            <a href="https://git-scm.com/doc" target="_blank" rel="noopener">Git-documentatie</a>
-            <p>De officiële handleiding en het gratis boek Pro Git.</p>
-          </li>
-          <li class="link">
-            <a href="https://docs.github.com/en/pages" target="_blank" rel="noopener">GitHub Pages</a>
-            <p>Een site publiceren vanuit je repo, met een eigen domein.</p>
-          </li>
-          <li class="link">
-            <a href="https://www.conventionalcommits.org/nl/v1.0.0/" target="_blank" rel="noopener">Conventional Commits</a>
-            <p>De afspraken achter commits die beginnen met feat: en fix:.</p>
-          </li>
-        </ul>
-      </article>
-
+      <noscript><div class="no-results"><h2>JavaScript staat uit</h2><p>Deze pagina leest de inhoud uit inhoud/links.md en heeft daarvoor JavaScript nodig.</p></div></noscript>
     </div>
   </main>
 
@@ -113,187 +61,5 @@
     </svg>
   </button>
 </div>
-
-<script>
-(() => {
-  const entries = document.getElementById('entries');
-  const nav = document.getElementById('day-nav');
-  const days = document.getElementById('days');
-  const q = document.getElementById('q');
-  const none = document.getElementById('none');
-  const countEl = document.getElementById('count');
-  const countLabel = document.getElementById('count-label');
-  const narrow = matchMedia('(max-width: 60rem)');
-  const topicOf = (a) => (a.dataset.onderwerp || a.querySelector('h2')?.textContent || 'Overig').trim();
-
-  // Onderwerpen op alfabet.
-  const ordered = [...entries.querySelectorAll('article.day')].sort((a, b) => topicOf(a).localeCompare(topicOf(b), 'nl'));
-  ordered.forEach((a) => entries.appendChild(a));
-
-  // Het korte adres onder elke link invullen.
-  const rows = [...entries.querySelectorAll('li.link')];
-  rows.forEach((li) => {
-    const a = li.querySelector('a');
-    if (!a || li.querySelector('.host')) return;
-    try {
-      const host = document.createElement('span');
-      host.className = 'host measured';
-      host.textContent = new URL(a.href).hostname.replace(/^www\./, '');
-      a.after(host);
-    } catch (e) { /* geen geldig adres */ }
-  });
-
-  countEl.textContent = rows.length;
-  countLabel.textContent = rows.length === 1 ? 'link' : 'links';
-
-  // Lijst links: elk onderwerp met het aantal links.
-  const links = new Map();
-  const group = document.createElement('div');
-  group.className = 'week';
-  const h = document.createElement('h2');
-  h.textContent = 'Onderwerpen';
-  const list = document.createElement('ol');
-  list.className = 'spine';
-  group.append(h, list);
-  nav.appendChild(group);
-  const counts = new Map();
-  ordered.forEach((a) => {
-    const li = document.createElement('li');
-    const link = document.createElement('a');
-    link.href = '#' + a.id;
-    const n = document.createElement('span');
-    n.className = 'measured';
-    const title = document.createElement('span');
-    title.className = 't';
-    title.textContent = topicOf(a);
-    link.append(n, title);
-    li.appendChild(link);
-    list.appendChild(li);
-    links.set(a, link);
-    counts.set(a, n);
-  });
-  const setCounts = () => counts.forEach((n, a) => { n.textContent = a.querySelectorAll('li.link:not([hidden])').length; });
-  setCounts();
-
-  // Huidig onderwerp markeren in de lijst.
-  const setCurrent = (a) => links.forEach((l, art) => l.setAttribute('aria-current', art === a ? 'true' : 'false'));
-  const visible = () => ordered.filter((a) => !a.hidden);
-  let ticking = false;
-  const track = () => {
-    ticking = false;
-    const line = innerHeight * 0.3;
-    const shown = visible();
-    let cur = shown[0];
-    for (const a of shown) { if (a.getBoundingClientRect().top <= line) cur = a; else break; }
-    if (cur) setCurrent(cur);
-  };
-  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(track); } }, { passive: true });
-  setCurrent(ordered.find((a) => '#' + a.id === location.hash) || ordered[0]);
-
-  // Zoekwoorden markeren in de content en in de lijst.
-  const canMark = 'highlights' in CSS && typeof Highlight === 'function';
-  const mark = (term) => {
-    if (!canMark) return;
-    CSS.highlights.delete('zoek');
-    if (!term) return;
-    const ranges = [];
-    for (const root of [entries, nav]) {
-      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
-        acceptNode: (n) => n.parentElement.closest('[hidden]') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT,
-      });
-      for (let n = walker.nextNode(); n; n = walker.nextNode()) {
-        const text = n.textContent.toLowerCase();
-        for (let i = text.indexOf(term); i !== -1; i = text.indexOf(term, i + term.length)) {
-          const r = new Range();
-          r.setStart(n, i);
-          r.setEnd(n, i + term.length);
-          ranges.push(r);
-        }
-      }
-    }
-    if (ranges.length) CSS.highlights.set('zoek', new Highlight(...ranges));
-  };
-
-  // Label van het menu: het totaal, of tijdens het zoeken hoeveel er gevonden zijn.
-  const setSummary = (shown, term) => {
-    days.querySelector('summary').textContent = term
-      ? 'Gevonden (' + shown + ' van ' + rows.length + ')'
-      : 'Alle onderwerpen (' + ordered.length + ')';
-  };
-  setSummary(rows.length, '');
-
-  // Zoeken: per link, een onderwerp zonder treffers verdwijnt.
-  const noResults = document.getElementById('no-results');
-  const noResultsTerm = document.getElementById('no-results-term');
-  q.addEventListener('input', () => {
-    const term = q.value.trim().toLowerCase();
-    let shown = 0;
-    ordered.forEach((a) => {
-      const topicMatch = term && topicOf(a).toLowerCase().includes(term);
-      let inTopic = 0;
-      a.querySelectorAll('li.link').forEach((li) => {
-        const match = !term || topicMatch || li.textContent.toLowerCase().includes(term);
-        li.hidden = !match;
-        if (match) inTopic++;
-      });
-      a.hidden = inTopic === 0;
-      links.get(a).parentElement.hidden = inTopic === 0;
-      shown += inTopic;
-    });
-    group.hidden = !list.querySelector('li:not([hidden])');
-    setCounts();
-    none.hidden = shown > 0;
-    noResults.hidden = shown > 0 || !term;
-    noResultsTerm.textContent = '“' + q.value.trim() + '”';
-    setSummary(shown, term);
-    mark(term);
-  });
-  document.getElementById('clear-search').addEventListener('click', () => {
-    q.value = '';
-    q.dispatchEvent(new Event('input'));
-    q.focus();
-  });
-
-  // Toetsen: k = volgend onderwerp, j = vorig onderwerp, / = zoeken.
-  document.addEventListener('keydown', (e) => {
-    if ((e.target instanceof Element && e.target.closest('input, textarea')) || e.metaKey || e.ctrlKey || e.altKey) return;
-    if (e.key === '/') { e.preventDefault(); q.focus(); return; }
-    if (e.key !== 'j' && e.key !== 'k') return;
-    const shown = visible();
-    const cur = shown.findIndex((a) => links.get(a).getAttribute('aria-current') === 'true');
-    const next = shown[Math.max(0, Math.min(shown.length - 1, cur + (e.key === 'k' ? 1 : -1)))];
-    if (next) {
-      next.scrollIntoView({ block: 'start' });
-      history.replaceState(null, '', '#' + next.id);
-      setCurrent(next);
-    }
-  });
-
-  // Scrollen boven de zijbalk blijft in de zijbalk.
-  document.querySelector('.aside').addEventListener('wheel', (e) => {
-    if (narrow.matches) return;
-    const box = e.target.closest('.days');
-    if (!(box && box.scrollHeight > box.clientHeight)) e.preventDefault();
-  }, { passive: false });
-
-  // Naar-boven-knop, alleen op smalle schermen en pas als je een stuk naar beneden bent.
-  const toTop = document.getElementById('to-top');
-  toTop.hidden = false;
-  const syncTop = () => toTop.classList.toggle('is-off', !(narrow.matches && scrollY > innerHeight));
-  addEventListener('scroll', syncTop, { passive: true });
-  narrow.addEventListener('change', syncTop);
-  syncTop();
-  toTop.addEventListener('click', () => {
-    scrollTo({ top: 0 });
-    document.querySelector('.switch a').focus({ preventScroll: true });
-  });
-
-  // Op smalle schermen is de lijst een uitklapmenu.
-  const sync = () => { days.open = !narrow.matches; };
-  sync();
-  narrow.addEventListener('change', sync);
-  nav.addEventListener('click', (e) => { if (e.target.closest('a') && narrow.matches) days.open = false; });
-})();
-</script>
 </body>
 </html>

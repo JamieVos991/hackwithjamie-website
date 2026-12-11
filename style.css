@@ -215,7 +215,41 @@ kbd {
 .link a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: 2px; }
 .link .host { margin-inline-start: var(--space-xs); font-size: var(--text-xs); color: var(--color-cool); }
 .link p { margin-top: var(--space-2xs); color: var(--color-ink-2); }
+
+/* Laatste lekken (Hacks): ernst-label, dan de titel, de details op een eigen regel */
+.feed-intro { margin: 0 0 var(--space-lg); max-width: 60ch; color: var(--color-ink-2); }
+.lek .host { display: block; margin: var(--space-2xs) 0 0; overflow-wrap: anywhere; }
+.ernst {
+  display: inline-block; margin-inline-end: var(--space-xs); padding: var(--space-3xs) var(--space-xs);
+  font-size: var(--text-xs); font-weight: 500; line-height: 1.2; vertical-align: 0.1em;
+  border-radius: var(--radius-pill); border: var(--rule-hair) solid var(--color-rule-2);
+  color: var(--color-ink-2); background: var(--color-paper-3);
+}
+.ernst[data-ernst="critical"], .ernst[data-ernst="high"] { color: var(--color-bad); border-color: currentColor; background: var(--color-bad-soft); }
+.ernst[data-ernst="medium"] { color: var(--color-accent); border-color: currentColor; background: var(--color-accent-soft); }
 @media (max-width: 40rem) { .link { padding: var(--space-sm) var(--space-md); } .link .host { display: block; margin: var(--space-3xs) 0 0; } }
+
+/* ---------- afbeeldingen ---------- */
+.shot { margin: var(--space-md) 0 0; }
+.shot:first-child { margin-top: 0; }
+.day > .shot { margin: 0 0 var(--space-lg); }
+.shot a { display: block; border-radius: var(--radius-pill); }
+.shot a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.shot img {
+  width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+  background: var(--color-paper-3);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-pill);
+  transition: border-color var(--dur-short) var(--ease-out);
+}
+.shot a:hover img { border-color: var(--color-rule-2); }
+.shot figcaption { margin-top: var(--space-xs); font-size: var(--text-sm); color: var(--color-muted); }
+.shot.is-missing { padding: var(--space-md); border: var(--rule-hair) dashed var(--color-rule-2); border-radius: var(--radius-pill); }
+.shot.is-missing p { color: var(--color-bad); font-size: var(--text-sm); overflow-wrap: anywhere; }
+.muted { color: var(--color-muted); }
+.panels ol { margin: 0; padding-inline-start: 1.4em; display: grid; gap: var(--space-2xs); }
 
 .terms { margin: 0; display: grid; gap: var(--space-sm); }
 .terms > div { display: grid; grid-template-columns: minmax(8rem, 12rem) minmax(0, 1fr); gap: var(--space-md); }
@@ -339,3 +373,8 @@ pre.log {
   .aside { overscroll-behavior: auto; }
   .main { padding-top: var(--space-xl); }
 }
+
+/* Lekken van buiten: na tien regels de rest verbergen tot je op de knop drukt of zoekt */
+.feed:not(.is-open):not(.is-searching) .is-extra { display: none; }
+.feed.is-searching .feed-more { display: none; }
+.feed-more { margin-top: var(--space-md); }
