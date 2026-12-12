@@ -68,6 +68,95 @@ Een complete, kleine pagina.
 ---
 vak: Besturingssystemen 
 datum: 2026-12-11
+titel: Linux CLI Basics 2
+labels: Linux, Terminal, SSH, Remote access, Netwerk
+
+## In het kort
+Servers staan meestal niet naast je, maar ergens in een datacenter of in de cloud. Om ze te beheren of te onderzoeken log je op afstand in met SSH. Je krijgt dan een terminal op die andere computer, via een versleutelde verbinding.
+
+## Kernpunten
+- Met SSH bedien je een andere computer via het netwerk, alsof je ervoor zit. Alles gaat via de command line.
+- De verbinding is versleuteld: wachtwoorden en commando's zijn onderweg niet te lezen voor anderen.
+- Om in te loggen heb je het IP-adres van de computer nodig en een gebruikersnaam en wachtwoord van een account dat daar bestaat.
+- Na het inloggen draait elk commando op de andere computer, niet op je eigen. Aan de prompt zie je waar je zit.
+- In cybersecurity gebruik je SSH overal: om servers te beheren, om in te loggen op oefenmachines in een CTF en om te controleren of een server goed beveiligd is.
+
+## Begrippen
+- **SSH**: Secure Shell: een protocol om veilig op afstand in te loggen op een computer.
+- **Protocol**: Afspraken over hoe twee computers met elkaar communiceren.
+- **IP-adres**: Het adres van een computer in een netwerk, zoals `10.10.12.34`.
+- **Versleuteling**: Gegevens onleesbaar maken voor iedereen behalve de ontvanger.
+- **Remote access**: Een computer op afstand gebruiken, via het netwerk.
+- **Prompt**: De tekst voor je cursor, zoals `jamie@server:~$`. Die laat zien als wie en op welke computer je werkt.
+
+## Inloggen op een andere computer (SSH)
+SSH (Secure Shell) is een protocol waarmee twee computers veilig met elkaar praten over een netwerk. Alles wat je verstuurt wordt versleuteld, zodat niemand onderweg kan meelezen. Pas op de andere computer wordt het weer leesbaar. Dat idee, gegevens beschermen terwijl ze onderweg zijn, is een basis van cybersecurity.
+
+Met SSH log je in op een computer op afstand en gebruik je hem alsof je ervoor zit. Veel Linux-servers hebben geen bureaublad, dus je werkt via de command line.
+
+Je hebt twee dingen nodig:
+
+- **IP-adres**: Het adres van de computer waarop je wilt inloggen.
+- **Gebruiker en wachtwoord**: Een account dat op die computer bestaat.
+
+```
+ssh <gebruiker>@<ip-adres>
+```
+
+```
+$ ssh jamie@10.10.12.34
+jamie@10.10.12.34's password:
+Welcome to Ubuntu 24.04.1 LTS
+jamie@server:~$
+```
+
+Na het inloggen verandert de prompt: je ziet nu de naam van de andere computer. Elk commando dat je typt, draait vanaf dan op die computer en niet op je eigen. Met `exit` log je weer uit.
+
+Let op: als je het wachtwoord typt, zie je niets verschijnen, ook geen sterretjes. Dat is een beveiliging. Typ het wachtwoord gewoon en druk op Enter.
+
+## Opties meegeven aan een commando
+Zonder extra's doet een commando alleen zijn basistaak. Met een optie verander je wat het doet. Een optie is een streepje met een letter, zoals `-a`, of twee streepjes met een woord, zoals `--all`. Zo'n optie heet ook een argument, flag of switch.
+
+`ls` laat bijvoorbeeld geen verborgen bestanden zien. Met `-a` wel:
+
+```
+$ ls
+folder1
+$ ls -a
+.verborgen  folder1
+```
+
+Bestanden en mappen waarvan de naam met een punt begint, zijn verborgen.
+
+- `-a`: Korte vorm, één streepje en een letter.
+- `--all`: Lange vorm van dezelfde optie, twee streepjes en een woord.
+
+## Welke opties zijn er? (--help)
+Veel commando's hebben de optie `--help`. Die laat alle opties zien, met een korte uitleg en hoe je het commando gebruikt.
+
+```
+$ ls --help
+Usage: ls [OPTION]... [FILE]...
+  -a, --all             do not ignore entries starting with .
+  -A, --almost-all      do not list implied . and ..
+  -l                    use a long listing format
+...
+```
+
+## De handleiding lezen (man)
+Met `man` (manual) open je de handleiding van een commando, net als de handleiding bij een nieuwe telefoon. Je ziet daar welke opties er zijn en wat ze doen, met meer uitleg dan bij `--help`.
+
+```
+$ man ls
+```
+
+- **Pijltjes of spatie**: Door de handleiding scrollen.
+- **/woord**: Zoeken naar een woord in de handleiding.
+- **q**: De handleiding sluiten.
+
+---
+vak: Besturingssystemen 
+datum: 2026-12-11
 titel: Linux CLI Basics 1
 labels: Linux, Terminal, Bash, Commando's
 
