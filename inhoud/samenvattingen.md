@@ -69,10 +69,43 @@ Een complete, kleine pagina.
 vak: Besturingssystemen
 datum: 2026-12-12
 titel: Linux CLI Basics 3
-labels: Linux, Terminal
+labels: Linux, Terminal, Nano, Teksteditor
 
 ## In het kort
-Nog in te vullen.
+Tot nu toe zette je tekst in een bestand met `echo` en `>` of `>>`. Voor één regel werkt dat, maar voor bestanden met veel regels is het onhandig. Daarvoor gebruik je een teksteditor in de terminal. De makkelijkste om mee te beginnen is nano. Een krachtiger alternatief is Vim.
+
+## Tekst bewerken met nano
+Met `nano` open je een bestand om het te bewerken. Bestaat het bestand nog niet, dan maakt nano het aan.
+
+```
+nano <bestandsnaam>
+```
+
+```
+$ nano notities.txt
+  GNU nano 7.2                notities.txt                Modified
+
+Hallo, dit is mijn eerste bestand.
+Ik kan hier meerdere regels typen.
+
+
+^G Help      ^O Write Out  ^W Where Is   ^K Cut       ^X Exit
+```
+
+Je kunt meteen typen. Met de pijltjes ga je naar een andere regel en met Enter begin je een nieuwe regel. Bovenaan zie je *Modified* zodra je iets hebt veranderd dat nog niet is opgeslagen.
+
+Onderaan staan de sneltoetsen. Het teken `^` betekent Ctrl, dus `^X` is Ctrl + X. `M-` betekent Alt.
+
+- `Ctrl + O`: Opslaan (*write out*). Druk daarna op Enter om de naam te bevestigen.
+- `Ctrl + X`: Nano afsluiten. Heb je niet opgeslagen, dan vraagt nano of je dat nog wilt.
+- `Ctrl + W`: Zoeken naar tekst (*where is*).
+- `Ctrl + K`: De hele regel knippen.
+- `Ctrl + U`: Plakken wat je hebt geknipt.
+- `Ctrl + _`: Naar een regelnummer springen.
+- `Ctrl + C`: Laten zien op welke regel je staat.
+- `Alt + U`: Ongedaan maken.
+
+Na het afsluiten controleer je met `cat notities.txt` of je tekst er echt in staat.
 
 ---
 vak: Besturingssystemen 
