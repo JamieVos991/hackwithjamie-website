@@ -68,8 +68,113 @@ Een complete, kleine pagina.
 ---
 vak: Besturingssystemen
 datum: 2026-12-12
+titel: Linux CLI Basics 4
+labels: Linux, Terminal, Cron, Crontab, apt, Pakketten, Repository
+
+## In het kort
+Met cron laat je Linux taken vanzelf uitvoeren op een vast moment, zoals een back-up elke nacht of een script elk uur. Je schrijft de taken in een crontab, met per regel wanneer het moet gebeuren en welk commando er draait. Daarna lees je hoe je software installeert met apt en hoe je er een extra repository bij zet.
+
+## Taken inplannen (cron)
+Soms wil je dat iets vanzelf gebeurt op een vast moment, zoals elke nacht een back-up maken of elk uur een script draaien. Daarvoor heeft Linux `cron`, een proces dat bij het opstarten begint en op de achtergrond blijft draaien.
+
+Wat `cron` moet doen, staat in een *crontab*: een bestand met op elke regel één taak, een *cron job*. Elke regel heeft zes delen:
+
+```
+MIN  UUR  DAG  MAAND  WEEKDAG  COMMANDO
+```
+
+- `MIN`: Op welke minuut (0 tot 59).
+- `UUR`: Op welk uur (0 tot 23).
+- `DAG`: Op welke dag van de maand (1 tot 31).
+- `MAAND`: In welke maand (1 tot 12).
+- `WEEKDAG`: Op welke dag van de week (0 tot 7, zondag is 0 of 7).
+- `COMMANDO`: Het commando dat moet draaien.
+
+Een `*` betekent: maakt niet uit, elke waarde is goed. Met `*/12` bedoel je: elke 12.
+
+```
+0 */12 * * * cp -r /home/jamie/Documenten /var/backups/
+```
+
+Deze regel kopieert de map Documenten elke 12 uur naar `/var/backups/`, steeds op minuut 0. Dag, maand en weekdag zijn `*`, dus het gebeurt elke dag.
+
+Nog een paar voorbeelden:
+
+- `30 2 * * *`: Elke nacht om 02:30.
+- `0 9 * * 1`: Elke maandag om 09:00.
+- `*/15 * * * *`: Elk kwartier.
+
+Met `crontab -e` bewerk je je eigen crontab. De eerste keer kies je een editor, zoals nano. Met `crontab -l` zie je welke taken er al in staan.
+
+Het schema is in het begin lastig te lezen. Met [Crontab Guru](https://crontab.guru/) zie je in gewone taal wanneer een regel draait, en met [Crontab Generator](https://crontab-generator.org/) klik je een regel in elkaar.
+
+In cybersecurity is cron interessant omdat aanvallers het gebruiken om hun programma steeds opnieuw te laten starten. Bij een onderzoek check je daarom altijd de crontabs.
+
+## Software installeren (apt)
+Op Ubuntu installeer je software met `apt`, de pakketbeheerder. Programma's komen uit een *repository*: een online verzameling pakketten. Ontwikkelaars sturen hun software in, en na goedkeuring kan iedereen het installeren. Ubuntu heeft zijn eigen repositories, maar je kunt er ook die van anderen bij zetten.
+
+```
+$ sudo apt update
+$ sudo apt install nano
+$ sudo apt remove nano
+```
+
+- `apt update`: De lijst met beschikbare pakketten en versies ophalen bij alle repositories.
+- `apt install`: Een programma installeren.
+- `apt remove`: Een programma verwijderen.
+- `apt upgrade`: Alle geïnstalleerde programma's bijwerken naar de nieuwste versie.
+
+Het voordeel van `apt` boven een los installatiebestand (met `dpkg`): software uit een repository wordt meegenomen als je je systeem bijwerkt.
+
+Welke repositories `apt` gebruikt, staat in `/etc/apt/sources.list` en in de map `/etc/apt/sources.list.d/`.
+
+## Een repository toevoegen
+Niet alle software zit in de repositories van Ubuntu. Sublime Text, een teksteditor, moet je bijvoorbeeld zelf toevoegen. Dat gaat in vier stappen.
+
+**1. De GPG-sleutel van de ontwikkelaar toevoegen.** Daarmee controleert je systeem dat de software echt van die ontwikkelaar komt en onderweg niet is veranderd. Klopt de sleutel niet, dan downloadt `apt` niets.
+
+```
+$ wget -qO - https://download.sublimetext.com/sublimehq-pub.gpg | sudo gpg --dearmor -o /etc/apt/keyrings/sublimehq.gpg
+```
+
+**2. De repository in een eigen bestand zetten.** Gebruik voor elke extra repository een apart bestand in `/etc/apt/sources.list.d/`. Dan weet je later wat je hebt toegevoegd.
+
+```
+$ sudo nano /etc/apt/sources.list.d/sublime-text.list
+```
+
+Zet daarin één regel en sla op:
+
+```
+deb [signed-by=/etc/apt/keyrings/sublimehq.gpg] https://download.sublimetext.com/ apt/stable/
+```
+
+**3. De lijst bijwerken**, zodat `apt` de nieuwe repository kent:
+
+```
+$ sudo apt update
+```
+
+**4. Het programma installeren:**
+
+```
+$ sudo apt install sublime-text
+```
+
+Verwijderen gaat andersom: verwijder het bestand uit `/etc/apt/sources.list.d/` en daarna het programma met `sudo apt remove sublime-text`. Een repository die je met `add-apt-repository` hebt toegevoegd, haal je weg met `add-apt-repository --remove`.
+
+- **Repository**: Een online verzameling software waar `apt` pakketten uit haalt.
+- **Pakket**: Een programma, klaar om te installeren.
+- **GPG-sleutel**: Een digitale handtekening waarmee je controleert dat software echt van de ontwikkelaar komt.
+- **PPA**: Personal Package Archive: een repository van een persoon of klein team, toe te voegen met `add-apt-repository`.
+
+Let op: in oudere uitleg zie je `apt-key add`. Dat werkt nog maar is verouderd, omdat een sleutel dan voor alle repositories geldt. Met `signed-by` hoort een sleutel bij één repository.
+
+---
+vak: Besturingssystemen
+datum: 2026-12-12
 titel: Linux CLI Basics 3
-labels: Linux, Terminal, Nano, Teksteditor
+labels: Linux, Terminal, Nano, Teksteditor, wget, scp, Python, Webserver, Processen, systemctl
 
 ## In het kort
 Tot nu toe zette je tekst in een bestand met `echo` en `>` of `>>`. Voor één regel werkt dat, maar voor bestanden met veel regels is het onhandig. Daarvoor gebruik je een teksteditor in de terminal. De makkelijkste om mee te beginnen is nano. Een krachtiger alternatief is Vim.
@@ -106,6 +211,177 @@ Onderaan staan de sneltoetsen. Het teken `^` betekent Ctrl, dus `^X` is Ctrl + X
 - `Alt + U`: Ongedaan maken.
 
 Na het afsluiten controleer je met `cat notities.txt` of je tekst er echt in staat.
+
+## Bestanden downloaden (wget)
+Met `wget` download je een bestand van het web via HTTP, net alsof je het in je browser opent. Je geeft alleen het adres van het bestand mee.
+
+```
+wget <adres>
+```
+
+```
+$ wget https://voorbeeld.nl/bestanden/script.sh
+Connecting to voorbeeld.nl... connected.
+HTTP request sent, awaiting response... 200 OK
+Saving to: 'script.sh'
+```
+
+Het bestand komt in de map waar je nu staat.
+
+## Bestanden kopiëren tussen computers (scp)
+`scp` (secure copy) werkt zoals `cp`, maar dan tussen twee computers. Het gebruikt SSH, dus je moet inloggen en alles gaat versleuteld over het netwerk.
+
+Net als bij `cp` geef je eerst de bron en dan de bestemming:
+
+```
+scp <bron> <bestemming>
+```
+
+Een bestand op een andere computer schrijf je als `gebruiker@ip-adres:pad`.
+
+Van je eigen computer naar een andere computer:
+
+```
+$ scp rapport.txt jamie@10.10.12.34:/home/jamie/rapport-kopie.txt
+```
+
+Van een andere computer naar je eigen computer:
+
+```
+$ scp jamie@10.10.12.34:/home/jamie/logboek.txt logboek.txt
+```
+
+- `rapport.txt`: Het bestand op je eigen computer.
+- `jamie@10.10.12.34`: De gebruiker en het IP-adres van de andere computer.
+- `:/home/jamie/...`: Het pad op de andere computer, na de dubbele punt.
+
+## Bestanden delen met een webserver (python3)
+Met Python maak je van je computer in één commando een simpele webserver. Op Ubuntu staat `python3` er standaard op. De server deelt alle bestanden in de map waar je het commando start.
+
+```
+$ cd ~/delen
+$ python3 -m http.server
+Serving HTTP on 0.0.0.0 port 8000 (http://0.0.0.0:8000/) ...
+```
+
+Op een andere computer download je een bestand dan met `wget`. Zet het poortnummer `:8000` achter het IP-adres:
+
+```
+$ wget http://10.10.12.34:8000/script.sh
+...
+'script.sh' saved
+```
+
+- `-m http.server`: Start de webserver-module van Python.
+- `8000`: De poort waarop de server luistert. Die moet in het adres staan.
+- `Ctrl + C`: De server stoppen.
+
+Let op: de server blijft draaien in de terminal waar je hem start. Open een tweede terminal om `wget` te gebruiken. En iedereen in het netwerk kan de bestanden in die map ophalen, dus deel alleen wat je wilt delen.
+
+## Processen bekijken (ps en top)
+Een proces is een programma dat op dit moment draait. De kernel beheert alle processen en geeft elk proces een nummer: de PID (process ID). Die nummers lopen op in de volgorde waarin processen starten.
+
+Met `ps` zie je de processen in je eigen sessie:
+
+```
+$ ps
+  PID TTY          TIME CMD
+  204 pts/0    00:00:00 bash
+  205 pts/0    00:00:00 ps
+```
+
+Met `ps aux` zie je alle processen, ook die van andere gebruikers en van het systeem zelf:
+
+```
+$ ps aux
+USER   PID %CPU %MEM COMMAND
+root     1  0.0  0.3 /sbin/init
+root   612  0.0  0.5 /usr/sbin/sshd
+jamie  204  0.0  0.1 -bash
+jamie  230  0.0  0.1 ps aux
+```
+
+- `PID`: Het nummer van het proces.
+- `USER`: De gebruiker die het proces heeft gestart.
+- `%CPU`: Hoeveel procent van de processor het proces gebruikt.
+- `%MEM`: Hoeveel procent van het geheugen het proces gebruikt.
+- `COMMAND`: Het programma of commando dat draait.
+
+Met `top` zie je de processen live. De lijst ververst zich steeds vanzelf, zodat je ziet welk proces nu de meeste CPU of geheugen gebruikt. Met `q` sluit je `top` af.
+
+## Processen stoppen (kill)
+Met `kill` en de PID stop je een proces. Om PID 1337 te stoppen typ je `kill 1337`.
+
+Eigenlijk stuurt `kill` een signaal naar het proces. Het signaal bepaalt hoe netjes het proces stopt:
+
+- **SIGTERM**: Stop, maar ruim eerst netjes op. Dit is wat `kill` standaard stuurt.
+- **SIGKILL**: Stop meteen, zonder op te ruimen. Gebruik je met `kill -9 1337` als een proces niet wil stoppen.
+- **SIGSTOP**: Pauzeer het proces, zonder het te stoppen.
+
+## Hoe processen starten
+Het besturingssysteem verdeelt de computer met *namespaces* in stukken, als de punten van een taart. Elk proces krijgt een deel van de CPU en het geheugen. Processen zien alleen andere processen in dezelfde namespace. Dat is goed voor de veiligheid, omdat processen zo van elkaar gescheiden zijn.
+
+Als de computer opstart, start eerst het init-proces. Op Ubuntu is dat `systemd`, met PID 1. Het zit tussen het besturingssysteem en de gebruiker in en beheert de andere processen.
+
+Elk programma dat je daarna start, is een *child process* (kindproces) van `systemd`. Het draait als eigen proces met een eigen PID, maar `systemd` houdt er toezicht op.
+
+- **Namespace**: Een afgeschermd deel van het systeem met eigen processen en middelen.
+- **systemd**: Het eerste proces na het opstarten, dat alle andere processen beheert.
+- **Child process**: Een proces dat door een ander proces is gestart.
+
+## Services beheren (systemctl)
+Sommige programma's moeten altijd draaien, zoals een webserver, een database of een SSH-server. Zo'n programma op de achtergrond heet een service. Met `systemctl` vertel je `systemd` wat het met een service moet doen.
+
+```
+systemctl <optie> <service>
+```
+
+```
+$ sudo systemctl start apache2
+$ sudo systemctl enable apache2
+$ systemctl status apache2
+● apache2.service - The Apache HTTP Server
+     Active: active (running)
+```
+
+- `start`: De service nu starten.
+- `stop`: De service nu stoppen.
+- `enable`: De service voortaan automatisch starten als de computer opstart.
+- `disable`: De service niet meer automatisch starten.
+- `status`: Laten zien of de service draait.
+
+Let op het verschil: `start` start de service alleen nu, `enable` zorgt dat hij na elke herstart weer start.
+
+## Achtergrond en voorgrond
+Een commando draait normaal op de voorgrond: je wacht tot het klaar is voordat je iets anders kunt typen. Zet je `&` achter een commando, dan draait het op de achtergrond en kun je meteen verder.
+
+```
+$ cp groot-bestand.iso /tmp/ &
+[1] 2154
+$
+```
+
+Je krijgt dan alleen het nummer van de taak en de PID terug, niet de uitvoer. Handig voor commando's die lang duren, zoals grote bestanden kopiëren.
+
+Draait er al iets op de voorgrond, zoals een script dat steeds tekst blijft geven, dan pauzeer je het met `Ctrl + Z`. Met `fg` haal je het weer naar de voorgrond.
+
+```
+$ ./script.sh
+Dit blijft herhalen tot ik stop!
+Dit blijft herhalen tot ik stop!
+^Z
+[1]+  Stopped                 ./script.sh
+$ fg
+./script.sh
+Dit blijft herhalen tot ik stop!
+```
+
+- `&`: Een commando meteen op de achtergrond starten.
+- `Ctrl + Z`: Het proces op de voorgrond pauzeren.
+- `jobs`: Laten zien welke taken er op de achtergrond staan.
+- `fg`: Een taak terughalen naar de voorgrond (*foreground*).
+- `bg`: Een gepauzeerde taak verder laten draaien op de achtergrond (*background*).
+- `Ctrl + C`: Het proces op de voorgrond helemaal stoppen.
 
 ---
 vak: Besturingssystemen 
