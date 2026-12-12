@@ -199,7 +199,7 @@
     } else {
       const g = (e) => (e.meta[cfg.groupKey] || 'Overig').trim();
       list = items.filter((e) => e.meta.titel).map((e) => ({ ...e, date: parseDate(e.meta.datum), group: g(e) }))
-        .sort((a, b) => a.group.localeCompare(b.group, 'nl') || (a.meta.datum || '').localeCompare(b.meta.datum || ''));
+        .sort((a, b) => a.group.localeCompare(b.group, 'nl') || (a.meta.datum || '').localeCompare(b.meta.datum || '') || a.meta.titel.localeCompare(b.meta.titel, 'nl', { numeric: true }));
     }
 
     const html = list.map((e, i) => {

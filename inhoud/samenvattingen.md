@@ -66,8 +66,17 @@ Een complete, kleine pagina.
 ```
 
 ---
+vak: Besturingssystemen
+datum: 2026-12-12
+titel: Linux CLI Basics 3
+labels: Linux, Terminal
+
+## In het kort
+Nog in te vullen.
+
+---
 vak: Besturingssystemen 
-datum: 2026-12-11
+datum: 2026-12-12
 titel: Linux CLI Basics 2
 labels: Linux, Terminal, SSH, Remote access, Netwerk
 
@@ -153,6 +162,43 @@ $ man ls
 - **Pijltjes of spatie**: Door de handleiding scrollen.
 - **/woord**: Zoeken naar een woord in de handleiding.
 - **q**: De handleiding sluiten.
+
+## Bestanden en mappen beheren
+Met deze vijf commando's maak, kopieer, verplaats en verwijder je bestanden en mappen.
+
+- `touch`: Maakt een nieuw, leeg bestand.
+- `mkdir`: Make directory: maakt een nieuwe map.
+- `cp`: Copy: kopieert een bestand of map.
+- `mv`: Move: verplaatst een bestand of map. Hiermee geef je een bestand ook een nieuwe naam.
+- `rm`: Remove: verwijdert een bestand of map.
+
+```
+$ touch notitie.txt
+$ mkdir oefenen
+$ cp notitie.txt kopie.txt
+$ mv kopie.txt oefenen/
+$ mv notitie.txt nieuwe-naam.txt
+$ rm nieuwe-naam.txt
+$ ls oefenen
+kopie.txt
+```
+
+Let op: `rm` verwijdert meteen, er is geen prullenbak. Voor een map gebruik je `rm -r` (recursive) en `cp -r`, zodat alles in de map meegaat.
+
+## De mappenstructuur van Linux
+Alles in Linux begint bij één map: `/`, de root. Alle andere mappen hangen daaronder, als takken aan een boom.
+
+![De belangrijkste mappen onder de root](afbeeldingen/linux-mappen.png)
+
+- `/bin`: Programma's die je als commando gebruikt, zoals `ls` en `cp`.
+- `/etc`: Instellingen van het systeem, zoals `os-release` en `passwd`.
+- `/home`: De thuismappen van de gebruikers, zoals `/home/jamie`.
+- `/opt`: Extra software die je zelf installeert.
+- `/tmp`: Tijdelijke bestanden. Iedereen mag hier schrijven en na een herstart is het leeg.
+- `/usr`: Programma's en bestanden van gebruikers, de meeste software staat hier.
+- `/var`: Bestanden die steeds veranderen, zoals logbestanden in `/var/log`.
+
+In cybersecurity zijn vooral `/etc` (instellingen en gebruikers), `/var/log` (wat er is gebeurd) en `/tmp` (waar aanvallers vaak hun bestanden neerzetten) interessant.
 
 ---
 vak: Besturingssystemen 
