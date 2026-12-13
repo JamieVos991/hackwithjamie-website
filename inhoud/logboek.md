@@ -39,7 +39,7 @@ afbeelding: afbeeldingen/test.svg
 onderschrift: Een afbeelding bovenaan, onder de titel
 
 ## Wat ik deed
-Vandaag heb ik mijn logboek omgebouwd naar **Markdown-bestanden**. Ik typ nu gewoon tekst in `inhoud/logboek.md` en de site maakt er zelf een mooie pagina van.
+Vandaag heb ik mijn logboek omgebouwd naar **Markdown bestanden**. Ik typ nu gewoon tekst in `inhoud/logboek.md` en de site maakt er zelf een mooie pagina van.
 
 Een lege regel begint een nieuwe alinea, zoals deze. Een link ziet er zo uit: [mijn site](https://hackwithjamie.nl).
 

@@ -4,7 +4,7 @@
   Daaronder een paar regels met  naam: waarde  en dan je tekst.
 
   ---
-  vak: Webontwikkeling          (samenvattingen met hetzelfde vak komen bij elkaar)
+  vak: Web                      (samenvattingen met hetzelfde vak komen bij elkaar)
   datum: 2026-12-10              (mag weg, JJJJ-MM-DD)
   titel: De basis van HTML       (verplicht)
   labels: html, web              (mag weg; woorden om op te zoeken)
@@ -23,7 +23,7 @@
 -->
 
 ---
-vak: Webontwikkeling
+vak: Web
 datum: 2026-12-10
 titel: De basis van HTML
 labels: HTML, Web
@@ -67,15 +67,125 @@ Een complete, kleine pagina.
 
 ---
 vak: Besturingssystemen
+datum: 2026-12-13
+titel: Windows Basics
+labels: Windows, Besturingssysteem, Verkenner, Taakbeheer, Windows beveiliging, Windows Update, Firewall, Accounts
+
+## In het kort
+Elk besturingssysteem werkt net een beetje anders. Windows van Microsoft is het systeem dat de meeste mensen al kennen, van school, werk of thuis.
+
+## Van MS-DOS naar Windows
+Vroeger draaiden computers op MS-DOS: een zwart scherm waarop je commando's moest typen, zonder iconen of muis. In 1985 bracht Microsoft Windows 1.0 uit, een grafische schil (GUI) bovenop DOS, met vensters, menu's en een muis. Daarna kwamen er steeds meer functies bij, tot Windows een compleet besturingssysteem werd. Nu is het het meest gebruikte besturingssysteem op desktops en laptops.
+
+## Inloggen en accounts
+Voordat je het bureaublad ziet, moet je bewijzen wie je bent: *authenticatie*. Je kiest een account en logt in met een wachtwoord, pincode of een andere methode, zoals een vingerafdruk. Je account bepaalt daarna wat je mag doen.
+
+- **Gast**: Tijdelijke toegang met zo min mogelijk rechten. Kan geen instellingen veranderen.
+- **Standaard**: Voor dagelijks gebruik: programma's gebruiken en je eigen instellingen aanpassen, maar niets aan het hele systeem veranderen.
+- **Administrator**: Volledige controle: software installeren, instellingen van het systeem aanpassen en gebruikers beheren.
+
+In cybersecurity werk je zo veel mogelijk met een standaardaccount. Krijgt een aanvaller toegang tot een administratoraccount, dan kan hij alles op de computer.
+
+Je kunt het vergelijken met een vliegveld: het inlogscherm is de beveiligingscontrole, het bureaublad is de vertrekhal waar alles begint.
+
+## Het bureaublad en de taakbalk
+Na het inloggen zie je twee delen:
+
+- **Bureaublad**: De werkplek met bestanden, mappen en snelkoppelingen.
+- **Taakbalk**: De balk onderaan met programma's, systeemtools, instellingen en meldingen.
+
+Op de taakbalk en het bureaublad vind je:
+
+- **Bureaubladpictogrammen**: Snelkoppelingen naar bijvoorbeeld de Prullenbak, mappen en programma's die je vaak gebruikt.
+- **Startmenu**: Programma's, instellingen en de aan/uit knop: afmelden, opnieuw opstarten of afsluiten.
+- **Zoeken**: Programma's, bestanden, mappen en instellingen vinden door een woord te typen.
+- **Taakweergave**: Alle open vensters naast elkaar zien en snel wisselen.
+- **Vastgemaakte apps**: Programma's en mappen die je vaak gebruikt, vast op de taakbalk.
+- **Netwerk en geluid**: Wifi, netwerk en volume.
+- **Datum en tijd**: Klik erop voor een kalender en de instellingen voor datum en tijd.
+- **Meldingen**: Berichten van Windows en programma's, met snelle instellingen.
+
+Er zijn verschillende versies van Windows, zoals Windows 10, Windows 11 en Windows Server. Ze zien er net iets anders uit, maar deze onderdelen hebben ze allemaal.
+
+## Informatie over je computer
+In Instellingen staat onder **Systeem > Info** (in het Engels *About*) een overzicht van je computer: de naam van het apparaat, de processor, het geheugen, de versie van Windows en de beveiliging. Als je op een nieuwe computer werkt, kijk je hier eerst om te weten met welk systeem je te maken hebt.
+
+Snel de versie van Windows zien kan ook: druk op Windows toets + R, typ `winver` en druk op Enter.
+
+## Software bijwerken
+Updates houden je computer veilig en stabiel. Ze bevatten vaak beveiligingspatches, verbeteringen in snelheid en oplossingen voor fouten. Veel aanvallen gebruiken lekken waarvoor al lang een update bestaat, dus bijwerken is een van de belangrijkste dingen die je kunt doen.
+
+**Windows Update** werkt Windows zelf bij, en ook een deel van de ingebouwde programma's en de beveiliging. Je vindt het in Instellingen. Afhankelijk van de instellingen installeert het updates vanzelf.
+
+Andere programma's werken elk op hun eigen manier:
+
+- Ingebouwde programma's werken zichzelf vaak op de achtergrond bij.
+- Programma's van andere makers hebben vaak hun eigen updater.
+- Sommige programma's vragen bij het opstarten of je wilt bijwerken.
+- Bij andere moet je zelf controleren op updates of een nieuw installatiebestand downloaden.
+
+## Instellingen en Configuratiescherm
+Windows heeft twee plekken om het systeem in te stellen:
+
+- **Instellingen**: De moderne plek voor alles: systeem, apparaten, uiterlijk, accounts, netwerk en beveiliging.
+- **Configuratiescherm**: De oudere versie (*Control Panel*). Sommige beheertaken kun je alleen nog hier doen.
+
+In beide pas je onder andere het scherm en geluid aan, beheer je gebruikersaccounts en programma's, stel je het netwerk in en kies je opties voor toegankelijkheid en beveiliging.
+
+## Taakbeheer
+Met Taakbeheer (*Task Manager*) zie je live wat er op je computer gebeurt: welke programma's en processen draaien en hoeveel CPU en geheugen ze gebruiken. Je opent het snel met Ctrl + Shift + Esc. Het is de Windows versie van `ps` en `top` in Linux.
+
+Taakbeheer heeft vijf tabbladen:
+
+- **Processen**: De programma's en achtergrondprocessen die nu draaien, en wat ze gebruiken.
+- **Prestaties**: Grafieken van de CPU, het geheugen, de schijf en het netwerk.
+- **Gebruikers**: Wie er is ingelogd en wat elke gebruiker gebruikt.
+- **Details**: Een technischer overzicht van alle processen, met hun PID.
+- **Services**: Alle Windows services en of ze draaien of gestopt zijn.
+
+Hangt een programma, dan selecteer je het bij Processen en klik je op **Taak beëindigen**. Dat is hetzelfde als `kill` in Linux.
+
+## Windows beveiliging
+Windows heeft ingebouwde beveiliging tegen malware, onveilige programma's en ongewenst netwerkverkeer. Die staat standaard aan. De app **Windows beveiliging** is het dashboard waarin je alles bekijkt en instelt. Het bestaat uit vier delen:
+
+- **Virus en bedreigingsbeveiliging**: Zoekt en verwijdert malware, live op de achtergrond en met scans die je zelf start.
+- **Firewall en netwerkbeveiliging**: Bepaalt welk netwerkverkeer de computer in en uit mag.
+- **App en browserbeheer**: Waarschuwt voor onveilige apps, bestanden en websites.
+- **Apparaatbeveiliging**: Beveiliging die in de hardware zit.
+
+Een map of bestand zelf laten scannen:
+
+1. Open Windows beveiliging en kies **Virus en bedreigingsbeveiliging**.
+2. Klik op **Scanopties**.
+3. Kies **Aangepaste scan** en klik op **Nu scannen**.
+4. Kies de map die je wilt controleren.
+
+Vindt Windows iets, dan zie je via **Details bekijken** welk bestand het is en wat voor bedreiging.
+
+## Windows Defender Firewall
+Een firewall bewaakt de netwerkverbindingen van je computer. Met regels bepaalt hij welke verbindingen wel en niet mogen. Windows Defender Firewall gebruikt drie netwerkprofielen, elk met hun eigen regels:
+
+- **Domein**: Als de computer verbonden is met het netwerk van een organisatie.
+- **Privé**: Voor netwerken die je vertrouwt, zoals thuis of in een lab.
+- **Openbaar**: Voor netwerken die je niet vertrouwt, zoals wifi in een café of op een station. Hier zijn de regels het strengst.
+
+Bij **Geavanceerde instellingen** (snel te openen met Windows toets + R en `wf.msc`) zie je:
+
+1. Alle regels voor binnenkomend verkeer (*inbound*), uitgaand verkeer (*outbound*) en verbindingen.
+2. Per regel de naam, groep, het profiel, of hij aan staat en of hij verkeer toestaat of blokkeert.
+3. Knoppen om nieuwe regels te maken of de lijst te filteren.
+
+---
+vak: Besturingssystemen
 datum: 2026-12-12
 titel: Linux CLI Basics 4
 labels: Linux, Terminal, Cron, Crontab, apt, Pakketten, Repository
 
 ## In het kort
-Met cron laat je Linux taken vanzelf uitvoeren op een vast moment, zoals een back-up elke nacht of een script elk uur. Je schrijft de taken in een crontab, met per regel wanneer het moet gebeuren en welk commando er draait. Daarna lees je hoe je software installeert met apt en hoe je er een extra repository bij zet.
+Met cron laat je Linux taken vanzelf uitvoeren op een vast moment, zoals een backup elke nacht of een script elk uur. Je schrijft de taken in een crontab, met per regel wanneer het moet gebeuren en welk commando er draait. Daarna lees je hoe je software installeert met apt en hoe je er een extra repository bij zet.
 
 ## Taken inplannen (cron)
-Soms wil je dat iets vanzelf gebeurt op een vast moment, zoals elke nacht een back-up maken of elk uur een script draaien. Daarvoor heeft Linux `cron`, een proces dat bij het opstarten begint en op de achtergrond blijft draaien.
+Soms wil je dat iets vanzelf gebeurt op een vast moment, zoals elke nacht een backup maken of elk uur een script draaien. Daarvoor heeft Linux `cron`, een proces dat bij het opstarten begint en op de achtergrond blijft draaien.
 
 Wat `cron` moet doen, staat in een *crontab*: een bestand met op elke regel één taak, een *cron job*. Elke regel heeft zes delen:
 
@@ -131,7 +241,7 @@ Welke repositories `apt` gebruikt, staat in `/etc/apt/sources.list` en in de map
 ## Een repository toevoegen
 Niet alle software zit in de repositories van Ubuntu. Sublime Text, een teksteditor, moet je bijvoorbeeld zelf toevoegen. Dat gaat in vier stappen.
 
-**1. De GPG-sleutel van de ontwikkelaar toevoegen.** Daarmee controleert je systeem dat de software echt van die ontwikkelaar komt en onderweg niet is veranderd. Klopt de sleutel niet, dan downloadt `apt` niets.
+**1. De GPG sleutel van de ontwikkelaar toevoegen.** Daarmee controleert je systeem dat de software echt van die ontwikkelaar komt en onderweg niet is veranderd. Klopt de sleutel niet, dan downloadt `apt` niets.
 
 ```
 $ wget -qO - https://download.sublimetext.com/sublimehq-pub.gpg | sudo gpg --dearmor -o /etc/apt/keyrings/sublimehq.gpg
@@ -165,7 +275,7 @@ Verwijderen gaat andersom: verwijder het bestand uit `/etc/apt/sources.list.d/` 
 
 - **Repository**: Een online verzameling software waar `apt` pakketten uit haalt.
 - **Pakket**: Een programma, klaar om te installeren.
-- **GPG-sleutel**: Een digitale handtekening waarmee je controleert dat software echt van de ontwikkelaar komt.
+- **GPG sleutel**: Een digitale handtekening waarmee je controleert dat software echt van de ontwikkelaar komt.
 - **PPA**: Personal Package Archive: een repository van een persoon of klein team, toe te voegen met `add-apt-repository`.
 
 Let op: in oudere uitleg zie je `apt-key add`. Dat werkt nog maar is verouderd, omdat een sleutel dan voor alle repositories geldt. Met `signed-by` hoort een sleutel bij één repository.
@@ -252,7 +362,7 @@ $ scp jamie@10.10.12.34:/home/jamie/logboek.txt logboek.txt
 ```
 
 - `rapport.txt`: Het bestand op je eigen computer.
-- `jamie@10.10.12.34`: De gebruiker en het IP-adres van de andere computer.
+- `jamie@10.10.12.34`: De gebruiker en het IP adres van de andere computer.
 - `:/home/jamie/...`: Het pad op de andere computer, na de dubbele punt.
 
 ## Bestanden delen met een webserver (python3)
@@ -264,7 +374,7 @@ $ python3 -m http.server
 Serving HTTP on 0.0.0.0 port 8000 (http://0.0.0.0:8000/) ...
 ```
 
-Op een andere computer download je een bestand dan met `wget`. Zet het poortnummer `:8000` achter het IP-adres:
+Op een andere computer download je een bestand dan met `wget`. Zet het poortnummer `:8000` achter het IP adres:
 
 ```
 $ wget http://10.10.12.34:8000/script.sh
@@ -272,7 +382,7 @@ $ wget http://10.10.12.34:8000/script.sh
 'script.sh' saved
 ```
 
-- `-m http.server`: Start de webserver-module van Python.
+- `-m http.server`: Start de webservermodule van Python.
 - `8000`: De poort waarop de server luistert. Die moet in het adres staan.
 - `Ctrl + C`: De server stoppen.
 
@@ -321,7 +431,7 @@ Eigenlijk stuurt `kill` een signaal naar het proces. Het signaal bepaalt hoe net
 ## Hoe processen starten
 Het besturingssysteem verdeelt de computer met *namespaces* in stukken, als de punten van een taart. Elk proces krijgt een deel van de CPU en het geheugen. Processen zien alleen andere processen in dezelfde namespace. Dat is goed voor de veiligheid, omdat processen zo van elkaar gescheiden zijn.
 
-Als de computer opstart, start eerst het init-proces. Op Ubuntu is dat `systemd`, met PID 1. Het zit tussen het besturingssysteem en de gebruiker in en beheert de andere processen.
+Als de computer opstart, start eerst het initproces. Op Ubuntu is dat `systemd`, met PID 1. Het zit tussen het besturingssysteem en de gebruiker in en beheert de andere processen.
 
 Elk programma dat je daarna start, is een *child process* (kindproces) van `systemd`. Het draait als eigen proces met een eigen PID, maar `systemd` houdt er toezicht op.
 
@@ -330,7 +440,7 @@ Elk programma dat je daarna start, is een *child process* (kindproces) van `syst
 - **Child process**: Een proces dat door een ander proces is gestart.
 
 ## Services beheren (systemctl)
-Sommige programma's moeten altijd draaien, zoals een webserver, een database of een SSH-server. Zo'n programma op de achtergrond heet een service. Met `systemctl` vertel je `systemd` wat het met een service moet doen.
+Sommige programma's moeten altijd draaien, zoals een webserver, een database of een SSH server. Zo'n programma op de achtergrond heet een service. Met `systemctl` vertel je `systemd` wat het met een service moet doen.
 
 ```
 systemctl <optie> <service>
@@ -395,14 +505,14 @@ Servers staan meestal niet naast je, maar ergens in een datacenter of in de clou
 ## Kernpunten
 - Met SSH bedien je een andere computer via het netwerk, alsof je ervoor zit. Alles gaat via de command line.
 - De verbinding is versleuteld: wachtwoorden en commando's zijn onderweg niet te lezen voor anderen.
-- Om in te loggen heb je het IP-adres van de computer nodig en een gebruikersnaam en wachtwoord van een account dat daar bestaat.
+- Om in te loggen heb je het IP adres van de computer nodig en een gebruikersnaam en wachtwoord van een account dat daar bestaat.
 - Na het inloggen draait elk commando op de andere computer, niet op je eigen. Aan de prompt zie je waar je zit.
 - In cybersecurity gebruik je SSH overal: om servers te beheren, om in te loggen op oefenmachines in een CTF en om te controleren of een server goed beveiligd is.
 
 ## Begrippen
 - **SSH**: Secure Shell: een protocol om veilig op afstand in te loggen op een computer.
 - **Protocol**: Afspraken over hoe twee computers met elkaar communiceren.
-- **IP-adres**: Het adres van een computer in een netwerk, zoals `10.10.12.34`.
+- **IP adres**: Het adres van een computer in een netwerk, zoals `10.10.12.34`.
 - **Versleuteling**: Gegevens onleesbaar maken voor iedereen behalve de ontvanger.
 - **Remote access**: Een computer op afstand gebruiken, via het netwerk.
 - **Prompt**: De tekst voor je cursor, zoals `jamie@server:~$`. Die laat zien als wie en op welke computer je werkt.
@@ -410,11 +520,11 @@ Servers staan meestal niet naast je, maar ergens in een datacenter of in de clou
 ## Inloggen op een andere computer (SSH)
 SSH (Secure Shell) is een protocol waarmee twee computers veilig met elkaar praten over een netwerk. Alles wat je verstuurt wordt versleuteld, zodat niemand onderweg kan meelezen. Pas op de andere computer wordt het weer leesbaar. Dat idee, gegevens beschermen terwijl ze onderweg zijn, is een basis van cybersecurity.
 
-Met SSH log je in op een computer op afstand en gebruik je hem alsof je ervoor zit. Veel Linux-servers hebben geen bureaublad, dus je werkt via de command line.
+Met SSH log je in op een computer op afstand en gebruik je hem alsof je ervoor zit. Veel Linux servers hebben geen bureaublad, dus je werkt via de command line.
 
 Je hebt twee dingen nodig:
 
-- **IP-adres**: Het adres van de computer waarop je wilt inloggen.
+- **IP adres**: Het adres van de computer waarop je wilt inloggen.
 - **Gebruiker en wachtwoord**: Een account dat op die computer bestaat.
 
 ```
@@ -519,12 +629,12 @@ labels: Linux, Terminal, Bash, Commando's
 In cybersecurity zit Linux overal: op servers, in securitytools en in hacking omgevingen. Maar voordat je iets kunt verdedigen of onderzoeken, moet je eerst weten hoe je je door Linux beweegt met de command line (CLI).
 
 ## Kernpunten
-- De terminal is een tekstgebaseerde interface waarmee je een Linux-systeem bedient. In plaats van te klikken in een GUI typ je commando's die de computer vertellen wat hij moet doen.
+- De terminal is een tekstgebaseerde interface waarmee je een Linux systeem bedient. In plaats van te klikken in een GUI typ je commando's die de computer vertellen wat hij moet doen.
 - Professionals gebruiken de terminal omdat het sneller is dan klikken en omdat het meer controle geeft. Sommige securitytools werken bovendien alleen in de terminal.
 
 ## Begrippen
 - **Terminal**: Het venster waarin je commando's typt.
-- **CLI**: Command-line interface: een computer bedienen door tekst te typen.
+- **CLI**: Command line interface: een computer bedienen door tekst te typen.
 - **GUI**: Graphical user interface: een computer bedienen met vensters, knoppen en de muis.
 - **Shell**: Het programma dat je commando's leest en uitvoert, meestal Bash.
 - **Map**: Een plek waar bestanden staan, in het Engels directory.
@@ -553,11 +663,11 @@ $ uname -a
 Linux laptop 6.8.0-45-generic #45-Ubuntu SMP x86_64 x86_64 x86_64 GNU/Linux
 ```
 
-- **Linux**: Het systeem draait op de Linux-kernel.
+- **Linux**: Het systeem draait op de Linux kernel.
 - **laptop**: De hostnaam, de naam van de computer.
 - **6.8.0-45-generic**: De versie van de kernel. Handig om op te zoeken of er bekende lekken in zitten.
 - **x86_64**: Het type processor, hier 64-bit.
-- **GNU/Linux**: Het soort besturingssysteem: de Linux-kernel plus de GNU-tools.
+- **GNU/Linux**: Het soort besturingssysteem: de Linux kernel plus de GNU tools.
 
 Met alleen `uname` zie je alleen de naam: `Linux`.
 
@@ -644,7 +754,7 @@ ID=ubuntu
 ID_LIKE=debian
 ```
 
-`os-release` vertelt welke Linux-versie (distributie) er draait, duidelijker dan `uname`. Hier is het Ubuntu 24.04, gebaseerd op Debian.
+`os-release` vertelt welke Linux versie (distributie) er draait, duidelijker dan `uname`. Hier is het Ubuntu 24.04, gebaseerd op Debian.
 
 - `/etc`: De map met instellingen van het systeem.
 - `cat`: Laat de inhoud van een bestand zien.
