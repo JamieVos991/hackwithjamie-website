@@ -68,11 +68,125 @@ Een complete, kleine pagina.
 ---
 vak: Besturingssystemen
 datum: 2026-12-14
+titel: Operating System Security
+labels: Besturingssysteem, Beveiliging, Hardware, CIA, Wachtwoorden, Authenticatie, Bestandsrechten, Malware, Ransomware
+
+## In het kort
+Of je nu een telefoon, laptop of een andere computer gebruikt: je werkt altijd met een besturingssysteem. Het besturingssysteem zit tussen de hardware en je programma's in. Omdat er op je apparaten veel privé informatie staat, moet je het besturingssysteem goed beveiligen.
+
+## Hardware
+Hardware is alles van een computer wat je kunt aanraken: het scherm, het toetsenbord, de printer, een USB stick en het moederbord.
+
+- **Moederbord**: Het hoofdonderdeel van de computer. Alle andere hardware is erop aangesloten.
+- **CPU**: De processor, die alle berekeningen uitvoert.
+- **RAM**: Het werkgeheugen, waar programma's tijdelijk in staan terwijl ze draaien.
+- **HDD of SSD**: De opslag, waar je bestanden blijven staan als de computer uit is.
+
+Hardware alleen is niet genoeg om je programma's te gebruiken. Er is iets nodig dat de onderdelen aanstuurt: het besturingssysteem.
+
+## Wat is een besturingssysteem?
+Het besturingssysteem (*Operating System*, OS) is de laag tussen de hardware en de programma's die je gebruikt, zoals een browser (Firefox, Chrome, Safari) of een chatapp (Signal, WhatsApp, Telegram). Programma's draaien niet direct op de hardware, maar bovenop het besturingssysteem. Het besturingssysteem bepaalt met regels hoe programma's de hardware mogen gebruiken.
+
+```
+  Programma's   (browser, chatapp, games)
+        ↓
+  Besturingssysteem   (Windows, macOS, Linux, Android)
+        ↓
+  Hardware   (CPU, RAM, opslag, scherm)
+```
+
+Er zijn besturingssystemen voor verschillende apparaten:
+
+- **Laptops en desktops**: Windows 11 en macOS.
+- **Smartphones**: Android en iOS.
+- **Servers**: [Windows Server](https://www.microsoft.com/en-us/windows-server/), [IBM AIX](https://www.ibm.com/products/aix) en [Oracle Solaris](https://www.oracle.com/solaris).
+- **Computers en servers**: Linux werkt op allebei.
+
+Op [Statcounter](https://gs.statcounter.com/os-market-share) zie je welke besturingssystemen het meest gebruikt worden om te internetten.
+
+## De CIA driehoek
+Bij beveiliging bescherm je altijd drie dingen. Samen heten ze de CIA driehoek:
+
+![De CIA driehoek: vertrouwelijkheid, integriteit en beschikbaarheid](afbeeldingen/cia-driehoek.svg)
+
+
+- **Confidentiality (vertrouwelijkheid)**: Geheime en privé informatie is alleen te zien voor de mensen voor wie het bedoeld is.
+- **Integrity (integriteit)**: Niemand kan je bestanden ongemerkt veranderen, niet op je computer en niet terwijl ze over het netwerk gaan.
+- **Availability (beschikbaarheid)**: Je laptop of telefoon werkt wanneer jij hem wilt gebruiken.
+
+Bij elke aanval gaat minstens een van deze drie mis. Een datalek raakt de vertrouwelijkheid, een aangepast bestand de integriteit en ransomware of een DDoS aanval de beschikbaarheid.
+
+## Drie zwakke plekken
+Aanvallers proberen altijd een van de drie delen van de CIA driehoek te raken. Daarvoor zoeken ze vaak naar drie zwakke plekken:
+
+1. Zwakke wachtwoorden.
+2. Zwakke bestandsrechten.
+3. Kwaadaardige programma's.
+
+## Authenticatie en zwakke wachtwoorden
+Authenticatie is bewijzen wie je bent, op je eigen computer of op een systeem op afstand. Dat kan op drie manieren:
+
+- **Iets wat je weet**: Een wachtwoord of pincode.
+- **Iets wat je bent**: Een vingerafdruk of je gezicht.
+- **Iets wat je hebt**: Je telefoon, waarop je een code per sms of in een app krijgt.
+
+Gebruik je twee van deze manieren samen, dan heet dat tweestapsverificatie (2FA). Zelfs als iemand je wachtwoord heeft, kan hij dan niet zomaar inloggen.
+
+Wachtwoorden zijn de meest gebruikte manier, en daarom ook het meest aangevallen. Veel mensen kiezen een wachtwoord dat makkelijk te raden is, gebruiken overal hetzelfde wachtwoord, of gebruiken persoonlijke dingen zoals hun geboortedatum of de naam van hun huisdier. Aanvallers weten dat en proberen die als eerste.
+
+Het Britse NCSC heeft een lijst gepubliceerd van de [100.000 meest gebruikte wachtwoorden](https://www.ncsc.gov.uk/blog-post/passwords-passwords-everywhere). Dit is de top 20:
+
+```
+ 1  123456        11  1234567890
+ 2  123456789     12  123123
+ 3  qwerty        13  000000
+ 4  password      14  iloveyou
+ 5  111111        15  1234
+ 6  12345678      16  1q2w3e4r5t
+ 7  abc123        17  qwertyuiop
+ 8  1234567       18  123
+ 9  password1     19  monkey
+10  12345         20  dragon
+```
+
+Wat opvalt:
+
+- **Reeksen cijfers**: 123, 1234, 12345 tot en met 1234567890.
+- **Gewone woorden**: password, iloveyou, monkey en dragon.
+- **Toetsenbordpatronen**: qwerty, qwertyuiop en 1q2w3e4r5t lijken ingewikkeld, maar volgen gewoon de toetsen op je toetsenbord.
+
+Een goed wachtwoord:
+
+- Is lang, bijvoorbeeld een zin van een paar woorden die niets met elkaar te maken hebben.
+- Gebruik je maar voor één account.
+- Bewaar je in een wachtwoordmanager.
+
+Letters vervangen door cijfers, zoals `W4chtw00rd`, helpt nauwelijks. Aanvallers proberen die vervangingen als eerste.
+
+## Zwakke bestandsrechten
+Goede beveiliging volgt het principe van *least privilege*: iedereen krijgt alleen toegang tot wat hij nodig heeft voor zijn werk, en niet meer. Plan je een reis met vrienden, dan deel je de bestanden alleen met wie meegaat, niet met iedereen. Kort gezegd: wie mag waarbij?
+
+Zijn de rechten op bestanden te ruim, dan raakt dat twee delen van de CIA driehoek:
+
+- **Vertrouwelijkheid**: Een aanvaller kan bestanden lezen die hij niet zou mogen zien.
+- **Integriteit**: Een aanvaller kan bestanden veranderen die hij niet zou mogen aanpassen.
+
+## Kwaadaardige programma's
+Kwaadaardige programma's (malware) kunnen alle drie de delen van de CIA driehoek raken, afhankelijk van het soort.
+
+- **Trojaans paard**: Lijkt een normaal programma, maar geeft de aanvaller stiekem toegang tot je computer. Hij kan dan je bestanden lezen en veranderen. Dat raakt de vertrouwelijkheid en integriteit.
+- **Ransomware**: Versleutelt al je bestanden, zodat ze onleesbaar worden. De aanvaller vraagt losgeld (*ransom*) voor de sleutel om ze terug te krijgen. Dat raakt de beschikbaarheid.
+
+De beste bescherming tegen ransomware is een goede backup die niet aan je computer vastzit. Dan kun je je bestanden terugzetten zonder te betalen.
+
+---
+vak: Besturingssystemen
+datum: 2026-12-14
 titel: Windows CLI Basics
 labels: Windows, CMD, Opdrachtprompt, Terminal, dir, cd, type, whoami, systeminfo, ipconfig, Netwerk
 
 ## In het kort
-Windows is een van de meest gebruikte besturingssystemen op werkplekken. In cybersecurity onderzoek je dus vaak Windows computers, vooral de desktops en laptops van medewerkers. Veel echte aanvallen en onderzoeken gaan over Windows systemen. Daarom leer je hier werken met de Opdrachtprompt: door mappen bewegen, informatie zoeken en gegevens over het systeem opvragen.
+Windows is een van de meest gebruikte besturingssystemen op werkplekken. In cybersecurity onderzoek je dus vaak Windows computers, vooral de desktops en laptops van medewerkers. Veel echte aanvallen en onderzoeken gaan over Windows systemen.
 
 ## Wat is de Opdrachtprompt?
 De Opdrachtprompt (*Command Prompt*, vaak CMD genoemd) is de tekstinterface van Windows. In plaats van te klikken op mappen en menu's typ je commando's die precies zeggen wat Windows moet doen: bestanden laten zien, naar een andere map gaan of informatie over het systeem opvragen. Het ziet er simpel uit, maar het is een krachtig hulpmiddel dat veel wordt gebruikt.

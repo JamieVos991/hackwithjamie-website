@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 520" font-family="system-ui, -apple-system, Segoe UI, sans-serif" role="img" aria-label="De CIA driehoek: Confidentiality, Integrity en Availability">
+  <rect width="600" height="520" fill="#f4f6f8"/>
+  <g stroke="#f4f6f8" stroke-width="6" stroke-linejoin="round">
+    <polygon points="300,14 157,262 443,262" fill="#1f8fd6"/>
+    <polygon points="157,262 14,508 300,508" fill="#1f8fd6"/>
+    <polygon points="443,262 300,508 586,508" fill="#1f8fd6"/>
+    <polygon points="157,262 443,262 300,508" fill="#1559a8"/>
+  </g>
+  <g fill="#ffffff" text-anchor="middle" font-weight="700">
+    <text x="300" y="200" font-size="26">Confidentiality</text>
+    <text x="300" y="228" font-size="17" font-weight="500" opacity="0.9">vertrouwelijkheid</text>
+    <text x="157" y="450" font-size="26">Integrity</text>
+    <text x="157" y="478" font-size="17" font-weight="500" opacity="0.9">integriteit</text>
+    <text x="443" y="450" font-size="26">Availability</text>
+    <text x="443" y="478" font-size="17" font-weight="500" opacity="0.9">beschikbaarheid</text>
+    <text x="300" y="352" font-size="64">CIA</text>
+  </g>
+  <!-- slot -->
+  <g transform="translate(300 118)" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round">
+    <path d="M-18 -4 v-14 a18 18 0 0 1 36 0 v14"/>
+    <rect x="-28" y="-4" width="56" height="42" rx="7" fill="#ffffff" stroke="none"/>
+    <circle cx="0" cy="14" r="5" fill="#1f8fd6" stroke="none"/>
+    <rect x="-2.5" y="16" width="5" height="12" fill="#1f8fd6" stroke="none"/>
+  </g>
+  <!-- handdruk: twee pijlen die in elkaar grijpen = niets veranderd -->
+  <g transform="translate(157 385)" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-34 -8 h50 l-12 -12"/>
+    <path d="M34 8 h-50 l12 12"/>
+  </g>
+  <!-- vinkje -->
+  <g transform="translate(443 385)" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <circle r="28"/>
+    <path d="M-12 0 l8 9 l17 -19"/>
+  </g>
+</svg>
