@@ -67,6 +67,177 @@ Een complete, kleine pagina.
 
 ---
 vak: Besturingssystemen
+datum: 2026-12-14
+titel: Windows CLI Basics
+labels: Windows, CMD, Opdrachtprompt, Terminal, dir, cd, type, whoami, systeminfo, ipconfig, Netwerk
+
+## In het kort
+Windows is een van de meest gebruikte besturingssystemen op werkplekken. In cybersecurity onderzoek je dus vaak Windows computers, vooral de desktops en laptops van medewerkers. Veel echte aanvallen en onderzoeken gaan over Windows systemen. Daarom leer je hier werken met de Opdrachtprompt: door mappen bewegen, informatie zoeken en gegevens over het systeem opvragen.
+
+## Wat is de Opdrachtprompt?
+De Opdrachtprompt (*Command Prompt*, vaak CMD genoemd) is de tekstinterface van Windows. In plaats van te klikken op mappen en menu's typ je commando's die precies zeggen wat Windows moet doen: bestanden laten zien, naar een andere map gaan of informatie over het systeem opvragen. Het ziet er simpel uit, maar het is een krachtig hulpmiddel dat veel wordt gebruikt.
+
+Je opent het door op de Windows toets te drukken, `cmd` te typen en op Enter te drukken.
+
+```
+Microsoft Windows [Version 10.0.22631]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\Jamie>
+```
+
+Voor het `>` teken zie je in welke map je nu staat. Het is hetzelfde idee als de terminal in Linux, alleen werken sommige commando's anders.
+
+- **CMD**: Command Prompt, de Opdrachtprompt van Windows.
+- **Prompt**: De tekst voor je cursor, zoals `C:\Users\Jamie>`, die laat zien waar je bent.
+- **PowerShell**: Een nieuwere en krachtigere tekstinterface van Windows, naast CMD.
+
+## Waarom de terminal?
+- Het is sneller dan klikken.
+- Het geeft meer controle over het systeem.
+- Veel securitytools werken alleen in de terminal.
+
+## Waar ben ik? (cd)
+Typ `cd` zonder iets erachter en je ziet het volledige pad van de map waar je nu staat. Meestal is dat je eigen gebruikersmap. In Linux doe je dit met `pwd`.
+
+```
+C:\Users\Jamie>cd
+C:\Users\Jamie
+```
+
+## Wat staat er in deze map? (dir)
+Met `dir` zie je de bestanden en mappen in de map waar je nu bent. Het is de Windows versie van `ls`.
+
+```
+C:\Users\Jamie>dir
+ Directory of C:\Users\Jamie
+
+14-12-2026  09:12    <DIR>          Desktop
+14-12-2026  09:12    <DIR>          Documents
+14-12-2026  09:12    <DIR>          Downloads
+14-12-2026  09:30                42 notities.txt
+```
+
+Sommige bestanden en mappen zijn verborgen en zie je niet met een gewone `dir`. Met `dir /a` (all) zie je alles, ook wat verborgen is, net als `ls -a` in Linux.
+
+```
+C:\Users\Jamie>dir /a
+14-12-2026  09:12    <DIR>          AppData
+14-12-2026  09:12    <DIR>          Desktop
+14-12-2026  09:12    <DIR>          Documents
+...
+```
+
+Verborgen betekent niet geheim. Windows laat die bestanden alleen standaard niet zien, zodat je er niet per ongeluk aan zit.
+
+- `dir`: De bestanden en mappen in deze map laten zien.
+- `dir /a`: Alles laten zien, ook verborgen bestanden en mappen.
+
+Let op: in Windows beginnen opties met een slash `/`, in Linux met een streepje.
+
+## Naar een map gaan (cd)
+Met `cd` en de naam van een map ga je naar die map. Met `cd ..` ga je een map omhoog.
+
+```
+C:\Users\Jamie>cd Documents
+C:\Users\Jamie\Documents>cd ..
+C:\Users\Jamie>
+```
+
+Zit er een spatie in het pad, zet het dan tussen aanhalingstekens: `cd "C:\Users\Jamie\Mijn projecten"`.
+
+- `cd map`: Naar een map gaan.
+- `cd ..`: Een map omhoog.
+- `cd \`: Helemaal naar het begin van de schijf, bijvoorbeeld `C:\`.
+
+## Waar staat dit bestand? (dir /s)
+Weet je alleen de naam van een bestand, laat Windows dan zoeken met `dir /s` en de bestandsnaam. De `/s` (subfolders) doorzoekt de map waar je staat en alle mappen daaronder. Het is de Windows versie van `find`.
+
+```
+C:\Users\Jamie>dir /s task_brief.txt
+ Directory of C:\Users\Jamie\AppData\Local\Temp\werk
+
+14-12-2026  09:40               128 task_brief.txt
+               1 File(s)            128 bytes
+```
+
+Bovenaan de uitkomst staat de map waarin het bestand zit. Begin het zoeken in je gebruikersmap, dan zoekt Windows door al je eigen mappen.
+
+## Een bestand lezen (type)
+Ga eerst naar de map uit de zoekresultaten en controleer met `dir` of het bestand er staat. Met `type` laat je daarna de inhoud zien, net als `cat` in Linux.
+
+```
+C:\Users\Jamie>cd "C:\Users\Jamie\AppData\Local\Temp\werk"
+C:\Users\Jamie\AppData\Local\Temp\werk>type task_brief.txt
+Goed gevonden! Je volgende taak: zoek uit op welk systeem je werkt.
+```
+
+## Wie ben ik? (whoami)
+Een van de eerste dingen die je op een systeem controleert: met welk account ben je ingelogd? Elk account heeft andere rechten, dus dit bepaalt wat je kunt doen. Het commando is hetzelfde als in Linux.
+
+```
+C:\Users\Jamie>whoami
+laptop\jamie
+```
+
+Voor de backslash staat de naam van de computer (of het domein), erachter je gebruikersnaam.
+
+## Hoe heet deze computer? (hostname)
+Elke Windows computer heeft een naam. Op een werkplek herken je zo welke computer in het netwerk welke is.
+
+```
+C:\Users\Jamie>hostname
+laptop
+```
+
+## Welke Windows draait hier? (systeminfo)
+Met `systeminfo` krijg je een lange lijst met informatie over het systeem. Je hoeft niet alles te begrijpen. Let vooral op deze regels:
+
+```
+C:\Users\Jamie>systeminfo
+Host Name:        LAPTOP
+OS Name:          Microsoft Windows 11 Pro
+OS Version:       10.0.22631 N/A Build 22631
+System Type:      x64-based PC
+...
+```
+
+- **OS Name**: Welke Windows het is, bijvoorbeeld Windows 11 Pro.
+- **OS Version**: Het precieze versienummer en buildnummer. Handig om op te zoeken of er bekende lekken in zitten.
+- **System Type**: Of het een 32 of 64 bit systeem is. `x64` betekent 64 bit.
+
+Het is de Windows versie van `uname -a` en `cat /etc/os-release` samen.
+
+## Hoe zit deze computer in het netwerk? (ipconfig)
+Met `ipconfig` zie je de netwerkinstellingen van de computer.
+
+```
+C:\Users\Jamie>ipconfig
+Ethernet adapter Ethernet:
+   IPv4 Address. . . . . . . . . . . : 192.168.1.25
+   Subnet Mask . . . . . . . . . . . : 255.255.255.0
+   Default Gateway . . . . . . . . . : 192.168.1.1
+```
+
+- **IPv4 Address**: Het IP adres van deze computer in het netwerk.
+- **Default Gateway**: Het adres van de router. Daarlangs gaat het verkeer naar andere netwerken en internet.
+
+Met deze gegevens zie je hoe een computer met het netwerk verbonden is. In Linux doe je dit met `ip a`.
+
+## Linux en Windows naast elkaar
+- `pwd`: In Windows is dit `cd` zonder iets erachter.
+- `ls`: In Windows is dit `dir`.
+- `ls -a`: In Windows is dit `dir /a`.
+- `cd ..`: Werkt in Windows hetzelfde.
+- `find`: In Windows zoek je met `dir /s`.
+- `cat`: In Windows is dit `type`.
+- `whoami`: Werkt in Windows hetzelfde.
+- `hostname`: Werkt in Windows hetzelfde.
+- `uname -a`: In Windows zie je dit met `systeminfo`.
+- `ip a`: In Windows is dit `ipconfig`.
+
+---
+vak: Besturingssystemen
 datum: 2026-12-13
 titel: Windows Basics
 labels: Windows, Besturingssysteem, Verkenner, Taakbeheer, Windows beveiliging, Windows Update, Firewall, Accounts
