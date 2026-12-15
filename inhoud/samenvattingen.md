@@ -249,21 +249,6 @@ Verborgen betekent niet geheim. Windows laat die bestanden alleen standaard niet
 
 Let op: in Windows beginnen opties met een slash `/`, in Linux met een streepje.
 
-## Naar een map gaan (cd)
-Met `cd` en de naam van een map ga je naar die map. Met `cd ..` ga je een map omhoog.
-
-```
-C:\Users\Jamie>cd Documents
-C:\Users\Jamie\Documents>cd ..
-C:\Users\Jamie>
-```
-
-Zit er een spatie in het pad, zet het dan tussen aanhalingstekens: `cd "C:\Users\Jamie\Mijn projecten"`.
-
-- `cd map`: Naar een map gaan.
-- `cd ..`: Een map omhoog.
-- `cd \`: Helemaal naar het begin van de schijf, bijvoorbeeld `C:\`.
-
 ## Waar staat dit bestand? (dir /s)
 Weet je alleen de naam van een bestand, laat Windows dan zoeken met `dir /s` en de bestandsnaam. De `/s` (subfolders) doorzoekt de map waar je staat en alle mappen daaronder. Het is de Windows versie van `find`.
 
