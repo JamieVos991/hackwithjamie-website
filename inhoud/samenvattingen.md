@@ -87,13 +87,7 @@ Hardware alleen is niet genoeg om je programma's te gebruiken. Er is iets nodig 
 ## Wat is een besturingssysteem?
 Het besturingssysteem (*Operating System*, OS) is de laag tussen de hardware en de programma's die je gebruikt, zoals een browser (Firefox, Chrome, Safari) of een chatapp (Signal, WhatsApp, Telegram). Programma's draaien niet direct op de hardware, maar bovenop het besturingssysteem. Het besturingssysteem bepaalt met regels hoe programma's de hardware mogen gebruiken.
 
-```
-  Programma's   (browser, chatapp, games)
-        ↓
-  Besturingssysteem   (Windows, macOS, Linux, Android)
-        ↓
-  Hardware   (CPU, RAM, opslag, scherm)
-```
+![Programma's draaien op het besturingssysteem, en het besturingssysteem stuurt de hardware aan](afbeeldingen/os-lagen.svg)
 
 Er zijn besturingssystemen voor verschillende apparaten:
 

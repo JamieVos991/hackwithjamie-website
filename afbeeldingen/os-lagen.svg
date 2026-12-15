@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" font-family="system-ui, -apple-system, Segoe UI, sans-serif" role="img" aria-label="Drie lagen: programma's bovenop het besturingssysteem, het besturingssysteem bovenop de hardware">
+  <rect width="600" height="360" fill="#f4f6f8"/>
+  <defs>
+    <marker id="pijl" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#5b6b7b"/>
+    </marker>
+  </defs>
+
+  <g text-anchor="middle">
+    <rect x="60" y="24" width="480" height="76" rx="10" fill="#4fb0ea"/>
+    <text x="300" y="58" font-size="24" font-weight="700" fill="#ffffff">Programma's</text>
+    <text x="300" y="84" font-size="16" fill="#ffffff" opacity="0.92">browser, chatapp, games</text>
+
+    <rect x="60" y="142" width="480" height="76" rx="10" fill="#1f8fd6"/>
+    <text x="300" y="176" font-size="24" font-weight="700" fill="#ffffff">Besturingssysteem</text>
+    <text x="300" y="202" font-size="16" fill="#ffffff" opacity="0.92">Windows, macOS, Linux, Android</text>
+
+    <rect x="60" y="260" width="480" height="76" rx="10" fill="#1559a8"/>
+    <text x="300" y="294" font-size="24" font-weight="700" fill="#ffffff">Hardware</text>
+    <text x="300" y="320" font-size="16" fill="#ffffff" opacity="0.92">CPU, RAM, opslag, scherm</text>
+  </g>
+
+  <g stroke="#5b6b7b" stroke-width="2.5" marker-end="url(#pijl)">
+    <line x1="300" y1="104" x2="300" y2="134"/>
+    <line x1="300" y1="222" x2="300" y2="252"/>
+  </g>
+</svg>
