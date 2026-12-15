@@ -23,6 +23,129 @@
 -->
 
 ---
+vak: Hardware
+datum: 2026-12-15
+titel: Hardware Basics
+labels: Hardware, Moederbord, CPU, GPU, RAM, SSD, HDD, Voeding, Netwerkadapter
+
+## In het kort
+Hardware is alles van een computer wat je kunt aanraken. Elk onderdeel heeft zijn eigen taak, en samen vormen ze een werkende computer. Het besturingssysteem stuurt al deze onderdelen aan.
+
+## De onderdelen
+- **Moederbord**: De grote printplaat waar alles op aansluit. Het verbindt alle onderdelen, zodat ze met elkaar kunnen praten.
+- **CPU**: De processor, het brein van de computer. Hij voert alle berekeningen en opdrachten uit. Hoe meer kernen (*cores*) en hoe hoger de snelheid (in GHz), hoe meer hij tegelijk aankan.
+- **GPU**: De videokaart. Rekent alles uit wat je op het scherm ziet, zoals games en video. Omdat hij heel veel kleine berekeningen tegelijk doet, wordt hij ook gebruikt voor AI en het kraken van wachtwoorden.
+- **RAM**: Het werkgeheugen. Hier staan programma's en bestanden waar je nu mee werkt, zodat de CPU er snel bij kan. Als de computer uitgaat, is het leeg.
+- **SSD of HDD**: De opslag, waar je bestanden blijven staan als de computer uit is. Een HDD heeft een draaiende schijf en is goedkoop maar traag. Een SSD heeft geen bewegende delen en is veel sneller.
+- **Voeding**: De power supply (PSU). Zet de stroom uit het stopcontact om naar de spanning die de onderdelen nodig hebben.
+- **Netwerkadapter**: Verbindt de computer met een netwerk, via een kabel (ethernet) of draadloos (wifi). Elke adapter heeft een eigen MAC adres.
+
+## Zo werken ze samen
+Je start een programma. Het staat op de **SSD**, wordt in het **RAM** geladen en de **CPU** voert het uit. Wat je ziet, rekent de **GPU** uit. Haalt het programma iets van internet, dan gaat dat via de **netwerkadapter**. Het **moederbord** verbindt alles, en de **voeding** geeft iedereen stroom.
+
+---
+vak: Netwerken
+datum: 2026-12-15
+titel: Client-Server Basics
+labels: Netwerk, Client, Server, Request, Response, Protocol, Poort, DNS, IP adres
+
+## In het kort
+Hoe computers diensten aan elkaar leveren, is goed uit te leggen met een pizzeria. Alice en Bob willen pizza. Alice kiest van het menu van Luigi's Pizza, Bob zoekt het adres op in zijn navigatie, rijdt erheen en bestelt een grote pepperoni pizza. Hij neemt de pizza mee naar huis. Elke stap in dit verhaal heeft een tegenhanger in hoe computers met elkaar praten.
+
+## Service, client en server
+Luigi's biedt een dienst aan: pizza's om mee te nemen. Alice is de **client** die iets wil, Bob brengt haar bestelling weg en Luigi's is de **server** die de bestelling klaarmaakt. Op een computer is je browser de client die een webpagina opvraagt, en de server is het systeem dat die pagina teruggeeft.
+
+Belangrijk: de client begint altijd. Een server stuurt niet uit zichzelf iets, hij wacht op een vraag.
+
+## Request en response
+- **Request**: De vraag van de client. Alice vraagt Luigi's om een pepperoni pizza. Bob brengt de vraag alleen maar over, de vraag is niet aan hem gericht.
+- **Response**: Het antwoord van de server. Dat kan de pizza zijn, maar ook een foutmelding: de pepperoni is op, of de bestelling was niet te begrijpen.
+
+Bij een website is het precies zo: de browser vraagt een pagina op, de server stuurt de pagina terug of geeft een foutmelding zoals 404 (niet gevonden).
+
+## Protocol
+Alice bestelt in een taal die Luigi's begrijpt en kiest alleen wat op het menu staat. Bob snapt de bestelling, brengt hem weg en komt terug met een antwoord dat Alice ook snapt. Bob speelt hier de rol van een **protocol**: de afspraken over hoe een client en een server met elkaar praten. Een protocol legt vast:
+- welke opdrachten client en server kennen, zoals het commando GET;
+- hoe een request is opgebouwd, bijvoorbeeld eerst de opdracht en dan wat je wilt;
+- welke taal en schrijfwijze (syntax) gebruikt wordt;
+- welk antwoord bij welke vraag hoort;
+- wat de server terugstuurt als een request fout is, zoals "geen pepperoni meer".
+
+## Poort
+Een **poort** geeft aan welke dienst op een computer je wilt bereiken. Stel dat Luigi's drie deuren heeft: deur A voor afhalen, deur B voor het restaurant en deur C voor bezorging. Wie wil afhalen, gaat altijd door deur A.
+
+Een server werkt net zo. Hij kan meerdere diensten tegelijk draaien, en elke dienst luistert op een eigen poortnummer. Een client moet dus het juiste nummer gebruiken, bijvoorbeeld 80 voor HTTP, 443 voor HTTPS en 22 voor SSH.
+
+## DNS
+Alice wist alleen de naam van de pizzeria, niet waar die zat. Bob typte "Luigi's Pizza" in zijn navigatie en kreeg de locatie terug.
+
+**DNS** (Domain Name System) doet hetzelfde voor computers: je geeft de naam van een website, en DNS zoekt op op welk **IP adres** de server staat. Een IP adres is het huisadres van een computer op het netwerk.
+
+---
+vak: Netwerken
+datum: 2026-12-15
+titel: HTTP Basics
+labels: HTTP, HTTPS, Web, Protocol, GET, Request, Response, Statuscode, Cookie, Sessie, Developer Tools
+
+## In het kort
+**HTTP** (Hypertext Transfer Protocol) is het protocol waarmee browsers en webservers met elkaar praten. **HTTPS** is dezelfde taal, maar dan versleuteld. HTTP werkt volgens het client server model: de browser stuurt een request, de server stuurt een response terug.
+
+## Stateless
+HTTP is **stateless**: elke request staat op zichzelf. De server onthoudt niets van eerdere requests.
+
+Toch blijf je op een website ingelogd. Dat komt doordat de website zelf iets bijhoudt. Als je inlogt, maakt de server een **sessie** aan en geeft je een sessie ID, meestal in een **cookie** of token. Je browser stuurt dat ID bij elke volgende request mee, zodat de server weet wie je bent. Zonder dat zou je bij elke klik opnieuw moeten inloggen.
+
+## HTTP methodes
+Een opdracht in HTTP heet een **methode**. De afspraken over HTTP staan in RFC documenten (Request for Comments). Er zijn negen methodes:
+- `GET`: Iets ophalen, zoals een webpagina.
+- `POST`: Gegevens naar de server sturen, zoals een ingevuld formulier.
+- `PUT`: Iets op de server neerzetten of helemaal vervangen.
+- `PATCH`: Een deel van iets op de server aanpassen.
+- `DELETE`: Iets op de server verwijderen.
+- `HEAD`: Hetzelfde als GET, maar dan alleen de headers zonder de inhoud.
+- `OPTIONS`: Vragen welke methodes de server toestaat.
+- `CONNECT`: Een tunnel opzetten, bijvoorbeeld via een proxy.
+- `TRACE`: De request terugkrijgen zoals de server hem ontving, om te testen.
+
+GET en POST zijn verreweg het meest gebruikt.
+
+## GET
+Met GET haal je iets op van een webserver. Typ je een adres in je browser, dan bouwt de browser zelf de request voor je, bijvoorbeeld:
+
+```
+GET https://voorbeeld.nl/index.html
+```
+
+De server stuurt een response terug met een **statuscode** (hoe het ging) en de pagina die je vroeg.
+
+## Zelf een request bekijken
+Je kunt in elke browser zien welke requests er gestuurd worden:
+1. Open een website.
+2. Druk op F12 (of rechtsklik en kies Inspecteren) om de Developer Tools te openen.
+3. Ga naar het tabblad Network.
+4. Herlaad de pagina. Je ziet nu alle GET requests verschijnen.
+5. Klik op de eerste request voor de details.
+
+## Velden in een request
+- **Scheme**: Welk protocol er gebruikt is, HTTP of HTTPS.
+- **Host**: De naam van de server waar je iets van vraagt.
+- **Filename**: Welk bestand je opvraagt. Een `/` betekent de startpagina, meestal `index.html`.
+- **Address**: Het IP adres van de server. Draait de website op je eigen computer, dan is dat 127.0.0.1.
+- **Status**: Of het gelukt is. `200 OK` betekent dat de request geslaagd is.
+
+## De response
+Een response bestaat uit twee delen:
+- **Header**: Informatie over de response, zoals de statuscode en het soort inhoud.
+- **Body**: De inhoud zelf, bijvoorbeeld de HTML van de pagina.
+
+De body zie je in de Developer Tools onder het tabblad Response.
+
+---
+vak: Virtualisatie
+datum: 2026-12-15
+titel: Virtualisation Basics
+
+---
 vak: Web
 datum: 2026-12-10
 titel: De basis van HTML
