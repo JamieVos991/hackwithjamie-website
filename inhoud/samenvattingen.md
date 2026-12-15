@@ -143,7 +143,98 @@ De body zie je in de Developer Tools onder het tabblad Response.
 ---
 vak: Virtualisatie
 datum: 2026-12-15
+titel: Hypervisor
+labels: Virtualisatie, Hypervisor, Type 1, Type 2, VM, VirtualBox, VMware, Malware, Containers, Docker, Kernel
+
+## In het kort
+De hypervisor is de kern van virtualisatie. Hij verdeelt een fysieke computer in virtuele machines en houdt die van elkaar gescheiden.
+
+## De hypervisor
+De hypervisor is de software die virtuele machines maakt en beheert. Hij:
+- verdeelt één fysieke computer in meerdere virtuele;
+- geeft elke VM een eigen deel van de CPU, het geheugen en de opslag;
+- houdt de VM's van elkaar gescheiden;
+- start, stopt, pauzeert, kopieert (clone) en verwijdert VM's.
+
+## Type 1 en type 2
+- **Type 1**: Draait direct op de hardware, zonder besturingssysteem eronder. Snel en efficiënt, dus geschikt voor servers en datacenters.
+- **Type 2**: Draait als programma binnen een bestaand besturingssysteem, zoals Windows. Makkelijk te installeren, dus handig om te leren en te testen. Voorbeelden zijn VirtualBox en VMware Workstation.
+
+Wat past het best bij welk type? Alles kan op allebei, maar dit ligt het meest voor de hand:
+- **Type 1**: Productieservers, databaseservers en datacenters.
+- **Type 2**: Kali Linux draaien, software testen en verdachte bestanden onderzoeken.
+
+## Malware testen in een VM
+Test je verdachte bestanden in een VM, zorg dan dat de malware niet naar je eigen computer (de host) kan overspringen. Dat kan door:
+- een ander besturingssysteem te gebruiken in de VM dan op de host, bijvoorbeeld Linux in de VM op een Windows host;
+- de VM af te sluiten van de host en het netwerk, zonder gedeelde mappen of klembord.
+
+## Containers
+Een **container** is een kleine, afgesloten omgeving voor één applicatie, met alles wat die applicatie nodig heeft. Een container heeft geen eigen besturingssysteem. Hij leent de **kernel** van de host: het deel van het besturingssysteem dat met de hardware praat en geheugen en programma's beheert.
+
+Daardoor:
+- start een container bijna meteen en gebruikt hij minder dan een VM;
+- zitten de applicatie en alles wat ze nodig heeft (libraries, tools, versies) in één pakket;
+- blijven containers los van elkaar, dus een kapotte container raakt de andere niet;
+- werkt een container op elke computer hetzelfde.
+
+Omdat een container de kernel van de host deelt, moet hij bij het systeem passen. Een Windows container draait dus niet op een Linux host.
+
+De bekendste tool voor containers is **Docker**: open source software waarmee je applicaties in containers bouwt en draait.
+
+---
+vak: Virtualisatie
+datum: 2026-12-15
 titel: Virtualisation Basics
+labels: Virtualisatie, Hypervisor, VM, Virtuele machine, Server, Hardware, Container, Container image, Poort
+
+## In het kort
+Met virtualisatie kunnen meerdere virtuele computers veilig dezelfde fysieke server delen. Een **hypervisor** verdeelt de hardware, en elke **virtuele machine** (VM) gedraagt zich als een losse computer.
+
+## Eén server, één taak
+Vroeger was de regel in de IT: één server is één applicatie. Elke fysieke machine had één duidelijke taak, zoals een website draaien of gegevens opslaan. Wilde een bedrijf een website, een database, een mailserver en een interne app, dan had het vier aparte servers nodig.
+
+## De problemen
+- **Duur**: Niet alleen de servers zelf kosten geld, maar ook stroom, koeling, onderhoud en ruimte in het datacenter.
+- **Slecht benut**: De meeste applicaties gebruiken maar een klein deel van de server. Veel servers draaiden op 5 tot 20 procent, de rest van de CPU, het geheugen en de opslag lag stil.
+- **Traag**: Een nieuwe fysieke server opzetten kon dagen of weken duren.
+- **Moeilijk uit te breiden**: Had een applicatie ineens meer nodig, dan moest je vaak weer een nieuwe server kopen.
+
+Kortom: bedrijven betaalden veel voor hardware die ze maar half gebruikten.
+
+## Hardware veilig delen
+Virtualisatie draaide de vraag om: wat als meerdere applicaties dezelfde server veilig kunnen delen?
+
+Daarvoor kwam een extra laag tussen de hardware en de systemen: de **hypervisor**. Die werkt als een scheidsrechter. Hij verdeelt CPU, geheugen en opslag over de virtuele machines en zorgt dat ze elkaar niet in de weg zitten. Elke VM heeft een eigen besturingssysteem, eigen programma's en eigen instellingen, ook al delen ze dezelfde hardware.
+
+## Het flatgebouw
+Stel dat één persoon in een heel flatgebouw van tien verdiepingen woont. Die persoon gebruikt maar één verdieping, maar moet het hele gebouw onderhouden. Het meeste staat leeg, en het is duur en zonde.
+
+Verdeel je het gebouw in appartementen, dan heeft iedere bewoner een eigen deur, muren, keuken en privacy. Ze wonen los van elkaar, maar delen wel de stroom, het water en de lift. Dat is goedkoper voor iedereen.
+
+- **Het gebouw**: De fysieke server.
+- **De appartementen**: De virtuele machines.
+- **De bewoners**: De applicaties en besturingssystemen.
+- **De beheerder**: De hypervisor, die het gebouw veilig verdeelt.
+
+## De virtuele machine
+Een **VM** is een virtuele computer die de hypervisor maakt. Hij gedraagt zich als een echte computer:
+- met een eigen virtuele CPU, RAM, opslag en netwerk;
+- met elk besturingssysteem dat je wilt, zoals Windows of Linux;
+- los van de andere VM's: crasht er één, dan draaien de rest gewoon door.
+
+Waarvoor gebruik je een VM? Bijvoorbeeld om Kali Linux te draaien zonder een tweede computer te kopen, of om een bestand veilig te testen zonder je eigen computer te besmetten.
+
+## VM of container?
+In de vergelijking met het flatgebouw is een VM een heel appartement: maximaal gescheiden en vrij in te richten. Een container is een kamer in dat appartement: klein, snel en makkelijk bij te plaatsen.
+
+## Begrippen
+- **Virtualisatie**: Eén fysieke computer laten werken als meerdere losse computers.
+- **Hypervisor**: De software die de virtuele computers maakt, draait en beheert.
+- **VM**: Een complete virtuele computer binnen de echte, met een eigen besturingssysteem.
+- **Container**: Een klein, afgesloten pakket voor één applicatie, dat de kernel van de host deelt.
+- **Container image**: Een kant en klaar sjabloon waarmee je containers aanmaakt, een soort recept.
+- **Netwerkpoort**: Een genummerd toegangspunt waarlangs programma's via het netwerk communiceren.
 
 ---
 vak: Web
