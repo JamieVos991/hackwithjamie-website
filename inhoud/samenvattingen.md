@@ -449,6 +449,125 @@ En voor kleuren:
 - **Hex kleur**: Een kleur is een mix van rood, groen en blauw. Met één byte per kleur krijg je ruim 16 miljoen combinaties.
 
 ---
+vak: Data
+datum: 2026-12-17
+titel: Data Encoding
+labels: Data, Encoding, Tekens, ASCII, Unicode, UTF-8, Homoglyph, ISO 8859, Latin-1, Stuurtekens, UTF-16, UTF-32, Code point, Emoji
+
+## In het kort
+Een computer slaat tekst op als getallen. Elk teken, zoals `q`, `5` of `!`, krijgt een eigen nummer. Een stuk tekst is voor de computer dus gewoon een rij getallen, die hij opslaat en verstuurt zoals alle andere data.
+
+## Representatie en encoding
+- **Representatie**: Het idee dat data als bits en getallen in het geheugen staat.
+- **Encoding**: De afspraak welk getal bij welk teken hoort, bijvoorbeeld welk nummer de letter A is. Iedereen moet dezelfde afspraak gebruiken, anders lees je iets anders dan er bedoeld was.
+
+## Waarom belangrijk voor security?
+Fouten met encoding komen voor in echte aanvallen en onderzoeken:
+- **Filter omzeilen**: Een beveiligingsfilter controleert tekst in de ene encoding, terwijl de server hem in een andere encoding leest. Zo glipt een aanval langs het filter.
+- **Nep webadressen**: Aanvallers gebruiken letters uit andere alfabetten die er hetzelfde uitzien, zoals een Cyrillische а in plaats van een gewone a. Zo lijkt een nep adres echt. Zo'n letter heet een **homoglyph**.
+- **Rare tekens in logs**: Wordt tekst met de verkeerde encoding gelezen, dan zie je onleesbare tekens. Als je weet hoe tekst getallen wordt, kun je die toch ontcijferen.
+
+## Een afspraak nodig
+Wil je tekst opslaan, dan moet iedereen het eens zijn over welke bits bij welke letter horen. Spreek je af dat T `01010100` is, dan slaat elke computer T zo op, en herkent elke computer `01010100` later weer als T. Dat moet voor alle letters, cijfers en leestekens. Daarvoor is een standaard nodig waar fabrikanten en programmeurs zich aan houden. Een van de eerste standaarden voor Engelse tekst was ASCII.
+
+## ASCII
+**ASCII** (American Standard Code for Information Interchange) komt uit 1963 en gebruikt de nummers 0 tot en met 127 voor Engelse letters, cijfers, leestekens en een paar stuurtekens. Dat zijn 128 tekens, dus 7 bits. Let op de A van American: ASCII is alleen gemaakt voor Engels.
+
+Een paar tekens uit de tabel:
+
+```
+dec  hex  binair     teken
+ 48   30  00110000   0
+ 57   39  00111001   9
+ 65   41  01000001   A
+ 90   5A  01011010   Z
+ 91   5B  01011011   [
+ 92   5C  01011100   \
+ 97   61  01100001   a
+ 98   62  01100010   b
+122   7A  01111010   z
+127   7F  01111111   DEL
+```
+
+Wat je opvalt:
+- **Op volgorde**: Letters en cijfers staan op volgorde. Is a hex 61, dan is b 62 en c 63. Hetzelfde geldt voor A tot en met Z en 0 tot en met 9.
+- **Elk teken een eigen nummer**: Ook leestekens, zo is `[` hex 5B.
+- **Stuurtekens**: Nummer 0 tot en met 31 en 127 zijn geen zichtbare tekens, maar opdrachten, zoals een nieuwe regel beginnen. Ze hebben korte afkortingen, zoals DEL (127) en LF (10, line feed: een nieuwe regel).
+
+## Een woord in ASCII
+Typ je TryHackMe in een tekstbestand en druk je op Enter, dan staat er op de schijf:
+
+```
+01010100 01110010 01111001 01001000 01100001 01100011 01101011 01001101 01100101 00001010
+```
+
+Dat zijn de letters T r y H a c k M e en als laatste een nieuwe regel (`\n`, de LF). Binair is lastig te lezen, daarom schrijf je het meestal hexadecimaal:
+
+```
+hex:      54  72  79  48  61  63  6b  4d  65  0a
+decimaal: 84 114 121  72  97  99 107  77 101  10
+octaal:  124 162 171 110 141 143 153 115 145 012
+```
+
+Decimaal en octaal kan ook, maar hexadecimaal is het gebruikelijkst om bytes te laten zien.
+
+## Europese talen
+ASCII kent alleen Engelse letters. Voor tekens als ñ, ß, ü, ł of č is meer nodig. Met een achtste bit krijg je 128 extra tekens, maar dat is niet genoeg voor alle Europese talen samen. Daarom kwam de **ISO 8859** reeks: verschillende standaarden, elk voor een groep talen.
+- **ISO 8859-1 (Latin-1)**: West Europese talen, zoals Duits (ß, ü), Frans (é, ç), Spaans (ñ, ¿), Italiaans, Portugees en de Scandinavische talen.
+- **ISO 8859-2 (Latin-2)**: Centraal en Oost Europese talen, zoals Pools (ł, ń), Tsjechisch (č, ř), Hongaars (ő, ű), Kroatisch (đ) en Slowaaks.
+
+Het probleem: dezelfde byte betekent in elke standaard iets anders. Sla je een bestand op in Latin-1 en open je het als Latin-2, dan zie je bij letters buiten het Engels de verkeerde tekens.
+
+## Het probleem met al die standaarden
+Met 8 bits kwamen er regionale varianten van ASCII bij, zoals ISO 8859-1, ISO 8859-2 en Windows-1252. Dat werd een chaos. Sla je `Ø` op in Latin-1 en opent iemand het bestand als Latin-2, dan ziet die `Ř`. Je moest dus altijd weten met welke encoding een bestand was opgeslagen.
+
+En 256 tekens is lang niet genoeg voor alle talen:
+- **Engels**: 26 letters, met hoofdletters 52 tekens.
+- **Japans**: 2.136 kanji voor dagelijks gebruik, en de standaard JIS X 0208 telt 6.879 tekens.
+- **Chinees**: De standaard GB 18030-2022 bevat bijna 88.000 Chinese tekens.
+
+Dan heb je emoji nog niet eens meegeteld. Er was één encoding nodig voor alle tekens uit alle talen.
+
+## Unicode
+**Unicode** is de wereldwijde standaard die elk teken uit elk schrift, modern en historisch, een eigen nummer geeft. Zo'n nummer heet een **code point** en schrijf je als `U+` met een hexadecimaal getal:
+- `U+0041`: De Latijnse letter A.
+- `U+03A9`: De Griekse letter Ω.
+- `U+3042`: De Japanse letter あ (hiragana).
+
+Omdat iedereen Unicode gebruikt, hoef je niet meer te raden welke encoding de schrijver koos, en kun je meerdere talen in één bestand of bericht zetten. Unicode 17.0 (2025) bevat ongeveer 160.000 tekens.
+
+## UTF-8, UTF-16 en UTF-32
+Unicode zegt welk nummer bij een teken hoort. Een **UTF** bepaalt hoe je dat nummer in bytes opslaat.
+- **UTF-8**: Gebruikt 1 tot 4 bytes, afhankelijk van het teken. ASCII tekens (`U+0000` tot `U+007F`) kosten precies 1 byte en zijn gelijk aan gewoon ASCII. Daardoor werkt oude ASCII tekst gewoon. Dit is de standaard op het web.
+- **UTF-16**: Gebruikt 2 of 4 bytes. De meeste tekens, ook Chinese, passen in 2 bytes. Zeldzamere tekens zoals de meeste emoji hebben 2 stukken van 2 bytes nodig, een **surrogate pair**. Geen van beide helften is los een teken.
+- **UTF-32**: Altijd precies 4 bytes per teken. Het simpelst, maar verspilt de meeste ruimte.
+
+Hoeveel bytes kost een teken?
+
+```
+teken  code point   UTF-8          UTF-16       UTF-32
+A      U+0041       41             0041         00000041
+Ω      U+03A9       CE A9          03A9         000003A9
+あ     U+3042       E3 81 82       3042         00003042
+🔥     U+1F525      F0 9F 94 A5    D83D DD25    0001F525
+```
+
+## Waarom 🔥 4 bytes nodig heeft
+Het code point `U+1F525` is binair 17 bits lang: `1 1111 0101 0010 0101`.
+- **UTF-16**: Eén blok van 16 bits is net te klein, dus er zijn twee blokken nodig, samen 4 bytes.
+- **UTF-8**: Elke byte gebruikt een paar bits om aan te geven hoe de bytes bij elkaar horen. In 3 bytes passen daardoor maar 16 bits van het code point, dus voor 17 bits is een vierde byte nodig.
+- **UTF-32**: Vult het getal links aan met nullen tot 32 bits: `0000 0000 0000 0001 1111 0101 0010 0101`.
+
+## Nog een paar tekens
+- **龍**: `U+9F8D`, het Chinese teken voor draak. Een draak is ook het logo van Kali Linux.
+- **😊**: `U+1F60A`, voor de computer gewoon `1 1111 0110 0000 1010`.
+- **ツ**: `U+30C4`, de Japanse letter tsu. Buiten Japan gebruiken sommigen hem als smiley.
+- **ت**: `U+062A`, de Arabische letter taa. Lijkt ook op een smiley.
+- **♞**: `U+265E`, het zwarte paard uit schaken. De computer leest `0010 0110 0101 1110` en laat een paard zien.
+
+**Tip**: Tekens die niet op je toetsenbord staan, zoals emoji, voeg je in met `Windows toets + .` op Windows of `Ctrl + Cmd + spatie` op een Mac.
+
+---
 vak: Web
 datum: 2026-12-10
 titel: De basis van HTML
