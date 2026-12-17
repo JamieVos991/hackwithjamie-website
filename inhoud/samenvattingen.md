@@ -237,6 +237,206 @@ In de vergelijking met het flatgebouw is een VM een heel appartement: maximaal g
 - **Netwerkpoort**: Een genummerd toegangspunt waarlangs programma's via het netwerk communiceren.
 
 ---
+vak: Cloud
+datum: 2026-12-15
+titel: Cloud Computing Fundamentals
+labels: Cloud, IaaS, PaaS, SaaS, Public cloud, Private cloud, Hybrid cloud, AWS, Azure, GCP, Schaalbaarheid, EC2, Instance type
+
+## In het kort
+Bij cloud computing gebruik je computerkracht, opslag en netwerk via het internet, in plaats van op één eigen computer. Je bestanden en applicaties zijn dan overal bereikbaar, blijven beter online en groeien makkelijk mee als er meer gebruikers komen.
+
+## Van server naar cloud
+De cloud is niet ineens ontstaan. Eerst draaide elke applicatie op een eigen fysieke server. Daarna kwam virtualisatie, waardoor meerdere VM's één server konden delen. De cloud is de volgende stap: grote bedrijven bieden die gevirtualiseerde servers via het internet aan. Bij elke stap zochten bedrijven naar lagere kosten, beter gebruik van hun hardware en makkelijker groeien.
+
+## Voordelen
+- **Scalability**: Je zet makkelijk meer of minder capaciteit in, net wat je applicatie nodig heeft.
+- **On-demand self-service**: Servers en opslag maak of verwijder je meteen zelf, zonder op hardware te wachten.
+- **Pay as you go**: Je betaalt voor wat je gebruikt, in plaats van alles vooraf te kopen.
+- **Security**: De provider beveiligt de datacenters en de hardware. Wat je zelf in de cloud zet, zoals instellingen, accounts en gegevens, moet je wel zelf goed beveiligen.
+- **High availability**: Je applicatie blijft draaien, ook als een deel van het systeem uitvalt.
+- **Global access**: Gebruikers kunnen er overal ter wereld bij.
+
+## Soorten cloud
+- **Public cloud**: De servers van een provider worden gedeeld met andere klanten. Goedkoop, makkelijk te schalen en je hoeft geen hardware te beheren. Populair bij startups, websites en apps.
+- **Private cloud**: Een cloud alleen voor jouw organisatie. Meer controle en makkelijker te laten voldoen aan regels voor gevoelige gegevens. Gebruikt door banken, zorg en overheid.
+- **Hybrid cloud**: Een mix van beide. Gevoelige gegevens blijven privé, en bij drukte schaal je op in de public cloud. Handig voor bijvoorbeeld webwinkels.
+
+## Servicemodellen
+Hoeveel regel je zelf, en hoeveel de provider?
+- **IaaS**: Infrastructure as a Service. Je huurt virtuele servers, opslag en netwerk. Het besturingssysteem en je applicatie beheer je zelf, de provider zorgt voor de hardware.
+- **PaaS**: Platform as a Service. De provider beheert ook het besturingssysteem. Jij bouwt en draait alleen je applicatie.
+- **SaaS**: Software as a Service. Je gebruikt een kant en klare applicatie via de browser of een app, zoals Gmail of Zoom. De provider regelt alles.
+
+## Grote cloudproviders
+- **AWS**: Amazon Web Services, de grootste, met het meeste aanbod en datacenters over de hele wereld.
+- **Microsoft Azure**: Sterk bij grote bedrijven en in hybrid cloud.
+- **Google Cloud Platform**: Bekend om data analyse, AI en machine learning.
+- **Alibaba Cloud**: Groot in Azië.
+- **IBM Cloud**: Richt zich op hybrid cloud en AI voor bedrijven.
+- **Oracle Cloud**: Richt zich op bedrijfsapplicaties en databases.
+
+## Wie gebruikt de cloud?
+- **Netflix**: Draait zijn platform op AWS, zodat het wereldwijd kan opschalen en online blijft als iedereen tegelijk kijkt. De video's zelf komen grotendeels uit Netflix' eigen netwerk van servers bij internetproviders.
+- **Spotify**: Gebruikt de cloud voor miljoenen nummers en gebruikers, en schaalt snel op bij nieuwe releases.
+- **Instagram**: Slaat enorme hoeveelheden foto's en video's op in de cloud en levert ze snel over de hele wereld.
+- **Webwinkels**: Vangen drukte zoals Black Friday op zonder vaste extra hardware te kopen.
+
+Bedrijven kiezen voor de cloud omdat ze zo makkelijk kunnen opschalen, kosten besparen, betrouwbaar blijven en zich op hun product kunnen richten in plaats van op hardware.
+
+## EC2 en instance types
+- **EC2**: Elastic Compute Cloud, een virtuele computer in de cloud van AWS. Net als een echte computer heeft hij een CPU en RAM en kan hij applicaties draaien. Elke EC2 instance die je toevoegt, is een extra computer in je omgeving.
+- **Instance type**: Hoe krachtig die virtuele computer is, bijvoorbeeld `t3.micro` of `m5.large`. Het eerste deel (t3, m5) is de familie, het tweede deel de grootte. Hoe groter, hoe meer CPU en RAM, en hoe duurder. Een kleinere instance is minder krachtig maar goedkoper. Kies dus wat je applicatie echt nodig heeft.
+
+---
+vak: Data
+datum: 2026-12-17
+titel: Data Representation
+labels: Data, Bit, Byte, Octet, Binair, Hexadecimaal, Kleuren, RGB, Decimaal, Octaal, Talstelsels, Omrekenen
+
+## In het kort
+Een computer slaat alles op als enen en nullen. Met kleuren is goed te zien hoe dat werkt: elke kleur is een mix van rood, groen en blauw licht, en die mix schrijf je op in bits. Omdat lange rijen bits lastig te lezen zijn, gebruik je hexadecimaal als kortere schrijfwijze.
+
+## Acht kleuren
+Door rood, groen en blauw licht te mengen kun je elke kleur maken. Stel dat elk lampje alleen aan of uit kan. Dan heb je 2 × 2 × 2 = 8 kleuren.
+
+Voor elk lampje heb je één cijfer nodig: 1 is aan, 0 is uit. Zo'n cijfer heet een **bit**. Met drie bits, in de volgorde rood, groen, blauw, beschrijf je alle acht kleuren:
+- `000`: Alles uit, zwart.
+- `001`: Alleen blauw, blauw.
+- `010`: Alleen groen, groen.
+- `100`: Alleen rood, rood.
+- `011`: Groen en blauw, cyaan.
+- `101`: Rood en blauw, magenta.
+- `110`: Rood en groen, geel.
+- `111`: Alles aan, wit.
+
+## Van 8 naar 16 miljoen kleuren
+Acht kleuren is te weinig. Geef je elk lampje 256 standen in plaats van 2, dan krijg je 256 × 256 × 256 = 16.777.216 kleuren, ruim 16 miljoen.
+
+- **Bit**: Eén 1 of 0. Daarmee kun je 2 standen aangeven.
+- **Byte**: Een groep van 8 bits, ook wel **octet** genoemd. Daarmee kun je 256 standen aangeven (0 tot en met 255).
+
+Een kleur bestaat dus uit 3 bytes, ofwel 24 bits: één byte voor rood, één voor groen en één voor blauw. Een groene kleur ziet er dan zo uit:
+
+```
+10100011 11101010 00101010
+```
+
+Dat is lastig te lezen en te typen. Daarom gebruik je hexadecimaal.
+
+## Hexadecimaal
+Een hexadecimaal cijfer staat voor precies 4 bits. Er zijn 16 cijfers: 0 tot en met 9 en daarna A tot en met F.
+
+```
+0 = 0000    4 = 0100    8 = 1000    C = 1100
+1 = 0001    5 = 0101    9 = 1001    D = 1101
+2 = 0010    6 = 0110    A = 1010    E = 1110
+3 = 0011    7 = 0111    B = 1011    F = 1111
+```
+
+De groene kleur van hierboven wordt dan:
+
+```
+1010 0011   1110 1010   0010 1010
+   A    3      E    A      2    A    =  A3EA2A
+```
+
+Zo geef je kleuren ook op in tekenprogramma's en in CSS, bijvoorbeeld `#A3EA2A`.
+
+## Samengevat
+- Een kleur bestaat uit 24 bits, dus 3 bytes.
+- Elke byte kan 256 waarden hebben.
+- De drie bytes geven aan hoe fel het rode, groene en blauwe licht is. Een hoge waarde is fel, een lage waarde is zwak.
+- Elke 4 bits zijn één hexadecimaal cijfer.
+- Elke byte is dus twee hexadecimale cijfers.
+
+## Waarom enen en nullen?
+Wij rekenen met tien cijfers, waarschijnlijk omdat we tien vingers hebben. Een computer kent maar twee standen:
+- **Spanning**: Laag of hoog, zoals in een chip. Een transistor laat stroom door of niet. Laag is bijvoorbeeld 0 tot 0,8 volt, hoog 2 tot 5 volt, afhankelijk van het systeem.
+- **Magnetisme**: Noord of zuid, zoals op een harde schijf.
+- **Licht**: Aan of uit, zoals in glasvezel.
+
+Hoe de 0 en 1 natuurkundig gemaakt worden, maakt voor ons niet uit. Het gaat erom hoe je met die twee cijfers gegevens zoals getallen opschrijft.
+
+## De plek bepaalt de waarde
+In 213 is de 2 tweehonderd waard, omdat hij op de plek van de honderdtallen staat. In 23 is dezelfde 2 maar twintig waard. Zo werkt het in elk talstelsel, alleen de stap tussen de plekken verschilt:
+- **Decimaal**: Elke plek is 10 keer zoveel waard als de plek rechts ervan.
+- **Binair**: Elke plek is 2 keer zoveel waard.
+- **Hexadecimaal**: Elke plek is 16 keer zoveel waard.
+
+Wiskundig schrijf je 213 zo:
+
+```
+213 = 2 × 10² + 1 × 10¹ + 3 × 10⁰
+    = 2 × 100 + 1 × 10  + 3 × 1
+```
+
+## Binair naar decimaal
+Binair (grondtal 2) gebruikt alleen 0 en 1, en elke plek is een macht van 2. Het rechtercijfer keer je met 2⁰, het volgende met 2¹, enzovoort:
+
+```
+1001 = 1 × 2³ + 0 × 2² + 0 × 2¹ + 1 × 2⁰
+     = 8      + 0      + 0      + 1       = 9
+```
+
+Nog een paar voorbeelden:
+
+```
+0011 = 0 + 0 + 2 + 1 = 3
+1100 = 8 + 4 + 0 + 0 = 12
+1101 = 8 + 4 + 0 + 1 = 13
+1111 = 8 + 4 + 2 + 1 = 15
+```
+
+**Snelle manier**: Schrijf boven elk bit de waarde van die plek, van rechts naar links 1, 2, 4, 8, en tel alleen de waarden op die boven een 1 staan. Bij 1010 staan de 8 en de 2 boven een 1, dus 8 + 2 = 10. Voor acht bits ga je door met verdubbelen:
+
+```
+128  64  32  16   8   4   2   1
+  1   0   1   0   0   0   1   1   =  128 + 32 + 2 + 1 = 163
+```
+
+## Hexadecimaal naar decimaal
+Hexadecimaal (grondtal 16) loopt van 0 tot en met F. Voor 10 tot en met 15 gebruik je de letters A tot en met F, zodat elk getal in één teken past:
+
+```
+dec  hex  binair      dec  hex  binair
+  0   0   0000          8   8   1000
+  1   1   0001          9   9   1001
+  2   2   0010         10   A   1010
+  3   3   0011         11   B   1011
+  4   4   0100         12   C   1100
+  5   5   0101         13   D   1101
+  6   6   0110         14   E   1110
+  7   7   0111         15   F   1111
+```
+
+Omrekenen gaat net als bij binair, maar nu is elke plek een macht van 16:
+
+```
+9BDF = 9 × 16³ + 11 × 16² + 13 × 16¹ + 15 × 16⁰
+     = 9 × 4096 + 11 × 256 + 13 × 16 + 15 × 1
+     = 39.903
+```
+
+Een kleiner voorbeeld: 3C. De C is 12 en staat rechts, dus telt als 12. De 3 staat één plek naar links, dus telt als 3 × 16 = 48. Samen is dat 48 + 12 = 60.
+
+## Octaal
+Octaal (grondtal 8) gebruikt de cijfers 0 tot en met 7. Waar hexadecimaal 4 bits per cijfer gebruikt, gebruikt octaal er 3:
+
+```
+0 = 000    2 = 010    4 = 100    6 = 110
+1 = 001    3 = 011    5 = 101    7 = 111
+```
+
+Omrekenen naar decimaal gaat weer op dezelfde manier, met machten van 8:
+
+```
+357 = 3 × 8² + 5 × 8¹ + 7 × 8⁰
+    = 3 × 64 + 5 × 8  + 7 × 1  = 239
+```
+
+Octaal kom je in Linux tegen bij bestandsrechten. In `chmod 755` staat elk cijfer voor 3 bits: lezen, schrijven en uitvoeren.
+
+---
 vak: Web
 datum: 2026-12-10
 titel: De basis van HTML
