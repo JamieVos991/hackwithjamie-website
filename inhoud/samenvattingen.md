@@ -436,6 +436,18 @@ Omrekenen naar decimaal gaat weer op dezelfde manier, met machten van 8:
 
 Octaal kom je in Linux tegen bij bestandsrechten. In `chmod 755` staat elk cijfer voor 3 bits: lezen, schrijven en uitvoeren.
 
+## Conclusie
+De vier talstelsels:
+- **Decimaal**: Grondtal 10, het stelsel dat we elke dag gebruiken.
+- **Binair**: Grondtal 2. Een computer kent twee standen, die je schrijft als `0` en `1`.
+- **Hexadecimaal**: Grondtal 16. Elke 4 bits vormen één cijfer, van `0` tot en met `F`.
+- **Octaal**: Grondtal 8. Elke 3 bits vormen één cijfer, van `0` tot en met `7`. Kom je minder vaak tegen.
+
+En voor kleuren:
+- **Bit**: Kort voor binary digit, een `0` of een `1`.
+- **Byte**: Op moderne systemen 8 bits, ook wel een octet genoemd.
+- **Hex kleur**: Een kleur is een mix van rood, groen en blauw. Met één byte per kleur krijg je ruim 16 miljoen combinaties.
+
 ---
 vak: Web
 datum: 2026-12-10
