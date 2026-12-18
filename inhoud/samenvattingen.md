@@ -568,6 +568,206 @@ Het code point `U+1F525` is binair 17 bits lang: `1 1111 0101 0010 0101`.
 **Tip**: Tekens die niet op je toetsenbord staan, zoals emoji, voeg je in met `Windows toets + .` op Windows of `Ctrl + Cmd + spatie` op een Mac.
 
 ---
+vak: Python
+datum: 2026-12-18
+titel: Python Simple Demo
+labels: Python, Programmeren, Variabelen, random, input, print, int, if, elif, else, Pseudocode, while, Lus
+
+## In het kort
+We bouwen een raadspel in Python. Het programma kiest een geheim getal tussen 1 en 20, en de gebruiker blijft raden tot het goed is. Deze eerste versie kiest het getal en leest één gok in, maar vergelijkt ze nog niet.
+
+## Variabelen
+- `secret`: Het geheime getal dat het programma kiest.
+- `guess`: De gok van de gebruiker.
+- `tries`: Hoeveel pogingen de gebruiker nodig had.
+
+## Een geheim getal kiezen
+De functie `random.randint(1, 20)` geeft een willekeurig heel getal van 1 tot en met 20, beide grenzen tellen mee. Omdat er nog niet geraden is, begint `tries` op 0. `guess` krijgt een waarde die nooit het geheime getal kan zijn. Met `print()` laat je een bericht op het scherm zien.
+
+```python
+import random  # om willekeurige getallen te kiezen
+
+secret = random.randint(1, 20)  # 1 <= secret <= 20
+tries = 0
+guess = 0  # kan nooit het geheime getal zijn
+
+print("Ik denk aan een getal tussen 1 en 20")
+```
+
+## Een gok inlezen
+Met `input()` vraag je de gebruiker iets. Wat die intypt is altijd tekst, ook als het een getal is. Daarom zet je het eerst in `text` en maak je er met `int()` een getal van. Bij elke gok tel je 1 op bij `tries`.
+
+```python
+text = input("Doe een gok: ")  # input() geeft altijd tekst terug
+guess = int(text)  # tekst omzetten naar een getal
+
+tries = tries + 1  # 1 poging erbij
+```
+
+## De eerste versie
+Alles bij elkaar, opgeslagen als `guess_v1.py`:
+
+```python
+import random  # om willekeurige getallen te kiezen
+
+secret = random.randint(1, 20)  # 1 <= secret <= 20
+tries = 0
+guess = 0  # kan nooit het geheime getal zijn
+
+print("Ik denk aan een getal tussen 1 en 20")
+
+text = input("Doe een gok: ")  # input() geeft altijd tekst terug
+guess = int(text)  # tekst omzetten naar een getal
+
+tries = tries + 1  # 1 poging erbij
+```
+
+Uitvoeren doe je met `python3 guess_v1.py`. Het programma kiest een getal en leest je gok, maar zegt nog niet of die goed is. Daarvoor zijn voorwaarden (`if`) en vergelijkingen nodig.
+
+## Een hint geven
+Nu vergelijken we `guess` met `secret` en geven we een hint. Eerst in gewone taal, ook wel **pseudocode** genoemd:
+1. Is de gok kleiner dan 1 of groter dan 20? Zeg dan "buiten het bereik".
+2. Zo niet: is de gok kleiner dan het geheime getal? Zeg dan "te laag".
+3. Zo niet: is de gok groter dan het geheime getal? Zeg dan "te hoog".
+4. Anders: dan is de gok precies goed.
+
+Is de gok niet kleiner en niet groter, dan moet hij wel gelijk zijn. Daarom heeft de laatste stap geen voorwaarde nodig.
+
+## if, elif en else
+- `if VOORWAARDE:`: Python voert dit stuk uit als de voorwaarde waar is.
+- `elif VOORWAARDE:`: Kort voor else if. Wordt alleen gecontroleerd als alles erboven onwaar was.
+- `else:`: Wordt uitgevoerd als geen enkele voorwaarde erboven waar was.
+
+Python controleert ze van boven naar beneden en voert alleen het eerste stuk uit dat klopt. In code:
+
+```python
+# Een hint geven met if / elif / else
+if guess < 1 or guess > 20:
+    print("Dat getal valt buiten het bereik. Probeer opnieuw.")
+elif guess < secret:
+    print("Te laag, probeer opnieuw.")
+elif guess > secret:
+    print("Te hoog, probeer opnieuw.")
+else:
+    print("Goed geraden in", tries, "poging(en)!")
+```
+
+Let op de inspringing: de regels onder een `if`, `elif` of `else` beginnen met 4 spaties. Zo weet Python welke regels erbij horen.
+
+## Voorbeelden
+Stel dat het geheime getal 10 is:
+- **Gok 30**: De eerste voorwaarde is waar, want 30 is groter dan 20. Python zegt "buiten het bereik".
+- **Gok 5**: De eerste voorwaarde is onwaar. De tweede is waar, want 5 is kleiner dan 10. Python zegt "te laag".
+- **Gok 15**: De eerste en tweede voorwaarde zijn onwaar. De derde is waar, want 15 is groter dan 10. Python zegt "te hoog".
+- **Gok 10**: Alle drie de voorwaarden zijn onwaar, dus Python voert de `else` uit: goed geraden.
+
+## De tweede versie
+Alles bij elkaar, opgeslagen als `guess_v2.py`:
+
+```python
+import random  # om willekeurige getallen te kiezen
+
+secret = random.randint(1, 20)  # 1 <= secret <= 20
+tries = 0
+guess = 0  # kan nooit het geheime getal zijn
+
+print("Ik denk aan een getal tussen 1 en 20")
+
+text = input("Doe een gok: ")  # input() geeft altijd tekst terug
+guess = int(text)  # tekst omzetten naar een getal
+
+tries = tries + 1  # 1 poging erbij
+
+# Een hint geven met if / elif / else
+if guess < 1 or guess > 20:
+    print("Dat getal valt buiten het bereik. Probeer opnieuw.")
+elif guess < secret:
+    print("Te laag, probeer opnieuw.")
+elif guess > secret:
+    print("Te hoog, probeer opnieuw.")
+else:
+    print("Goed geraden in", tries, "poging(en)!")
+```
+
+Dit programma werkt, maar je krijgt maar één kans. Om te blijven raden tot het goed is, is een lus nodig.
+
+## Lussen
+Met één kans is het spel te moeilijk. Daarom laten we de gebruiker raden tot het goed is. Daarvoor gebruik je een **lus** (ook wel iteratie): dezelfde code steeds opnieuw uitvoeren, zolang een voorwaarde waar is.
+
+In het dagelijks leven doe je dit ook. Je loopt winkel na winkel af tot je een shirt vindt dat je bevalt, of rij na rij op een parkeerplaats tot je een vrij plekje ziet.
+
+## De while lus
+In het spel herhalen we de code uit de tweede versie zolang de gok niet gelijk is aan het geheime getal.
+- `!=`: Betekent "is niet gelijk aan". `guess != secret` is waar zolang de gok fout is.
+- `while VOORWAARDE:`: Voert de ingesprongen regels eronder steeds opnieuw uit, zolang de voorwaarde waar is.
+
+Python controleert de voorwaarde voor elke ronde. Is hij waar, dan draait de hele ingesprongen code nog een keer. Is hij onwaar, dan stopt de lus.
+
+```python
+# Herhalen tot de gebruiker het geheime getal raadt
+while guess != secret:
+    text = input("Doe een gok: ")
+    guess = int(text)
+
+    tries = tries + 1
+
+    if guess < 1 or guess > 20:
+        print("Dat getal valt buiten het bereik. Probeer opnieuw.")
+    elif guess < secret:
+        print("Te laag, probeer opnieuw.")
+    elif guess > secret:
+        print("Te hoog, probeer opnieuw.")
+    else:
+        print("Goed geraden in", tries, "poging(en)!")
+```
+
+Hier zie je ook waarom `guess` op 0 begint: zo is `guess != secret` de eerste keer altijd waar, en start de lus.
+
+## Voorbeelden
+Stel dat het geheime getal 10 is:
+- **Start**: `guess` is 0. `0 != 10` is waar, dus de lus begint en vraagt om een gok.
+- **Gok 5**: `5 != 10` is waar, dus de gebruiker krijgt nog een kans.
+- **Gok 10**: `10 != 10` is onwaar, dus de lus stopt. Daarvoor is binnen de lus al "goed geraden" getoond.
+
+## De derde versie
+Het spel is nu af, opgeslagen als `guess_v3.py`:
+
+```python
+import random  # om willekeurige getallen te kiezen
+
+# ----------------------------
+# Raad het getal (demo voor beginners)
+# ----------------------------
+# De computer kiest een geheim getal.
+# De speler blijft raden tot het goed is.
+
+secret = random.randint(1, 20)  # 1 <= secret <= 20
+tries = 0
+guess = 0  # kan nooit het geheime getal zijn
+
+print("Ik denk aan een getal tussen 1 en 20")
+
+# Herhalen tot de gebruiker het geheime getal raadt
+while guess != secret:
+    text = input("Doe een gok: ")  # input() geeft altijd tekst terug
+    guess = int(text)  # tekst omzetten naar een getal
+
+    tries = tries + 1  # 1 poging erbij
+
+    # Een hint geven met if / elif / else
+    if guess < 1 or guess > 20:
+        print("Dat getal valt buiten het bereik. Probeer opnieuw.")
+    elif guess < secret:
+        print("Te laag, probeer opnieuw.")
+    elif guess > secret:
+        print("Te hoog, probeer opnieuw.")
+    else:
+        print("Goed geraden in", tries, "poging(en)!")
+```
+
+Twee dingen om op te letten: een gok buiten het bereik telt ook als poging, en typ je iets dat geen getal is, zoals `abc`, dan stopt het programma met een `ValueError`, omdat `int()` daar geen getal van kan maken.
+
+---
 vak: Web
 datum: 2026-12-10
 titel: De basis van HTML
