@@ -101,6 +101,71 @@
 
   const IMG_LINE = /^!\[([^\]]*)\]\(([^)\s]+)\)\s*$/;
 
+  // Kleuren in codeblokken: ```python, ```bash of ```html. Zonder taal blijft het blok grijs.
+  const STR = /"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'/y;
+  const SYNTAX = {
+    python: [
+      ['prompt', /^(?:>>>|\.\.\.)(?= |$)/my],
+      ['comment', /#.*/y],
+      ['string', /[rbfu]{0,2}(?:"""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')/iy],
+      ['keyword', /\b(?:and|as|assert|async|await|break|class|continue|def|del|elif|else|except|finally|for|from|global|if|import|in|is|lambda|nonlocal|not|or|pass|raise|return|try|while|with|yield|True|False|None)\b/y],
+      ['builtin', /\b(?:print|input|int|str|float|bool|len|range|list|dict|set|tuple|open|type|ord|chr|hex|bin|oct|abs|min|max|sum|sorted|enumerate|zip)\b(?=\s*\()/y],
+      ['number', /\b(?:0x[0-9a-f]+|\d+(?:\.\d+)?)\b/iy],
+    ],
+    bash: [
+      ['prompt', /^\s*\$(?= |$)/my],
+      ['comment', /(?:^|(?<=\s))#.*/my],
+      ['string', STR],
+      ['keyword', /\b(?:if|then|else|elif|fi|for|while|until|do|done|case|esac|in|function|sudo)\b/y],
+      ['builtin', /(?<=(?:^\s*\$ |\|\s*|&&\s*)(?:sudo )?)[\w./-]+/my],
+      ['variable',/\$\{?\w+\}?/y],
+      ['flag', /(?<=\s)--?[\w-]+/y],
+      ['number', /\b\d+\b/y],
+    ],
+    html: [
+      ['comment', /<!--[\s\S]*?-->/y],
+      ['keyword', /<\/?[a-z][\w-]*|\/?>/iy],
+      ['builtin', /\b[\w-]+(?==)/y],
+      ['string', STR],
+    ],
+  };
+  const LANG = { py: 'python', python: 'python', bash: 'bash', sh: 'bash', shell: 'bash', console: 'bash', terminal: 'bash', html: 'html', htm: 'html', xml: 'html' };
+
+  const highlight = (code, lang) => {
+    const rules = SYNTAX[LANG[lang]];
+    if (!rules) return esc(code);
+    // Terminal met $ prompts: alleen de commando's kleuren, de uitvoer eronder blijft gewoon.
+    const lines = code.split('\n');
+    if (LANG[lang] === 'bash' && lines.some((l) => /^\s*\$( |$)/.test(l))) {
+      return lines.map((l) => (/^\s*\$( |$)/.test(l) ? tokens(l, rules) : esc(l))).join('\n');
+    }
+    return tokens(code, rules);
+  };
+
+  const tokens = (code, rules) => {
+    let out = '', plain = '', pos = 0;
+    while (pos < code.length) {
+      let hit = null;
+      for (const [kind, re] of rules) {
+        re.lastIndex = pos;
+        const m = re.exec(code);
+        if (m && m[0]) { hit = [kind, m[0]]; break; }
+      }
+      if (hit) {
+        out += esc(plain) + '<span class="tk-' + hit[0] + '">' + esc(hit[1]) + '</span>';
+        plain = '';
+        pos += hit[1].length;
+      } else {
+        const word = /\w+|[^\w]/y;
+        word.lastIndex = pos;
+        const w = word.exec(code)[0];
+        plain += w;
+        pos += w.length;
+      }
+    }
+    return out + esc(plain);
+  };
+
   // Blokken: alinea's, lijsten, code, afbeeldingen. Lijsten met **begrip**: uitleg worden een begrippenlijst.
   const blocks = (lines) => {
     const out = [];
@@ -111,9 +176,10 @@
       const t = line.trim();
       if (t.startsWith('```')) {
         flush();
+        const lang = t.slice(3).trim().toLowerCase();
         const code = [];
         for (i++; i < lines.length && !lines[i].trim().startsWith('```'); i++) code.push(lines[i]);
-        out.push('<pre class="log"><code>' + esc(code.join('\n')) + '</code></pre>');
+        out.push('<pre class="log"><code>' + highlight(code.join('\n'), lang) + '</code></pre>');
         continue;
       }
       const img = IMG_LINE.exec(t);

@@ -305,6 +305,15 @@ pre.log {
   color: var(--color-ink-2);
 }
 
+/* Kleuren in codeblokken (zie highlight in app.js) */
+.tk-keyword { color: var(--color-accent); }
+.tk-string { color: var(--color-ok); }
+.tk-number { color: oklch(78% 0.12 320); }
+.tk-builtin, .tk-flag { color: var(--color-cool); }
+.tk-variable { color: var(--color-accent); }
+.tk-comment { color: var(--color-muted); font-style: italic; }
+.tk-prompt { color: var(--color-muted); user-select: none; }
+
 .tags { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin: var(--space-md) 0 0; padding: 0; list-style: none; }
 .chip {
   padding: var(--space-3xs) var(--space-xs);

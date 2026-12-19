@@ -1232,7 +1232,7 @@ In cybersecurity is cron interessant omdat aanvallers het gebruiken om hun progr
 ## Software installeren (apt)
 Op Ubuntu installeer je software met `apt`, de pakketbeheerder. Programma's komen uit een *repository*: een online verzameling pakketten. Ontwikkelaars sturen hun software in, en na goedkeuring kan iedereen het installeren. Ubuntu heeft zijn eigen repositories, maar je kunt er ook die van anderen bij zetten.
 
-```
+```bash
 $ sudo apt update
 $ sudo apt install nano
 $ sudo apt remove nano
@@ -1252,13 +1252,13 @@ Niet alle software zit in de repositories van Ubuntu. Sublime Text, een tekstedi
 
 **1. De GPG sleutel van de ontwikkelaar toevoegen.** Daarmee controleert je systeem dat de software echt van die ontwikkelaar komt en onderweg niet is veranderd. Klopt de sleutel niet, dan downloadt `apt` niets.
 
-```
+```bash
 $ wget -qO - https://download.sublimetext.com/sublimehq-pub.gpg | sudo gpg --dearmor -o /etc/apt/keyrings/sublimehq.gpg
 ```
 
 **2. De repository in een eigen bestand zetten.** Gebruik voor elke extra repository een apart bestand in `/etc/apt/sources.list.d/`. Dan weet je later wat je hebt toegevoegd.
 
-```
+```bash
 $ sudo nano /etc/apt/sources.list.d/sublime-text.list
 ```
 
@@ -1270,13 +1270,13 @@ deb [signed-by=/etc/apt/keyrings/sublimehq.gpg] https://download.sublimetext.com
 
 **3. De lijst bijwerken**, zodat `apt` de nieuwe repository kent:
 
-```
+```bash
 $ sudo apt update
 ```
 
 **4. Het programma installeren:**
 
-```
+```bash
 $ sudo apt install sublime-text
 ```
 
@@ -1301,11 +1301,11 @@ Tot nu toe zette je tekst in een bestand met `echo` en `>` of `>>`. Voor één r
 ## Tekst bewerken met nano
 Met `nano` open je een bestand om het te bewerken. Bestaat het bestand nog niet, dan maakt nano het aan.
 
-```
+```bash
 nano <bestandsnaam>
 ```
 
-```
+```bash
 $ nano notities.txt
   GNU nano 7.2                notities.txt                Modified
 
@@ -1334,11 +1334,11 @@ Na het afsluiten controleer je met `cat notities.txt` of je tekst er echt in sta
 ## Bestanden downloaden (wget)
 Met `wget` download je een bestand van het web via HTTP, net alsof je het in je browser opent. Je geeft alleen het adres van het bestand mee.
 
-```
+```bash
 wget <adres>
 ```
 
-```
+```bash
 $ wget https://voorbeeld.nl/bestanden/script.sh
 Connecting to voorbeeld.nl... connected.
 HTTP request sent, awaiting response... 200 OK
@@ -1352,7 +1352,7 @@ Het bestand komt in de map waar je nu staat.
 
 Net als bij `cp` geef je eerst de bron en dan de bestemming:
 
-```
+```bash
 scp <bron> <bestemming>
 ```
 
@@ -1360,13 +1360,13 @@ Een bestand op een andere computer schrijf je als `gebruiker@ip-adres:pad`.
 
 Van je eigen computer naar een andere computer:
 
-```
+```bash
 $ scp rapport.txt jamie@10.10.12.34:/home/jamie/rapport-kopie.txt
 ```
 
 Van een andere computer naar je eigen computer:
 
-```
+```bash
 $ scp jamie@10.10.12.34:/home/jamie/logboek.txt logboek.txt
 ```
 
@@ -1377,7 +1377,7 @@ $ scp jamie@10.10.12.34:/home/jamie/logboek.txt logboek.txt
 ## Bestanden delen met een webserver (python3)
 Met Python maak je van je computer in één commando een simpele webserver. Op Ubuntu staat `python3` er standaard op. De server deelt alle bestanden in de map waar je het commando start.
 
-```
+```bash
 $ cd ~/delen
 $ python3 -m http.server
 Serving HTTP on 0.0.0.0 port 8000 (http://0.0.0.0:8000/) ...
@@ -1385,7 +1385,7 @@ Serving HTTP on 0.0.0.0 port 8000 (http://0.0.0.0:8000/) ...
 
 Op een andere computer download je een bestand dan met `wget`. Zet het poortnummer `:8000` achter het IP adres:
 
-```
+```bash
 $ wget http://10.10.12.34:8000/script.sh
 ...
 'script.sh' saved
@@ -1402,7 +1402,7 @@ Een proces is een programma dat op dit moment draait. De kernel beheert alle pro
 
 Met `ps` zie je de processen in je eigen sessie:
 
-```
+```bash
 $ ps
   PID TTY          TIME CMD
   204 pts/0    00:00:00 bash
@@ -1411,7 +1411,7 @@ $ ps
 
 Met `ps aux` zie je alle processen, ook die van andere gebruikers en van het systeem zelf:
 
-```
+```bash
 $ ps aux
 USER   PID %CPU %MEM COMMAND
 root     1  0.0  0.3 /sbin/init
@@ -1451,11 +1451,11 @@ Elk programma dat je daarna start, is een *child process* (kindproces) van `syst
 ## Services beheren (systemctl)
 Sommige programma's moeten altijd draaien, zoals een webserver, een database of een SSH server. Zo'n programma op de achtergrond heet een service. Met `systemctl` vertel je `systemd` wat het met een service moet doen.
 
-```
+```bash
 systemctl <optie> <service>
 ```
 
-```
+```bash
 $ sudo systemctl start apache2
 $ sudo systemctl enable apache2
 $ systemctl status apache2
@@ -1474,7 +1474,7 @@ Let op het verschil: `start` start de service alleen nu, `enable` zorgt dat hij 
 ## Achtergrond en voorgrond
 Een commando draait normaal op de voorgrond: je wacht tot het klaar is voordat je iets anders kunt typen. Zet je `&` achter een commando, dan draait het op de achtergrond en kun je meteen verder.
 
-```
+```bash
 $ cp groot-bestand.iso /tmp/ &
 [1] 2154
 $
@@ -1484,7 +1484,7 @@ Je krijgt dan alleen het nummer van de taak en de PID terug, niet de uitvoer. Ha
 
 Draait er al iets op de voorgrond, zoals een script dat steeds tekst blijft geven, dan pauzeer je het met `Ctrl + Z`. Met `fg` haal je het weer naar de voorgrond.
 
-```
+```bash
 $ ./script.sh
 Dit blijft herhalen tot ik stop!
 Dit blijft herhalen tot ik stop!
@@ -1536,11 +1536,11 @@ Je hebt twee dingen nodig:
 - **IP adres**: Het adres van de computer waarop je wilt inloggen.
 - **Gebruiker en wachtwoord**: Een account dat op die computer bestaat.
 
-```
+```bash
 ssh <gebruiker>@<ip-adres>
 ```
 
-```
+```bash
 $ ssh jamie@10.10.12.34
 jamie@10.10.12.34's password:
 Welcome to Ubuntu 24.04.1 LTS
@@ -1556,7 +1556,7 @@ Zonder extra's doet een commando alleen zijn basistaak. Met een optie verander j
 
 `ls` laat bijvoorbeeld geen verborgen bestanden zien. Met `-a` wel:
 
-```
+```bash
 $ ls
 folder1
 $ ls -a
@@ -1571,7 +1571,7 @@ Bestanden en mappen waarvan de naam met een punt begint, zijn verborgen.
 ## Welke opties zijn er? (--help)
 Veel commando's hebben de optie `--help`. Die laat alle opties zien, met een korte uitleg en hoe je het commando gebruikt.
 
-```
+```bash
 $ ls --help
 Usage: ls [OPTION]... [FILE]...
   -a, --all             do not ignore entries starting with .
@@ -1583,7 +1583,7 @@ Usage: ls [OPTION]... [FILE]...
 ## De handleiding lezen (man)
 Met `man` (manual) open je de handleiding van een commando, net als de handleiding bij een nieuwe telefoon. Je ziet daar welke opties er zijn en wat ze doen, met meer uitleg dan bij `--help`.
 
-```
+```bash
 $ man ls
 ```
 
@@ -1600,7 +1600,7 @@ Met deze vijf commando's maak, kopieer, verplaats en verwijder je bestanden en m
 - `mv`: Move: verplaatst een bestand of map. Hiermee geef je een bestand ook een nieuwe naam.
 - `rm`: Remove: verwijdert een bestand of map.
 
-```
+```bash
 $ touch notitie.txt
 $ mkdir oefenen
 $ cp notitie.txt kopie.txt
@@ -1651,7 +1651,7 @@ In cybersecurity zit Linux overal: op servers, in securitytools en in hacking om
 ## Waar ben ik?
 Met `pwd` (print working directory) zie je in welke map je nu staat.
 
-```
+```bash
 $ pwd
 /home/jamie
 ```
@@ -1659,7 +1659,7 @@ $ pwd
 ## Wie ben ik?
 Met `whoami` zie je met welke gebruiker je bent ingelogd. Bij een onderzoek of CTF is dit vaak het eerste wat je checkt: ben je een gewone gebruiker of `root`?
 
-```
+```bash
 $ whoami
 jamie
 ```
@@ -1667,7 +1667,7 @@ jamie
 ## Op welk systeem zit ik?
 Met `uname -a` (all) krijg je in één regel alle informatie over het systeem.
 
-```
+```bash
 $ uname -a
 Linux laptop 6.8.0-45-generic #45-Ubuntu SMP x86_64 x86_64 x86_64 GNU/Linux
 ```
@@ -1683,7 +1683,7 @@ Met alleen `uname` zie je alleen de naam: `Linux`.
 ## Wat staat er in deze map?
 Met `ls` (list) zie je welke bestanden en mappen er in de map staan waar je nu bent.
 
-```
+```bash
 $ ls
 Bureaublad  Documenten  Downloads  notities.txt
 ```
@@ -1694,7 +1694,7 @@ Met extra opties zie je meer:
 - `ls -a`: Laat ook verborgen bestanden zien, dat zijn bestanden die met een punt beginnen, zoals `.bashrc`.
 - `ls -la`: Combineert de twee: alles, ook verborgen bestanden, met details.
 
-```
+```bash
 $ ls -la
 drwxr-xr-x  5 jamie jamie 4096 dec 11 10:12 .
 drwxr-xr-x  3 root  root  4096 dec  1 09:00 ..
@@ -1706,14 +1706,14 @@ drwxr-xr-x  2 jamie jamie 4096 dec 11 10:05 Documenten
 ## Waar staat dit bestand?
 Met `find` zoek je een bestand op naam, in een map en alle mappen daaronder.
 
-```
+```bash
 find <beginpunt> -name <bestandsnaam>
 ```
 
 - `~`: Je eigen thuismap, bijvoorbeeld `/home/jamie`. Een handig beginpunt.
 - `-name`: Zoek op de precieze naam van het bestand.
 
-```
+```bash
 $ find ~ -name mission_brief.txt
 /home/jamie/Documenten/missie/mission_brief.txt
 ```
@@ -1723,7 +1723,7 @@ Linux doorzoekt elke map onder het beginpunt, dus het kan even duren. Vindt hij 
 ## Naar een map gaan
 Met `cd` (change directory) ga je naar een andere map. Gebruik het pad uit `find`, maar zonder de bestandsnaam aan het eind. Met `ls` controleer je daarna of het bestand er echt staat.
 
-```
+```bash
 $ cd /home/jamie/Documenten/missie
 $ ls
 mission_brief.txt
@@ -1735,7 +1735,7 @@ mission_brief.txt
 ## Hoeveel ruimte is er nog?
 Met `df -h` zie je hoe vol de schijven zijn. Handig voordat je grote tools draait of logbestanden gaat bekijken. De `-h` staat voor *human readable*: je ziet `2G` of `500M` in plaats van lange getallen in bytes.
 
-```
+```bash
 $ df -h
 Filesystem      Size  Used Avail Use% Mounted on
 /dev/root        70G   12G   58G  17% /
@@ -1750,7 +1750,7 @@ tmpfs           774M  1.2M  773M   1% /run
 ## Een systeembestand lezen
 In de map `/etc` bewaart Linux instellingen en informatie over het systeem. Met `cat` laat je de inhoud van een bestand zien.
 
-```
+```bash
 $ cd /etc
 $ ls
 fstab  hosts  os-release  passwd  resolv.conf  ...
