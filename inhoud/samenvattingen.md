@@ -20,6 +20,13 @@
   ![Wat er op de afbeelding staat](afbeeldingen/voorbeeld.png)
 
   Afbeeldingen zet je in de map afbeeldingen/.
+
+  > [!tip] Een gekleurd notitieblok. Soorten: tip (groen), let op (geel),
+  > security (rood) en notitie (blauw). Elke regel begint met >.
+
+  Met ==dubbele isgelijktekens== markeer je een woord, als met een markeerstift.
+
+  Zet je achter de drie backticks van een codeblok een taal (python, bash of html), dan krijgt de code kleur.
 -->
 
 ---
@@ -55,7 +62,7 @@ Hoe computers diensten aan elkaar leveren, is goed uit te leggen met een pizzeri
 ## Service, client en server
 Luigi's biedt een dienst aan: pizza's om mee te nemen. Alice is de **client** die iets wil, Bob brengt haar bestelling weg en Luigi's is de **server** die de bestelling klaarmaakt. Op een computer is je browser de client die een webpagina opvraagt, en de server is het systeem dat die pagina teruggeeft.
 
-Belangrijk: de client begint altijd. Een server stuurt niet uit zichzelf iets, hij wacht op een vraag.
+> [!let op] De client begint altijd. Een server stuurt niet uit zichzelf iets, hij wacht op een vraag.
 
 ## Request en response
 - **Request**: De vraag van de client. Alice vraagt Luigi's om een pepperoni pizza. Bob brengt de vraag alleen maar over, de vraag is niet aan hem gericht.
@@ -91,7 +98,7 @@ labels: HTTP, HTTPS, Web, Protocol, GET, Request, Response, Statuscode, Cookie, 
 **HTTP** (Hypertext Transfer Protocol) is het protocol waarmee browsers en webservers met elkaar praten. **HTTPS** is dezelfde taal, maar dan versleuteld. HTTP werkt volgens het client server model: de browser stuurt een request, de server stuurt een response terug.
 
 ## Stateless
-HTTP is **stateless**: elke request staat op zichzelf. De server onthoudt niets van eerdere requests.
+HTTP is **stateless**: ==elke request staat op zichzelf==. De server onthoudt niets van eerdere requests.
 
 Toch blijf je op een website ingelogd. Dat komt doordat de website zelf iets bijhoudt. Als je inlogt, maakt de server een **sessie** aan en geeft je een sessie ID, meestal in een **cookie** of token. Je browser stuurt dat ID bij elke volgende request mee, zodat de server weet wie je bent. Zonder dat zou je bij elke klik opnieuw moeten inloggen.
 
@@ -315,7 +322,7 @@ Acht kleuren is te weinig. Geef je elk lampje 256 standen in plaats van 2, dan k
 - **Bit**: Eén 1 of 0. Daarmee kun je 2 standen aangeven.
 - **Byte**: Een groep van 8 bits, ook wel **octet** genoemd. Daarmee kun je 256 standen aangeven (0 tot en met 255).
 
-Een kleur bestaat dus uit 3 bytes, ofwel 24 bits: één byte voor rood, één voor groen en één voor blauw. Een groene kleur ziet er dan zo uit:
+Een kleur bestaat dus uit ==3 bytes, ofwel 24 bits==: één byte voor rood, één voor groen en één voor blauw. Een groene kleur ziet er dan zo uit:
 
 ```
 10100011 11101010 00101010
@@ -565,7 +572,7 @@ Het code point `U+1F525` is binair 17 bits lang: `1 1111 0101 0010 0101`.
 - **ت**: `U+062A`, de Arabische letter taa. Lijkt ook op een smiley.
 - **♞**: `U+265E`, het zwarte paard uit schaken. De computer leest `0010 0110 0101 1110` en laat een paard zien.
 
-**Tip**: Tekens die niet op je toetsenbord staan, zoals emoji, voeg je in met `Windows toets + .` op Windows of `Ctrl + Cmd + spatie` op een Mac.
+> [!tip] Tekens die niet op je toetsenbord staan, zoals emoji, voeg je in met `Windows toets + .` op Windows of `Ctrl + Cmd + spatie` op een Mac.
 
 ---
 vak: Python
@@ -638,7 +645,7 @@ Is de gok niet kleiner en niet groter, dan moet hij wel gelijk zijn. Daarom heef
 - `elif VOORWAARDE:`: Kort voor else if. Wordt alleen gecontroleerd als alles erboven onwaar was.
 - `else:`: Wordt uitgevoerd als geen enkele voorwaarde erboven waar was.
 
-Python controleert ze van boven naar beneden en voert alleen het eerste stuk uit dat klopt. In code:
+Python controleert ze van boven naar beneden en voert ==alleen het eerste stuk uit dat klopt==. In code:
 
 ```python
 # Een hint geven met if / elif / else
@@ -652,7 +659,7 @@ else:
     print("Goed geraden in", tries, "poging(en)!")
 ```
 
-Let op de inspringing: de regels onder een `if`, `elif` of `else` beginnen met 4 spaties. Zo weet Python welke regels erbij horen.
+> [!let op] Inspringen telt: de regels onder een `if`, `elif` of `else` beginnen met 4 spaties. Zo weet Python welke regels erbij horen.
 
 ## Voorbeelden
 Stel dat het geheime getal 10 is:
@@ -765,7 +772,7 @@ while guess != secret:
         print("Goed geraden in", tries, "poging(en)!")
 ```
 
-Twee dingen om op te letten: een gok buiten het bereik telt ook als poging, en typ je iets dat geen getal is, zoals `abc`, dan stopt het programma met een `ValueError`, omdat `int()` daar geen getal van kan maken.
+> [!let op] Een gok buiten het bereik telt ook als poging. En typ je iets dat geen getal is, zoals `abc`, dan stopt het programma met een `ValueError`, omdat `int()` daar geen getal van kan maken.
 
 ---
 vak: Netwerken
@@ -815,7 +822,7 @@ Om met elkaar te praten moeten apparaten op een netwerk weten wie wie is. Net al
 - **Vingerafdruk**: Die blijft altijd hetzelfde. Voor een apparaat is dat het **MAC adres**, een soort serienummer.
 
 ## IP adressen
-Een **IP adres** (Internet Protocol) wijst een apparaat aan op een netwerk, voor een bepaalde tijd. Later kan hetzelfde adres aan een ander apparaat gegeven worden. Binnen één netwerk mag een IP adres wel maar door één apparaat tegelijk gebruikt worden.
+Een **IP adres** (Internet Protocol) wijst een apparaat aan op een netwerk, voor een bepaalde tijd. Later kan hetzelfde adres aan een ander apparaat gegeven worden. Binnen één netwerk mag een IP adres wel ==maar door één apparaat tegelijk== gebruikt worden.
 
 Een IPv4 adres bestaat uit vier getallen, de **octetten**, gescheiden door punten. Elk octet is 8 bits, dus een getal van 0 tot en met 255:
 
@@ -895,7 +902,7 @@ Er zijn 6 pakketjes verstuurd en alle 6 kwamen terug, gemiddeld na 4,16 millisec
 - `packet loss`: Hoeveel procent niet terugkwam. Hoe hoger, hoe slechter de verbinding.
 - `time`: Hoe lang een pakketje heen en terug deed.
 
-Let op: krijg je geen antwoord, dan staat het apparaat niet per se uit. Veel firewalls blokkeren ICMP juist, zodat een aanvaller niet zomaar kan zien welke apparaten er zijn.
+> [!security] Krijg je geen antwoord, dan staat het apparaat niet per se uit. Veel firewalls blokkeren ICMP juist, zodat een aanvaller niet zomaar kan zien welke apparaten er zijn.
 
 ---
 vak: Web
@@ -1046,7 +1053,7 @@ Kwaadaardige programma's (malware) kunnen alle drie de delen van de CIA driehoek
 - **Trojaans paard**: Lijkt een normaal programma, maar geeft de aanvaller stiekem toegang tot je computer. Hij kan dan je bestanden lezen en veranderen. Dat raakt de vertrouwelijkheid en integriteit.
 - **Ransomware**: Versleutelt al je bestanden, zodat ze onleesbaar worden. De aanvaller vraagt losgeld (*ransom*) voor de sleutel om ze terug te krijgen. Dat raakt de beschikbaarheid.
 
-De beste bescherming tegen ransomware is een goede backup die niet aan je computer vastzit. Dan kun je je bestanden terugzetten zonder te betalen.
+> [!security] De beste bescherming tegen ransomware is een goede backup die niet aan je computer vastzit. Dan kun je je bestanden terugzetten zonder te betalen.
 
 ---
 vak: Besturingssystemen
@@ -1116,7 +1123,7 @@ Verborgen betekent niet geheim. Windows laat die bestanden alleen standaard niet
 - `dir`: De bestanden en mappen in deze map laten zien.
 - `dir /a`: Alles laten zien, ook verborgen bestanden en mappen.
 
-Let op: in Windows beginnen opties met een slash `/`, in Linux met een streepje.
+> [!let op] In Windows beginnen opties met een slash `/`, in Linux met een streepje.
 
 ## Waar staat dit bestand? (dir /s)
 Weet je alleen de naam van een bestand, laat Windows dan zoeken met `dir /s` en de bestandsnaam. De `/s` (subfolders) doorzoekt de map waar je staat en alle mappen daaronder. Het is de Windows versie van `find`.
@@ -1417,7 +1424,7 @@ Verwijderen gaat andersom: verwijder het bestand uit `/etc/apt/sources.list.d/` 
 - **GPG sleutel**: Een digitale handtekening waarmee je controleert dat software echt van de ontwikkelaar komt.
 - **PPA**: Personal Package Archive: een repository van een persoon of klein team, toe te voegen met `add-apt-repository`.
 
-Let op: in oudere uitleg zie je `apt-key add`. Dat werkt nog maar is verouderd, omdat een sleutel dan voor alle repositories geldt. Met `signed-by` hoort een sleutel bij één repository.
+> [!let op] In oudere uitleg zie je `apt-key add`. Dat werkt nog maar is verouderd, omdat een sleutel dan voor alle repositories geldt. Met `signed-by` hoort een sleutel bij één repository.
 
 ---
 vak: Besturingssystemen
@@ -1525,7 +1532,9 @@ $ wget http://10.10.12.34:8000/script.sh
 - `8000`: De poort waarop de server luistert. Die moet in het adres staan.
 - `Ctrl + C`: De server stoppen.
 
-Let op: de server blijft draaien in de terminal waar je hem start. Open een tweede terminal om `wget` te gebruiken. En iedereen in het netwerk kan de bestanden in die map ophalen, dus deel alleen wat je wilt delen.
+> [!tip] De server blijft draaien in de terminal waar je hem start. Open een tweede terminal om `wget` te gebruiken.
+
+> [!security] Iedereen in het netwerk kan de bestanden in die map ophalen, dus deel alleen wat je wilt delen.
 
 ## Processen bekijken (ps en top)
 Een proces is een programma dat op dit moment draait. De kernel beheert alle processen en geeft elk proces een nummer: de PID (process ID). Die nummers lopen op in de volgorde waarin processen starten.
@@ -1599,7 +1608,7 @@ $ systemctl status apache2
 - `disable`: De service niet meer automatisch starten.
 - `status`: Laten zien of de service draait.
 
-Let op het verschil: `start` start de service alleen nu, `enable` zorgt dat hij na elke herstart weer start.
+> [!let op] `start` start de service alleen nu, `enable` zorgt dat hij na elke herstart weer start.
 
 ## Achtergrond en voorgrond
 Een commando draait normaal op de voorgrond: je wacht tot het klaar is voordat je iets anders kunt typen. Zet je `&` achter een commando, dan draait het op de achtergrond en kun je meteen verder.
@@ -1679,7 +1688,7 @@ jamie@server:~$
 
 Na het inloggen verandert de prompt: je ziet nu de naam van de andere computer. Elk commando dat je typt, draait vanaf dan op die computer en niet op je eigen. Met `exit` log je weer uit.
 
-Let op: als je het wachtwoord typt, zie je niets verschijnen, ook geen sterretjes. Dat is een beveiliging. Typ het wachtwoord gewoon en druk op Enter.
+> [!let op] Als je het wachtwoord typt, zie je niets verschijnen, ook geen sterretjes. Dat is een beveiliging. Typ het wachtwoord gewoon en druk op Enter.
 
 ## Opties meegeven aan een commando
 Zonder extra's doet een commando alleen zijn basistaak. Met een optie verander je wat het doet. Een optie is een streepje met een letter, zoals `-a`, of twee streepjes met een woord, zoals `--all`. Zo'n optie heet ook een argument, flag of switch.
@@ -1741,7 +1750,7 @@ $ ls oefenen
 kopie.txt
 ```
 
-Let op: `rm` verwijdert meteen, er is geen prullenbak. Voor een map gebruik je `rm -r` (recursive) en `cp -r`, zodat alles in de map meegaat.
+> [!let op] `rm` verwijdert meteen, er is geen prullenbak. Voor een map gebruik je `rm -r` (recursive) en `cp -r`, zodat alles in de map meegaat.
 
 ## De mappenstructuur van Linux
 Alles in Linux begint bij één map: `/`, de root. Alle andere mappen hangen daaronder, als takken aan een boom.

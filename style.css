@@ -277,6 +277,25 @@ kbd {
 .panels ul { margin: 0; padding-inline-start: 1.1em; display: grid; gap: var(--space-2xs); }
 .panels li::marker { color: var(--color-rule-2); }
 
+/* Notitieblokken: > [!tip], > [!let op], > [!security], > [!notitie] */
+.callout {
+  --c: var(--color-cool); --c-soft: var(--color-cool-soft);
+  padding: var(--space-sm) var(--space-md);
+  background: color-mix(in oklch, var(--c-soft) 70%, transparent);
+  border-inline-start: 3px solid var(--c);
+  border-radius: 0 var(--radius-pill) var(--radius-pill) 0;
+}
+.callout-tip { --c: var(--color-ok); --c-soft: var(--color-ok-soft); }
+.callout-letop { --c: var(--color-accent); --c-soft: var(--color-accent-soft); }
+.callout-security { --c: var(--color-bad); --c-soft: var(--color-bad-soft); }
+.callout-kop { margin-bottom: var(--space-2xs); font-size: var(--text-sm); font-weight: 600; color: var(--c); }
+.callout > * + * { margin-top: var(--space-xs); }
+.callout > .callout-kop + * { margin-top: 0; }
+.panels .callout p, .panels .callout li { color: var(--color-ink); }
+
+/* Markeerstift: ==tekst== */
+mark { padding: 0 0.2em; border-radius: 3px; background: color-mix(in oklch, var(--color-accent) 32%, transparent); color: var(--color-ink); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
 :not(pre) > code {
   padding: 0 var(--space-2xs);
   font-family: var(--font-outlier);
@@ -304,6 +323,28 @@ pre.log {
   line-height: 1.6;
   color: var(--color-ink-2);
 }
+
+/* Kopieerknop op codeblokken */
+.codeblock { position: relative; }
+.codeblock pre.log { margin: 0; }
+.copy {
+  position: absolute; top: var(--space-xs); right: var(--space-xs);
+  padding: var(--space-3xs) var(--space-xs);
+  font: 500 var(--text-xs) / 1.4 var(--font-body);
+  color: var(--color-muted);
+  background: var(--color-paper-2);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity var(--dur-short) var(--ease-out), color var(--dur-micro), border-color var(--dur-micro);
+}
+.copy::after { content: attr(data-label); }
+.codeblock:hover .copy, .copy:focus-visible, .copy.is-done { opacity: 1; }
+@media (hover: none) { .copy { opacity: 1; } }
+.copy:hover { color: var(--color-ink); border-color: var(--color-rule-2); }
+.copy:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; }
+.copy.is-done { color: var(--color-ok); border-color: var(--color-ok); }
 
 /* Kleuren in codeblokken (zie highlight in app.js) */
 .tk-keyword { color: var(--color-accent); }

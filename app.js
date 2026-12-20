@@ -86,6 +86,7 @@
     s = esc(s);
     s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
     s = s.replace(/(^|[^*\w])\*([^*\s][^*]*?)\*(?![*\w])/g, '$1<em>$2</em>');
+    s = s.replace(/==([^=\s](?:[^=]*[^=\s])?)==/g, '<mark>$1</mark>');
     s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, u) => {
       const url = safeUrl(u.replace(/&amp;/g, '&'));
       const ext = /^https?:/i.test(url) ? ' target="_blank" rel="noopener"' : '';
@@ -100,6 +101,18 @@
     (alt ? '<figcaption>' + inline(alt) + '</figcaption>' : '') + '</figure>';
 
   const IMG_LINE = /^!\[([^\]]*)\]\(([^)\s]+)\)\s*$/;
+
+  // Notitieblokken: > [!tip], > [!let op], > [!security] of > [!notitie], met de tekst erachter of op de regels eronder.
+  const CALLOUT = {
+    tip: ['tip', 'Tip'],
+    'let op': ['letop', 'Let op'],
+    letop: ['letop', 'Let op'],
+    waarschuwing: ['letop', 'Let op'],
+    security: ['security', 'Security'],
+    beveiliging: ['security', 'Security'],
+    notitie: ['notitie', 'Notitie'],
+    note: ['notitie', 'Notitie'],
+  };
 
   // Kleuren in codeblokken: ```python, ```bash of ```html. Zonder taal blijft het blok grijs.
   const STR = /"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'/y;
@@ -179,7 +192,19 @@
         const lang = t.slice(3).trim().toLowerCase();
         const code = [];
         for (i++; i < lines.length && !lines[i].trim().startsWith('```'); i++) code.push(lines[i]);
-        out.push('<pre class="log"><code>' + highlight(code.join('\n'), lang) + '</code></pre>');
+        out.push('<div class="codeblock"><button type="button" class="copy" data-label="Kopieer" aria-label="Kopieer de code"></button>' +
+          '<pre class="log"><code>' + highlight(code.join('\n'), lang) + '</code></pre></div>');
+        continue;
+      }
+      if (t.startsWith('>')) {
+        flush();
+        const body = [];
+        for (; i < lines.length && lines[i].trim().startsWith('>'); i++) body.push(lines[i].trim().replace(/^>\s?/, ''));
+        i--;
+        const kop = /^\[!([^\]]+)\]\s*/.exec(body[0]);
+        const soort = CALLOUT[kop ? kop[1].trim().toLowerCase() : 'notitie'] || CALLOUT.notitie;
+        if (kop) body[0] = body[0].slice(kop[0].length);
+        out.push('<aside class="callout callout-' + soort[0] + '"><p class="callout-kop">' + soort[1] + '</p>' + blocks(body) + '</aside>');
         continue;
       }
       const img = IMG_LINE.exec(t);
@@ -677,6 +702,35 @@
   toTop.addEventListener('click', () => {
     scrollTo({ top: 0 });
     document.querySelector('.switch a').focus({ preventScroll: true });
+  });
+
+  // Kopieerknop op codeblokken. Bij een terminal of Python shell gaan alleen de commando's mee, zonder $ of >>> en zonder uitvoer.
+  const copyText = (code) => {
+    const lines = code.split('\n');
+    for (const p of [/^\s*\$ ?/, /^>>> ?/]) {
+      const cmds = lines.filter((l) => p.test(l));
+      if (cmds.length) return cmds.map((l) => l.replace(p, '')).filter((l) => l.trim()).join('\n');
+    }
+    return code;
+  };
+  const copy = (text) => (navigator.clipboard && isSecureContext
+    ? navigator.clipboard.writeText(text)
+    : new Promise((ok, fail) => {
+      const ta = Object.assign(document.createElement('textarea'), { value: text });
+      ta.style.cssText = 'position:fixed;opacity:0';
+      document.body.append(ta);
+      ta.select();
+      document.execCommand('copy') ? ok() : fail();
+      ta.remove();
+    }));
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.copy');
+    if (!btn) return;
+    const code = btn.closest('.codeblock').querySelector('code').textContent;
+    copy(copyText(code)).then(
+      () => { btn.dataset.label = 'Gekopieerd'; btn.classList.add('is-done'); },
+      () => { btn.dataset.label = 'Lukt niet'; },
+    ).finally(() => setTimeout(() => { btn.dataset.label = 'Kopieer'; btn.classList.remove('is-done'); }, 1600));
   });
 
   const syncMenu = () => { days.open = !narrow.matches; };
