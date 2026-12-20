@@ -771,7 +771,7 @@ Twee dingen om op te letten: een gok buiten het bereik telt ook als poging, en t
 vak: Netwerken
 datum: 2026-12-20
 titel: What is Networking?
-labels: Netwerk, Netwerken, Apparaten, Verbinding
+labels: Netwerk, Netwerken, Apparaten, Verbinding, Internet, ARPANET, WWW, Privé netwerk, Publiek netwerk, IP adres, IPv4, IPv6, MAC adres, Spoofing, ISP
 
 ## In het kort
 Een netwerk is niets meer dan dingen die met elkaar verbonden zijn. In de computerwereld zijn dat apparaten die met elkaar communiceren, volgens vaste regels.
@@ -791,6 +791,81 @@ Netwerken zitten overal in het dagelijks leven: ze verzamelen weergegevens, bren
 
 ## Waarom belangrijk voor security?
 Omdat bijna alles tegenwoordig via een netwerk verbonden is, loopt ook bijna elke aanval via een netwerk. Wie weet hoe apparaten met elkaar praten, snapt beter hoe een aanvaller binnenkomt en hoe je dat tegenhoudt. Daarom is netwerken een basisonderwerp in cybersecurity.
+
+## Wat is het internet?
+Het internet is één gigantisch netwerk dat bestaat uit heel veel kleine netwerken.
+
+Een voorbeeld: Alice, Bob en Jim vormen samen een netwerk van vrienden. Alice leert Zayn en Toby kennen, maar die spreken een andere taal dan Bob en Jim. Alleen Alice spreekt beide talen. Daarom brengt zij de berichten over, en zo kunnen beide groepen via haar toch met elkaar praten. Twee kleine netwerken vormen zo samen een groter netwerk.
+
+Op het internet werkt het net zo: apparaten die netwerken met elkaar verbinden, zorgen dat berichten van het ene netwerk in het andere komen.
+
+## Een stukje geschiedenis
+- **Eind jaren 60**: ARPANET, een project van het Amerikaanse ministerie van Defensie. Een van de eerste computernetwerken en de voorloper van het internet.
+- **1983**: ARPANET stapt over op TCP/IP, de afspraken waarmee netwerken met elkaar praten. Dit geldt als de geboorte van het internet.
+- **1989**: Tim Berners-Lee bedenkt het World Wide Web (WWW): webpagina's met links ertussen. Vanaf toen werd het internet een plek om informatie op te slaan en te delen, zoals we het nu kennen.
+
+## Privé en publiek
+Er zijn twee soorten netwerken:
+- **Privé netwerk**: Een klein netwerk, zoals je thuisnetwerk of het netwerk van een bedrijf.
+- **Publiek netwerk**: Het netwerk dat al die privé netwerken met elkaar verbindt: het internet.
+
+## Apparaten herkennen
+Om met elkaar te praten moeten apparaten op een netwerk weten wie wie is. Net als mensen hebben ze twee manieren om herkend te worden:
+- **Naam**: Die kun je veranderen. Voor een apparaat is dat het **IP adres**.
+- **Vingerafdruk**: Die blijft altijd hetzelfde. Voor een apparaat is dat het **MAC adres**, een soort serienummer.
+
+## IP adressen
+Een **IP adres** (Internet Protocol) wijst een apparaat aan op een netwerk, voor een bepaalde tijd. Later kan hetzelfde adres aan een ander apparaat gegeven worden. Binnen één netwerk mag een IP adres wel maar door één apparaat tegelijk gebruikt worden.
+
+Een IPv4 adres bestaat uit vier getallen, de **octetten**, gescheiden door punten. Elk octet is 8 bits, dus een getal van 0 tot en met 255:
+
+```
+192.168.1.25
+```
+
+## Privé en publieke IP adressen
+Of een apparaat in een privé of publiek netwerk zit, bepaalt welk soort IP adres het heeft:
+- **Privé IP adres**: Herkent een apparaat binnen het eigen netwerk, zoals thuis. Deze adressen beginnen vaak met `192.168.`, `10.` of `172.16.` tot en met `172.31.`.
+- **Publiek IP adres**: Herkent je op het internet. Dit adres krijg je van je internetprovider (ISP), als onderdeel van je abonnement.
+
+Een voorbeeld met twee computers in hetzelfde thuisnetwerk:
+
+```
+apparaat       IP adres        soort
+LAPTOP-JAMIE   192.168.1.77    privé
+PC-JAMIE       192.168.1.74    privé
+allebei        203.0.113.25    publiek
+```
+
+Binnen het netwerk praten ze met elkaar via hun privé adressen. Alles wat ze naar het internet sturen, komt naar buiten met hetzelfde publieke adres. De router regelt dat.
+
+## IPv4 en IPv6
+- **IPv4**: Gebruikt 32 bits, dus 2³² adressen: ongeveer 4,3 miljard. Dat is te weinig voor alle apparaten op aarde. Cisco schatte al in 2011 dat er rond 2020 zo'n 50 miljard apparaten verbonden zouden zijn.
+- **IPv6**: De nieuwere versie, met 128 bits, dus 2¹²⁸ adressen: ongeveer 340 sextiljoen (een 34 met 37 nullen). Daarmee is het tekort opgelost, en IPv6 werkt ook efficiënter.
+
+Zo zien ze er naast elkaar uit:
+
+```
+IPv4:  192.168.1.25
+IPv6:  2001:db8:85a3::8a2e:370:7334
+```
+
+## MAC adressen
+Elk apparaat op een netwerk heeft een netwerkadapter. Die krijgt in de fabriek een uniek adres mee: het **MAC adres** (Media Access Control). Het bestaat uit 12 hexadecimale tekens, in paren gescheiden door dubbele punten:
+
+```
+a4:c3:f0:85:ac:2d
+```
+
+- **Eerste 6 tekens**: Het bedrijf dat de netwerkadapter maakte.
+- **Laatste 6 tekens**: Een uniek nummer voor deze adapter.
+
+## MAC spoofing
+Een MAC adres kun je vervalsen. Dat heet **spoofing**: een apparaat doet zich voor als een ander apparaat door diens MAC adres over te nemen.
+
+Dat breekt slecht ontworpen beveiliging die blind vertrouwt op MAC adressen. Stel dat een firewall alle verkeer van het MAC adres van de beheerder doorlaat. Neemt een aanvaller dat MAC adres over, dan denkt de firewall dat de beheerder aan het werk is.
+
+Hotels en cafés gebruiken MAC adressen vaak voor hun gastenwifi, bijvoorbeeld om alleen betalende apparaten een snellere verbinding te geven. Ook dat is met spoofing te omzeilen.
 
 ---
 vak: Web
