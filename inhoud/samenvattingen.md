@@ -768,6 +768,31 @@ while guess != secret:
 Twee dingen om op te letten: een gok buiten het bereik telt ook als poging, en typ je iets dat geen getal is, zoals `abc`, dan stopt het programma met een `ValueError`, omdat `int()` daar geen getal van kan maken.
 
 ---
+vak: Netwerken
+datum: 2026-12-20
+titel: What is Networking?
+labels: Netwerk, Netwerken, Apparaten, Verbinding
+
+## In het kort
+Een netwerk is niets meer dan dingen die met elkaar verbonden zijn. In de computerwereld zijn dat apparaten die met elkaar communiceren, volgens vaste regels.
+
+## Netwerken om je heen
+Netwerken zie je overal, ook buiten computers:
+- je vriendengroep, verbonden door dezelfde interesses en hobby's;
+- het openbaar vervoer in een stad;
+- het elektriciteitsnet;
+- je buren die je groet;
+- de post, die brieven en pakketjes rondbrengt.
+
+## Computernetwerken
+In de computerwereld is het hetzelfde idee, maar dan met apparaten. Een netwerk kan bestaan uit twee apparaten, maar ook uit miljarden. Denk aan laptops en telefoons, maar ook aan beveiligingscamera's, verkeerslichten en machines in de landbouw.
+
+Netwerken zitten overal in het dagelijks leven: ze verzamelen weergegevens, brengen stroom naar huizen en regelen wie er voorrang heeft op een kruispunt.
+
+## Waarom belangrijk voor security?
+Omdat bijna alles tegenwoordig via een netwerk verbonden is, loopt ook bijna elke aanval via een netwerk. Wie weet hoe apparaten met elkaar praten, snapt beter hoe een aanvaller binnenkomt en hoe je dat tegenhoudt. Daarom is netwerken een basisonderwerp in cybersecurity.
+
+---
 vak: Web
 datum: 2026-12-10
 titel: De basis van HTML
