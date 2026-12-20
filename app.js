@@ -664,6 +664,14 @@
       q.focus();
     });
 
+    // Zoekwoord onthouden als je de pagina ververst (per pagina, tot je het tabblad sluit)
+    const KEY = 'zoek:' + PAGE;
+    const store = (fn) => { try { return fn(sessionStorage); } catch { return null; } };
+    q.addEventListener('input', () => store((s) => (q.value.trim() ? s.setItem(KEY, q.value) : s.removeItem(KEY))));
+    const saved = store((s) => s.getItem(KEY));
+    if (saved && !q.value) q.value = saved;
+    if (q.value.trim()) q.dispatchEvent(new Event('input'));
+
     // Toetsen: k = volgende, j = vorige, / = zoeken
     document.addEventListener('keydown', (e) => {
       if ((e.target instanceof Element && e.target.closest('input, textarea')) || e.metaKey || e.ctrlKey || e.altKey) return;

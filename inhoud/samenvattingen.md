@@ -164,12 +164,10 @@ De hypervisor is de software die virtuele machines maakt en beheert. Hij:
 - start, stopt, pauzeert, kopieert (clone) en verwijdert VM's.
 
 ## Type 1 en type 2
-- **Type 1**: Draait direct op de hardware, zonder besturingssysteem eronder. Snel en efficiënt, dus geschikt voor servers en datacenters.
-- **Type 2**: Draait als programma binnen een bestaand besturingssysteem, zoals Windows. Makkelijk te installeren, dus handig om te leren en te testen. Voorbeelden zijn VirtualBox en VMware Workstation.
+- **Type 1**: Draait direct op de hardware, zonder besturingssysteem eronder. Snel en efficiënt. *Voor:* productieservers, databaseservers en datacenters. *Bijvoorbeeld:* VMware ESXi, Proxmox en Hyper-V.
+- **Type 2**: Draait als programma binnen een bestaand besturingssysteem, zoals Windows. Makkelijk te installeren. *Voor:* Kali Linux draaien, software testen en verdachte bestanden onderzoeken. *Bijvoorbeeld:* VirtualBox en VMware Workstation.
 
-Wat past het best bij welk type? Alles kan op allebei, maar dit ligt het meest voor de hand:
-- **Type 1**: Productieservers, databaseservers en datacenters.
-- **Type 2**: Kali Linux draaien, software testen en verdachte bestanden onderzoeken.
+Alles kan op allebei, maar dit is waar elk type het best bij past.
 
 ## Malware testen in een VM
 Test je verdachte bestanden in een VM, zorg dan dat de malware niet naar je eigen computer (de host) kan overspringen. Dat kan door:
@@ -969,8 +967,6 @@ Hardware alleen is niet genoeg om je programma's te gebruiken. Er is iets nodig 
 ## Wat is een besturingssysteem?
 Het besturingssysteem (*Operating System*, OS) is de laag tussen de hardware en de programma's die je gebruikt, zoals een browser (Firefox, Chrome, Safari) of een chatapp (Signal, WhatsApp, Telegram). Programma's draaien niet direct op de hardware, maar bovenop het besturingssysteem. Het besturingssysteem bepaalt met regels hoe programma's de hardware mogen gebruiken.
 
-![Programma's draaien op het besturingssysteem, en het besturingssysteem stuurt de hardware aan](afbeeldingen/os-lagen.svg)
-
 Er zijn besturingssystemen voor verschillende apparaten:
 
 - **Laptops en desktops**: Windows 11 en macOS.
@@ -982,9 +978,6 @@ Op [Statcounter](https://gs.statcounter.com/os-market-share) zie je welke bestur
 
 ## De CIA driehoek
 Bij beveiliging bescherm je altijd drie dingen. Samen heten ze de CIA driehoek:
-
-![De CIA driehoek: vertrouwelijkheid, integriteit en beschikbaarheid](afbeeldingen/cia-driehoek.svg)
-
 
 - **Confidentiality (vertrouwelijkheid)**: Geheime en privé informatie is alleen te zien voor de mensen voor wie het bedoeld is.
 - **Integrity (integriteit)**: Niemand kan je bestanden ongemerkt veranderen, niet op je computer en niet terwijl ze over het netwerk gaan.
@@ -1754,8 +1747,6 @@ kopie.txt
 
 ## De mappenstructuur van Linux
 Alles in Linux begint bij één map: `/`, de root. Alle andere mappen hangen daaronder, als takken aan een boom.
-
-![De belangrijkste mappen onder de root](afbeeldingen/linux-mappen.png)
 
 - `/bin`: Programma's die je als commando gebruikt, zoals `ls` en `cp`.
 - `/etc`: Instellingen van het systeem, zoals `os-release` en `passwd`.
