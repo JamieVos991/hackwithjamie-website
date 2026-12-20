@@ -21,6 +21,10 @@ onderwerp: Git en GitHub
 - [Conventional Commits](https://www.conventionalcommits.org/nl/v1.0.0/) De afspraken achter commits die beginnen met feat: en fix:.
 
 ---
+onderwerp: Hardware hacking
+- [ESP Terminator](https://espterminator.com/) Firmware op een ESP32 of Flipper zetten via je browser, met een seriële terminal, wardriving en ducky scripts erbij.
+
+---
 onderwerp: Linux
 - [Crontab Guru](https://crontab.guru/) Een cronschema intypen en in gewone taal zien wanneer het draait.
 - [Crontab Generator](https://crontab-generator.org/) Een cronregel in elkaar klikken in plaats van hem zelf te schrijven.

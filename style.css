@@ -60,7 +60,6 @@ html { scroll-behavior: smooth; }
 .search input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; border-color: var(--color-rule-2); }
 
 .days { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin-inline-end: calc(var(--space-xs) * -1); padding-inline-end: var(--space-xs); scrollbar-width: thin; }
-.keys { flex: none; }
 .days summary { display: none; }
 .days summary::-webkit-details-marker { display: none; }
 
@@ -102,7 +101,6 @@ html { scroll-behavior: smooth; }
 
 .none { padding: var(--space-sm) 0; color: var(--color-muted); font-size: var(--text-sm); }
 
-.keys { color: var(--color-muted); font-size: var(--text-xs); }
 kbd {
   display: inline-block;
   min-width: 1.6em;
@@ -422,7 +420,6 @@ pre.log {
   .days summary:hover { background: var(--color-rule); }
   .days summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
   .days[open] summary { margin-bottom: var(--space-md); }
-  .keys { display: none; }
   .days { overflow: visible; overscroll-behavior: auto; margin-inline-end: 0; padding-inline-end: 0; }
   .aside { overscroll-behavior: auto; }
   .main { padding-top: var(--space-xl); }
