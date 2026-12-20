@@ -771,7 +771,7 @@ Twee dingen om op te letten: een gok buiten het bereik telt ook als poging, en t
 vak: Netwerken
 datum: 2026-12-20
 titel: What is Networking?
-labels: Netwerk, Netwerken, Apparaten, Verbinding, Internet, ARPANET, WWW, Privé netwerk, Publiek netwerk, IP adres, IPv4, IPv6, MAC adres, Spoofing, ISP
+labels: Netwerk, Netwerken, Apparaten, Verbinding, Internet, ARPANET, WWW, Privé netwerk, Publiek netwerk, IP adres, IPv4, IPv6, MAC adres, Spoofing, ISP, Ping, ICMP
 
 ## In het kort
 Een netwerk is niets meer dan dingen die met elkaar verbonden zijn. In de computerwereld zijn dat apparaten die met elkaar communiceren, volgens vaste regels.
@@ -866,6 +866,36 @@ Een MAC adres kun je vervalsen. Dat heet **spoofing**: een apparaat doet zich vo
 Dat breekt slecht ontworpen beveiliging die blind vertrouwt op MAC adressen. Stel dat een firewall alle verkeer van het MAC adres van de beheerder doorlaat. Neemt een aanvaller dat MAC adres over, dan denkt de firewall dat de beheerder aan het werk is.
 
 Hotels en cafés gebruiken MAC adressen vaak voor hun gastenwifi, bijvoorbeeld om alleen betalende apparaten een snellere verbinding te geven. Ook dat is met spoofing te omzeilen.
+
+## Ping
+**Ping** is een van de simpelste en handigste netwerktools. Je test ermee of een ander apparaat bereikbaar is en hoe snel de verbinding is. Ping zit standaard in Linux, Windows en macOS.
+
+Ping gebruikt **ICMP** (Internet Control Message Protocol). Je computer stuurt een **echo request** naar het doel, en het doel stuurt een **echo reply** terug. Ping meet hoe lang dat heen en terug duurt, in milliseconden.
+
+```
+ping <IP adres of domeinnaam>
+```
+
+Je kunt een apparaat in je eigen netwerk pingen, maar ook een website, zoals `ping hackwithjamie.nl`. Een voorbeeld met de router thuis:
+
+```bash
+$ ping -c 6 192.168.1.254
+PING 192.168.1.254 (192.168.1.254) 56(84) bytes of data.
+64 bytes from 192.168.1.254: icmp_seq=1 ttl=64 time=3.92 ms
+64 bytes from 192.168.1.254: icmp_seq=2 ttl=64 time=4.31 ms
+...
+--- 192.168.1.254 ping statistics ---
+6 packets transmitted, 6 received, 0% packet loss
+rtt min/avg/max/mdev = 3.71/4.16/4.58/0.29 ms
+```
+
+Er zijn 6 pakketjes verstuurd en alle 6 kwamen terug, gemiddeld na 4,16 milliseconden.
+
+- `-c 6`: Stuur 6 pakketjes en stop dan. Zonder `-c` blijft ping op Linux doorgaan tot je op `Ctrl + C` drukt. Op Windows stuurt ping standaard 4 pakketjes.
+- `packet loss`: Hoeveel procent niet terugkwam. Hoe hoger, hoe slechter de verbinding.
+- `time`: Hoe lang een pakketje heen en terug deed.
+
+Let op: krijg je geen antwoord, dan staat het apparaat niet per se uit. Veel firewalls blokkeren ICMP juist, zodat een aanvaller niet zomaar kan zien welke apparaten er zijn.
 
 ---
 vak: Web
