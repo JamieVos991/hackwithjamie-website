@@ -32,6 +32,22 @@
       emptyTitle: 'Geen lekken',
       emptyText: 'De lijsten met lekken konden niet worden geladen.',
     },
+    projecten: {
+      prefix: 'p-',
+      groupKey: 'soort',
+      words: ['project', 'projecten'],
+      all: 'Alle projecten',
+      emptyTitle: 'Nog geen projecten',
+      emptyText: 'Zet je eerste project in inhoud/projecten.md.',
+    },
+    certificaten: {
+      prefix: 'c-',
+      groupKey: 'organisatie',
+      words: ['certificaat', 'certificaten'],
+      all: 'Alle certificaten',
+      emptyTitle: 'Nog geen certificaten',
+      emptyText: 'Zet je eerste certificaat in inhoud/certificaten.md.',
+    },
     links: {
       prefix: 'o-',
       words: ['link', 'links'],
@@ -347,7 +363,7 @@
         return '<article class="day" id="' + e.id + '"><h2 class="note__title">' + inline(e.title) + '</h2>' +
           '<ul class="panels links">' + li + '</ul></article>';
       }
-      // samenvattingen en hacks
+      // samenvattingen, projecten, certificaten en hacks
       e.id = uniqueId(cfg.prefix + slug(m.titel));
       e.title = m.titel;
       const secs = sections(e.body);

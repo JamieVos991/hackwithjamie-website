@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Certificaten</title>
+  <meta name="description" content="Mijn certificaten, per organisatie.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<!-- De inhoud van deze pagina staat in inhoud/certificaten.md -->
+<body data-page="certificaten" data-bron="inhoud/certificaten.md">
+<div class="shell">
+
+  <aside class="aside" aria-label="Alle certificaten">
+    <nav class="switch" aria-label="Pagina's">
+      <a href="./">Logboek</a>
+      <a href="samenvattingen.html">Samenvattingen</a>
+      <a href="links.html">Links</a>
+      <a href="hacks.html">Hacks</a>
+      <a href="projecten.html">Projecten</a>
+      <a href="certificaten.html" aria-current="page">Certificaten</a>
+    </nav>
+
+    <div class="who">
+      <h1>Certificaten</h1>
+      <p>Jamie Vos</p>
+    </div>
+
+    <p class="count"><span class="measured" id="count">0</span> <span id="count-label"></span></p>
+
+    <div class="search">
+      <label for="q">Zoek in je certificaten</label>
+      <input id="q" type="search" placeholder="bijv. TryHackMe, netwerken" autocomplete="off">
+    </div>
+
+    <details class="days" id="days" open>
+      <summary>Alle certificaten</summary>
+      <nav id="day-nav" aria-label="Certificaten"></nav>
+      <p class="none" id="none" hidden>Niets gevonden.</p>
+    </details>
+
+  </aside>
+
+  <main class="main" id="main">
+    <div class="no-results" id="no-results" role="status" hidden>
+      <h2>Niets gevonden</h2>
+      <p>Er staat nergens <strong id="no-results-term"></strong>. Probeer een ander of korter woord.</p>
+      <button type="button" class="btn" id="clear-search">Zoekopdracht wissen</button>
+    </div>
+    <div class="entries" id="entries">
+      <noscript><div class="no-results"><h2>JavaScript staat uit</h2><p>Deze pagina leest de inhoud uit inhoud/certificaten.md en heeft daarvoor JavaScript nodig.</p></div></noscript>
+    </div>
+  </main>
+
+  <button class="to-top" id="to-top" type="button" aria-label="Naar boven" hidden>
+    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+      <path d="M10 15V5M5 10l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+</div>
+</body>
+</html>
