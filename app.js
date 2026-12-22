@@ -114,7 +114,7 @@
     note: ['notitie', 'Notitie'],
   };
 
-  // Kleuren in codeblokken: ```python, ```bash of ```html. Zonder taal blijft het blok grijs.
+  // Kleuren in codeblokken: ```python, ```bash, ```javascript, ```sql of ```html. Zonder taal blijft het blok grijs.
   const STR = /"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'/y;
   const SYNTAX = {
     python: [
@@ -135,6 +135,20 @@
       ['flag', /(?<=\s)--?[\w-]+/y],
       ['number', /\b\d+(?:\.\d+)*\b/y],
     ],
+    javascript: [
+      ['comment', /\/\/.*|\/\*[\s\S]*?\*\//y],
+      ['string', /`(?:\\.|[^`\\])*`|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'/y],
+      ['keyword', /\b(?:let|const|var|function|return|if|else|for|while|do|break|continue|switch|case|default|new|class|import|export|from|as|async|await|try|catch|finally|throw|typeof|of|in|true|false|null|undefined)\b/y],
+      ['builtin', /\b(?:console|Math|Number|String|JSON|parseInt|parseFloat|prompt|alert|document|window|require)\b/y],
+      ['number', /\b\d+(?:\.\d+)?\b/y],
+    ],
+    sql: [
+      ['comment', /--.*|\/\*[\s\S]*?\*\//y],
+      ['string', /'(?:''|[^'])*'/y],
+      ['keyword', /\b(?:SELECT|FROM|WHERE|ORDER|BY|ASC|DESC|AND|OR|NOT|IN|LIKE|BETWEEN|IS|NULL|AS|INSERT|INTO|VALUES|UPDATE|SET|DELETE|CREATE|TABLE|DROP|ALTER|JOIN|LEFT|RIGHT|INNER|ON|GROUP|HAVING|LIMIT|DISTINCT)\b/iy],
+      ['builtin', /\b(?:COUNT|SUM|AVG|MIN|MAX)\b(?=\s*\()/iy],
+      ['number', /\b\d+(?:\.\d+)?\b/y],
+    ],
     html: [
       ['comment', /<!--[\s\S]*?-->/y],
       ['keyword', /<\/?[a-z][\w-]*|\/?>/iy],
@@ -142,7 +156,7 @@
       ['string', STR],
     ],
   };
-  const LANG = { py: 'python', python: 'python', bash: 'bash', sh: 'bash', shell: 'bash', console: 'bash', terminal: 'bash', html: 'html', htm: 'html', xml: 'html' };
+  const LANG = { py: 'python', python: 'python', bash: 'bash', sh: 'bash', shell: 'bash', console: 'bash', terminal: 'bash', html: 'html', htm: 'html', xml: 'html', js: 'javascript', javascript: 'javascript', node: 'javascript', sql: 'sql' };
 
   const highlight = (code, lang) => {
     const rules = SYNTAX[LANG[lang]];

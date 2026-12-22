@@ -26,7 +26,7 @@
 
   Met ==dubbele isgelijktekens== markeer je een woord, als met een markeerstift.
 
-  Zet je achter de drie backticks van een codeblok een taal (python, bash of html), dan krijgt de code kleur.
+  Zet je achter de drie backticks van een codeblok een taal (python, bash, javascript, sql of html), dan krijgt de code kleur.
 -->
 
 ---
@@ -901,6 +901,451 @@ Er zijn 6 pakketjes verstuurd en alle 6 kwamen terug, gemiddeld na 4,16 millisec
 - `time`: Hoe lang een pakketje heen en terug deed.
 
 > [!security] Krijg je geen antwoord, dan staat het apparaat niet per se uit. Veel firewalls blokkeren ICMP juist, zodat een aanvaller niet zomaar kan zien welke apparaten er zijn.
+
+---
+vak: JavaScript
+datum: 2026-12-21
+titel: JavaScript Simple Demo
+labels: JavaScript, Programmeren, Node.js, Variabelen, let, const, Math.random, console.log, readline, await, parseInt, try, finally, if, else, Pseudocode, while, Lus
+
+## In het kort
+We bouwen een raadspel in JavaScript. Het programma kiest een geheim getal tussen 1 en 20 en de gebruiker probeert het te raden. De eerste versie leest één gok in, de tweede geeft een hint en de derde laat de gebruiker blijven raden tot het goed is.
+
+## JavaScript uitvoeren
+JavaScript kan op twee manieren draaien: in je webbrowser of met Node.js. Met Node.js voer je een bestand uit vanaf de command line:
+
+```bash
+$ node demo.js
+```
+
+Hier is `demo.js` de naam van je JavaScript bestand.
+
+> [!tip]
+> Je kunt JavaScript ook direct in je browser proberen. Druk op F12 om de ontwikkelaarstools te openen en ga naar het tabblad Console. Daar kun je losse regels code intypen en uitvoeren.
+
+## Variabelen met let
+Een variabele is een plek in het geheugen waar je een waarde in bewaart die later mag veranderen. Met `let` maak je een variabele aan. Voor het spel houden we twee dingen bij:
+- `tries`: Hoeveel pogingen de gebruiker al heeft gedaan. Dat begint op 0.
+- `guess`: De gok van de gebruiker. Die begint op 0, een waarde die nooit het geheime getal kan zijn, want dat ligt tussen 1 en 20.
+
+```javascript
+let tries = 0;
+let guess = 0; // kan nooit het geheime getal zijn
+```
+
+## Constanten met const
+Met `const` maak je een constante: een waarde die tijdens het programma ==niet meer kan veranderen==. Het geheime getal `secret` hoort niet te veranderen, dus dat wordt een constante. Met `const secret = 12` zou het getal elke keer hetzelfde zijn. Daarom laat je JavaScript met `Math.random()` elke keer een nieuw getal kiezen:
+
+```javascript
+const secret = Math.floor(Math.random() * 20) + 1; // 1 t/m 20
+```
+
+Zo werkt die regel stap voor stap:
+1. `Math.random()` geeft een willekeurig kommagetal van 0 tot 1, waarbij 1 zelf nooit voorkomt. Bijvoorbeeld 0.372.
+2. `* 20` rekt dat op naar 0 tot (bijna) 20. Bijvoorbeeld 7.44.
+3. `Math.floor()` rondt naar beneden af en haalt zo de decimalen weg. 7.44 wordt 7.
+4. `+ 1` schuift het bereik van 0 t/m 19 naar 1 t/m 20.
+
+Het resultaat is dus altijd een heel getal van 1 tot en met 20.
+
+## Tekst op het scherm
+Als het geheime getal gekozen is, laat het programma dat weten. Met `console.log()` zet je tekst op het scherm. Alles tussen de aanhalingstekens wordt letterlijk getoond.
+
+```javascript
+console.log("Ik denk aan een getal tussen 1 en 20");
+```
+
+## Een gok inlezen
+Nu moet de gebruiker een getal intypen. Met `rl.question()` stel je een vraag en met `await` wacht het programma tot er antwoord is. Dat antwoord is altijd tekst, dus je zet het eerst in `text`. Daarna maakt `parseInt(text, 10)` er een heel getal van. De `10` betekent dat de tekst als gewoon decimaal getal gelezen wordt.
+
+```javascript
+const text = await rl.question("Doe een gok: "); // geeft altijd tekst terug
+guess = parseInt(text, 10); // tekst omzetten naar een getal
+```
+
+## Wachten op invoer in Node.js
+Node.js is gemaakt voor servers en webapplicaties. Daar wil je niet dat het hele programma stil staat tot iemand iets intypt, dus standaard wacht Node.js niet op het toetsenbord. Om dat toch te doen heb je een paar extra regels nodig:
+
+```javascript
+import * as readline from "node:readline/promises";
+import { stdin as input, stdout as output } from "node:process";
+
+const rl = readline.createInterface({ input, output });
+```
+
+- **Regel 1**: Haalt de module `readline` binnen, waarmee je vragen kunt stellen en antwoorden kunt lezen. Door `/promises` kun je met `await` netjes wachten op het antwoord.
+- **Regel 2**: Haalt `stdin` en `stdout` uit de module `process` en noemt ze `input` en `output`. `stdin` is de standaard invoer (meestal het toetsenbord) en `stdout` de standaard uitvoer (meestal het scherm).
+- **Regel 3**: Maakt met die twee een verbinding `rl` (kort voor readline) waarmee het programma vragen stelt en antwoorden leest.
+
+> [!notitie]
+> `import` en `await` buiten een functie werken alleen als Node.js het bestand als ES module leest. Nieuwe versies van Node.js zien dat zelf. Lukt het niet, geef het bestand dan de extensie `.mjs`.
+
+## Netjes afsluiten
+Zolang `rl` open staat, blijft het programma op het toetsenbord letten en stopt het niet vanzelf. Daarom sluit je de verbinding aan het eind met `rl.close()`, zoals je een microfoon uitzet na een vraag en antwoord sessie.
+
+```javascript
+const rl = readline.createInterface({ input, output });
+
+try {
+    // ...
+    const text = await rl.question("Doe een gok: ");
+    // ...
+} finally {
+    rl.close(); // wordt altijd uitgevoerd
+}
+```
+
+De code in `finally` wordt ==altijd uitgevoerd==, ook als er in `try` iets fout gaat. Zo weet je zeker dat `rl` gesloten wordt.
+
+> [!let op]
+> `try` met alleen `finally` vangt een fout niet op. Het programma stopt dan nog steeds met een foutmelding, alleen wordt `rl` eerst netjes gesloten. Wil je een fout zelf afhandelen, dan heb je ook een `catch` blok nodig.
+
+## Wat het programma nu doet
+1. Het haalt de module `readline` binnen, met `/promises` zodat het kan wachten zonder vast te lopen.
+2. Het haalt `stdin` en `stdout` binnen als `input` en `output`.
+3. Daarmee maakt het de constante `rl`.
+4. Het kiest met `Math.random()` een geheim getal en bewaart dat in de constante `secret`.
+5. Het maakt de variabelen `tries` en `guess` aan.
+6. Het laat op het scherm zien dat er een getal tussen 1 en 20 gekozen is.
+7. Het bewaart het antwoord van de gebruiker in de constante `text`.
+8. Het zet dat antwoord met `parseInt()` om naar een getal.
+9. Het telt 1 op bij `tries`.
+10. Het sluit `rl` af.
+
+## De eerste versie
+Alles bij elkaar, opgeslagen als `guess_v1.js`:
+
+```javascript
+import * as readline from "node:readline/promises";
+import { stdin as input, stdout as output } from "node:process";
+
+const rl = readline.createInterface({ input, output });
+
+try {
+    const secret = Math.floor(Math.random() * 20) + 1; // 1 t/m 20
+    let tries = 0;
+    let guess = 0; // kan nooit het geheime getal zijn
+
+    console.log("Ik denk aan een getal tussen 1 en 20");
+
+    const text = await rl.question("Doe een gok: "); // geeft altijd tekst terug
+    guess = parseInt(text, 10); // tekst omzetten naar een getal
+
+    tries = tries + 1; // 1 poging erbij
+
+} finally {
+    rl.close();
+}
+```
+
+Uitvoeren doe je met:
+
+```bash
+$ node guess_v1.js
+```
+
+Deze versie vergelijkt de gok nog niet met het geheime getal. De gebruiker krijgt dus geen reactie, ook niet als het goed is.
+
+## Een hint geven
+Nu vergelijken we `guess` met `secret` en geven we een hint. Eerst in gewone taal, ook wel **pseudocode** genoemd:
+1. Is de gok kleiner dan 1 of groter dan 20? Zeg dan "buiten het bereik".
+2. Zo niet: is de gok kleiner dan het geheime getal? Zeg dan "te laag".
+3. Zo niet: is de gok groter dan het geheime getal? Zeg dan "te hoog".
+4. Anders: dan is de gok precies goed.
+
+Klopt een voorwaarde, dan heeft het geen zin om de volgende nog te controleren. Daarom gebruik je `else`. Is de gok niet kleiner en niet groter, dan moet hij wel gelijk zijn. Daarom heeft de laatste stap geen voorwaarde nodig.
+
+## if, else if en else
+- `if (VOORWAARDE)`: JavaScript voert het blok tussen `{ }` uit als de voorwaarde waar is.
+- `else if (VOORWAARDE)`: Wordt alleen gecontroleerd als alles erboven onwaar was.
+- `else`: Wordt uitgevoerd als geen enkele voorwaarde erboven waar was.
+- `||`: Betekent "of". De voorwaarde is waar als minstens één van de twee kanten waar is.
+
+JavaScript controleert ze van boven naar beneden en voert ==alleen het eerste blok uit dat klopt==. In code:
+
+```javascript
+// Een hint geven met if / else if / else
+if (guess < 1 || guess > 20) {
+    console.log("Dat getal valt buiten het bereik. Probeer opnieuw.");
+} else if (guess < secret) {
+    console.log("Te laag, probeer opnieuw.");
+} else if (guess > secret) {
+    console.log("Te hoog, probeer opnieuw.");
+} else {
+    console.log("Goed geraden in", tries, "poging(en)!");
+}
+```
+
+> [!notitie]
+> In Python bepaalt het inspringen welke regels bij een `if` horen. In JavaScript doen de accolades `{ }` dat. Inspringen doe je hier alleen voor de leesbaarheid.
+
+## Voorbeelden
+Stel dat het geheime getal 10 is:
+- **Gok 30**: De eerste voorwaarde is waar, want 30 is groter dan 20. JavaScript zegt "buiten het bereik".
+- **Gok 5**: De eerste voorwaarde is onwaar. De tweede is waar, want 5 is kleiner dan 10. JavaScript zegt "te laag".
+- **Gok 15**: De eerste en tweede voorwaarde zijn onwaar. De derde is waar, want 15 is groter dan 10. JavaScript zegt "te hoog".
+- **Gok 10**: Alle drie de voorwaarden zijn onwaar, dus JavaScript voert de `else` uit: goed geraden.
+
+> [!let op]
+> Typt de gebruiker geen getal, bijvoorbeeld "hallo", dan geeft `parseInt()` de waarde `NaN` (Not a Number). Elke vergelijking met `NaN` is onwaar, dus het programma komt bij de `else` uit en zegt "goed geraden". Dit kun je opvangen met `Number.isNaN(guess)` in de eerste voorwaarde.
+
+## De tweede versie
+Alles bij elkaar, opgeslagen als `guess_v2.js`:
+
+```javascript
+import * as readline from "node:readline/promises";
+import { stdin as input, stdout as output } from "node:process";
+
+const rl = readline.createInterface({ input, output });
+
+try {
+    const secret = Math.floor(Math.random() * 20) + 1; // 1 t/m 20
+    let tries = 0;
+    let guess = 0; // kan nooit het geheime getal zijn
+
+    console.log("Ik denk aan een getal tussen 1 en 20");
+
+    const text = await rl.question("Doe een gok: "); // geeft altijd tekst terug
+    guess = parseInt(text, 10); // tekst omzetten naar een getal
+
+    tries = tries + 1; // 1 poging erbij
+
+    // Een hint geven met if / else if / else
+    if (guess < 1 || guess > 20) {
+        console.log("Dat getal valt buiten het bereik. Probeer opnieuw.");
+    } else if (guess < secret) {
+        console.log("Te laag, probeer opnieuw.");
+    } else if (guess > secret) {
+        console.log("Te hoog, probeer opnieuw.");
+    } else {
+        console.log("Goed geraden in", tries, "poging(en)!");
+    }
+} finally {
+    rl.close();
+}
+```
+
+Kort samengevat:
+- Het kiest een geheim getal tussen 1 en 20.
+- Het houdt de gok en het aantal pogingen bij.
+- Het vraagt de gebruiker om een gok, zet die tekst om naar een getal en bewaart die in `guess`.
+- Het vergelijkt `guess` met `secret` en geeft een hint.
+
+Na één gok stopt het programma nog, ook als die fout was. "Probeer opnieuw" klopt dus nog niet helemaal.
+
+## De while lus
+Met één kans is het spel te moeilijk. Daarom herhalen we de code uit de tweede versie zolang de gok niet gelijk is aan het geheime getal. Daarvoor gebruik je een **lus**: dezelfde code steeds opnieuw uitvoeren, zolang een voorwaarde waar is.
+- `!==`: Betekent "is niet gelijk aan". `guess !== secret` is waar zolang de gok fout is.
+- `while (VOORWAARDE)`: Voert het blok tussen `{ }` steeds opnieuw uit, zolang de voorwaarde waar is.
+
+```javascript
+// Herhalen tot de gebruiker het geheime getal raadt
+while (guess !== secret) {
+    // de code die herhaald wordt
+}
+```
+
+JavaScript controleert de voorwaarde voor elke ronde. Is hij waar, dan draait het hele blok nog een keer. Is hij onwaar, dan stopt de lus.
+
+> [!notitie]
+> JavaScript heeft ook `!=`, maar dat zet waarden soms eerst om voordat het vergelijkt. Zo is `"5" != 5` onwaar, omdat de tekst "5" eerst een getal wordt. `!==` doet dat niet en kijkt ook of het type klopt, daarom gebruik je meestal `!==` en `===`.
+
+## Wat er in de lus komt
+Elke ronde doet de lus het volgende:
+1. De gebruiker om een gok vragen.
+2. Die tekst omzetten naar een getal en bewaren in `guess`.
+3. 1 optellen bij `tries`.
+4. Kijken of de gok tussen 1 en 20 ligt.
+5. Zo ja, de gok vergelijken met `secret`.
+6. Een hint of "goed geraden" laten zien.
+
+```javascript
+// Herhalen tot de gebruiker het geheime getal raadt
+while (guess !== secret) {
+    const text = await rl.question("Doe een gok: ");
+    guess = parseInt(text, 10);
+
+    tries = tries + 1;
+
+    if (guess < 1 || guess > 20) {
+        console.log("Dat getal valt buiten het bereik. Probeer opnieuw.");
+    } else if (guess < secret) {
+        console.log("Te laag, probeer opnieuw.");
+    } else if (guess > secret) {
+        console.log("Te hoog, probeer opnieuw.");
+    } else {
+        console.log("Goed geraden in", tries, "poging(en)!");
+    }
+}
+```
+
+Hier zie je ook waarom `guess` op 0 begint: zo is `guess !== secret` de eerste keer altijd waar, en start de lus.
+
+## Voorbeelden met de lus
+Stel dat het geheime getal 10 is:
+- **Start**: `guess` is 0. `0 !== 10` is waar, dus de lus begint en vraagt om een gok.
+- **Gok 5**: `5 !== 10` is waar, dus de gebruiker krijgt nog een kans.
+- **Gok 10**: `10 !== 10` is onwaar, dus de lus stopt. Daarvoor is binnen de lus al "goed geraden" getoond.
+
+## De derde versie
+Het spel is nu af, opgeslagen als `guess_v3.js`:
+
+```javascript
+import * as readline from "node:readline/promises";
+import { stdin as input, stdout as output } from "node:process";
+
+const rl = readline.createInterface({ input, output });
+
+try {
+    const secret = Math.floor(Math.random() * 20) + 1; // 1 t/m 20
+    let tries = 0;
+    let guess = 0; // kan nooit het geheime getal zijn
+
+    console.log("Ik denk aan een getal tussen 1 en 20");
+
+    // Herhalen tot de gebruiker het geheime getal raadt
+    while (guess !== secret) {
+        const text = await rl.question("Doe een gok: "); // geeft altijd tekst terug
+        guess = parseInt(text, 10); // tekst omzetten naar een getal
+
+        tries = tries + 1; // 1 poging erbij
+
+        // Een hint geven met if / else if / else
+        if (guess < 1 || guess > 20) {
+            console.log("Dat getal valt buiten het bereik. Probeer opnieuw.");
+        } else if (guess < secret) {
+            console.log("Te laag, probeer opnieuw.");
+        } else if (guess > secret) {
+            console.log("Te hoog, probeer opnieuw.");
+        } else {
+            console.log("Goed geraden in", tries, "poging(en)!");
+        }
+    }
+} finally {
+    rl.close();
+}
+```
+
+Uitvoeren doe je met:
+
+```bash
+$ node guess_v3.js
+```
+
+Elke keer dat je het programma start, kiest het een nieuw geheim getal.
+
+> [!let op]
+> Een gok buiten het bereik telt ook als poging. En typ je iets dat geen getal is, zoals "hallo", dan wordt `guess` `NaN`. Het programma zegt dan "goed geraden", maar omdat `NaN !== secret` waar is, ==gaat de lus gewoon door==.
+
+---
+vak: Databases
+datum: 2026-12-22
+titel: Database SQL Basics
+labels: Databases, SQL, Tabel, Kolom, Rij, Record, Query, SELECT, FROM, WHERE, ORDER BY
+
+## In het kort
+Een database bewaart informatie netjes geordend, zodat een computer er snel in kan zoeken, tellen en sorteren. De informatie staat in tabellen met kolommen en rijen. Met SQL stel je vragen aan de database.
+
+## Het café
+Stel je een klein café voor. De eigenaar schrijft elke bestelling in een schrift, met:
+- de naam van het drankje;
+- de prijs;
+- de tijd van de bestelling.
+
+Zolang het café klein is, gaat dat prima. Maar na een tijdje staat het schrift vol. Vragen als "Hoeveel koffie is er vandaag verkocht?" of "Wat was vanochtend het goedkoopste drankje?" kosten dan veel tijd. De eigenaar moet pagina na pagina doorlezen en alles met de hand tellen. Hier komt een database van pas.
+
+## Wat is een database?
+Een database is een plek waar een computer informatie geordend bewaart. Zie het als een digitaal schrift waarvan ==de pagina's nooit op raken==. Het verschil met papier: de computer kan er heel snel in zoeken, tellen en sorteren. Ook met duizenden bestellingen heb je binnen een paar seconden antwoord.
+
+In een database staat de informatie in **tabellen**.
+
+## Tabellen, kolommen en rijen
+Een tabel lijkt op een spreadsheet: de informatie staat geordend in kolommen en rijen.
+- **Kolom**: De titels bovenaan de tabel. Elke kolom bevat één soort informatie, zoals de prijs.
+- **Rij**: Loopt van links naar rechts door de tabel. Elke rij is ==één compleet record==, zoals één bestelling.
+- **Tabel**: Alle rijen samen, dus alle records.
+
+Voor het café kan de tabel er zo uitzien:
+
+```
+id  drink       price  time
+1   Koffie      2.50   08:15
+2   Thee        2.00   08:40
+3   Cappuccino  3.20   09:05
+```
+
+Verkoopt het café tien drankjes op een dag, dan heeft de tabel tien rijen. Komt er een bestelling bij, dan komt er één rij bij. Wordt een bestelling weggehaald, dan verdwijnt alleen die rij en blijft de rest hetzelfde.
+
+## Vragen stellen met SQL
+SQL is een taal waarmee je vragen stelt aan een database. In plaats van zelf rij voor rij door de tabel te gaan, laat je de computer het werk doen. De eigenaar van het café kan bijvoorbeeld vragen:
+- "Laat alle bestellingen zien."
+- "Laat alleen de koffie zien."
+- "Laat het goedkoopste drankje zien."
+
+Zo'n vraag heet een **query**. Een query die gegevens opvraagt verandert niets aan de tabel, hij laat alleen de gevraagde informatie zien.
+
+> [!let op]
+> Niet elke query is alleen een vraag. Met SQL kun je ook rijen toevoegen, aanpassen of verwijderen. Die queries veranderen de gegevens wel.
+
+## De tabellen van het café
+Het café heeft twee tabellen:
+- **Orders**: Alle bestellingen, met de kolommen `id`, `drink`, `price` en `time`.
+- **Menu**: Alle drankjes op de kaart, met de kolommen `drink` en `price`.
+
+## SELECT en FROM: alles laten zien
+De simpelste query laat een hele tabel zien.
+- `SELECT`: Kiest welke kolommen je wilt zien. Een `*` betekent alle kolommen.
+- `FROM`: Zegt uit welke tabel de gegevens komen.
+
+```sql
+SELECT * FROM Orders;
+```
+
+Dit laat elke bestelling in de tabel zien. De `;` sluit de query af.
+
+## Alleen bepaalde kolommen
+Heb je niet alle kolommen nodig, dan zet je de kolommen die je wilt na `SELECT`, gescheiden door komma's:
+
+```sql
+SELECT drink, price FROM Orders;
+```
+
+Nu zie je alleen de kolommen `drink` en `price`.
+
+## WHERE: rijen filteren
+Met `WHERE` hou je alleen de rijen over die aan een voorwaarde voldoen. Tekst zet je tussen enkele aanhalingstekens.
+
+```sql
+SELECT * FROM Orders WHERE drink = 'Koffie';
+```
+
+Nu zie je alleen de bestellingen van koffie.
+
+> [!tip]
+> Weet je niet welke drankjes er zijn? Bekijk dan eerst de hele kaart met `SELECT * FROM Menu;`.
+
+## ORDER BY: sorteren
+Met `ORDER BY` sorteer je de uitkomst op een kolom. Standaard is dat ==van laag naar hoog==, dat heet oplopend (`ASC`).
+
+```sql
+SELECT * FROM Orders ORDER BY price;
+```
+
+Wil je het andersom, van hoog naar laag, zet er dan `DESC` (aflopend) achter:
+
+```sql
+SELECT * FROM Orders ORDER BY price DESC;
+```
+
+## Filteren en sorteren samen
+In de praktijk combineer je de onderdelen. Deze query houdt alleen de koffie over en zet de duurste bovenaan:
+
+```sql
+SELECT * FROM Orders WHERE drink = 'Koffie' ORDER BY price DESC;
+```
+
+> [!let op]
+> De volgorde van de onderdelen ligt vast: eerst `SELECT`, dan `FROM`, dan `WHERE` en als laatste `ORDER BY`. Zet je ze anders neer, dan geeft de database een foutmelding.
 
 ---
 vak: Web
