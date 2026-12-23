@@ -1348,6 +1348,81 @@ SELECT * FROM Orders WHERE drink = 'Koffie' ORDER BY price DESC;
 > De volgorde van de onderdelen ligt vast: eerst `SELECT`, dan `FROM`, dan `WHERE` en als laatste `ORDER BY`. Zet je ze anders neer, dan geeft de database een foutmelding.
 
 ---
+vak: Netwerken
+datum: 2026-12-23
+titel: OSI Model
+labels: Netwerken, OSI, Lagen, Encapsulation, Physical, Ethernet, Data Link, MAC adres, NIC, Frame, Network, Routing, Router, OSPF, RIP
+
+## In het kort
+Het OSI model (Open Systems Interconnection) beschrijft in zeven lagen hoe apparaten in een netwerk data versturen, ontvangen en begrijpen. Elke laag heeft zijn eigen taak.
+
+## Wat is het OSI model?
+Het OSI model is een raamwerk voor netwerken. Het legt vast welke stappen data doorloopt als het van het ene apparaat naar het andere gaat. Het grote voordeel: apparaten kunnen ==heel verschillend gebouwd zijn en toch met elkaar praten==. Zolang ze dezelfde afspraken volgen, begrijpen ze elkaars data.
+
+> [!notitie]
+> Het OSI model is vooral een denkmodel om netwerken uit te leggen en problemen te zoeken. Het internet zelf werkt met het TCP/IP model, dat minder lagen heeft. De lagen van OSI kun je daar wel in terugzien.
+
+## De zeven lagen
+De lagen worden genummerd van 7 (bovenaan) tot 1 (onderaan):
+
+```
+7  Application
+6  Presentation
+5  Session
+4  Transport
+3  Network
+2  Data Link
+1  Physical
+```
+
+Laag 7 staat het dichtst bij de gebruiker, zoals je browser. Laag 1 is het kabeltje of het radiosignaal waar de bits echt overheen gaan.
+
+## Encapsulation
+Bij elke laag waar de data doorheen gaat, gebeurt er iets en komt er extra informatie bij. Dat heet **encapsulation** (inpakken).
+
+## Laag 1: Physical
+Dit is de onderste laag en een van de makkelijkste om te snappen. Het gaat om de ==fysieke onderdelen== van het netwerk: de hardware waar de data echt overheen gaat. Apparaten sturen de data als bits, dus enen en nullen.
+
+Een voorbeeld is een ethernetkabel tussen je computer en je router. Daarin worden de enen en nullen als elektrische signalen verstuurd.
+
+> [!notitie]
+> Niet alles gaat via elektriciteit. Een glasvezelkabel stuurt de bits als lichtpulsen, en wifi stuurt ze als radiogolven door de lucht. Ook dat hoort allemaal bij laag 1.
+
+## Laag 2: Data Link
+Deze laag regelt de **fysieke adressering**. Hij krijgt een pakketje van laag 3 (de netwerklaag), waar het IP adres van de ontvanger al in staat. Daar zet laag 2 het **MAC adres** (Media Access Control) bij van het apparaat dat het pakketje moet ontvangen. Het pakketje heet vanaf hier een **frame**.
+
+Elk apparaat dat op een netwerk kan, heeft een netwerkkaart: de **NIC** (Network Interface Card). Elke NIC heeft een eigen MAC adres waarmee hij herkend wordt, zoals `a4:5e:60:d2:1b:3c`.
+
+Verder zorgt laag 2 ervoor dat de data in een vorm staat die geschikt is om te versturen over laag 1.
+
+- **MAC adres**: Het fysieke adres van een netwerkkaart. De fabrikant zet het erin.
+- **NIC**: De netwerkkaart in een apparaat, voor een kabel of voor wifi.
+- **Frame**: Het pakketje met de MAC adressen erbij.
+
+> [!notitie]
+> Een MAC adres werkt ==alleen binnen je eigen netwerk==. Moet de data naar een computer ergens anders op het internet, dan zet laag 2 het MAC adres van je router erin. De router pakt het frame uit en zet er voor de volgende stap een nieuw MAC adres op. Het IP adres blijft de hele reis hetzelfde.
+
+> [!security]
+> Het MAC adres zit vast in de netwerkkaart, maar je kunt je apparaat wel een ander MAC adres laten gebruiken. Dat heet **MAC spoofing**. Een netwerk dat alleen bekende MAC adressen toelaat, is daardoor niet echt veilig.
+
+## Laag 3: Network
+Op deze laag gebeurt de **routing**: bepalen langs welke weg de data het best naar de ontvanger kan. De stukjes data heten hier **pakketten**. Alles werkt op deze laag met ==IP adressen==, zoals `192.168.1.25`.
+
+Welke weg het best is, hangt onder andere af van:
+1. **De kortste weg**: Langs zo weinig mogelijk apparaten.
+2. **De betrouwbaarste weg**: Een weg waar weinig pakketten verloren gaan.
+3. **De snelste verbinding**: Glasvezel is bijvoorbeeld veel sneller dan koper.
+
+Routers gebruiken speciale protocollen om de beste weg te kiezen. Twee bekende zijn:
+- **OSPF (Open Shortest Path First)**: Kiest de weg met de laagste kosten, vooral op basis van hoe snel de verbindingen zijn.
+- **RIP (Routing Information Protocol)**: Kiest de weg met de minste tussenstappen (hops).
+
+Apparaten die pakketten afleveren op basis van IP adressen, zoals een router, heten **laag 3 apparaten**.
+
+> [!notitie]
+> Het weer in elkaar zetten van de stukjes data tot het geheel gebeurt vooral op laag 4 (Transport). Laag 3 zorgt dat elk pakket op de goede plek aankomt.
+
+---
 vak: Web
 datum: 2026-12-10
 titel: De basis van HTML
