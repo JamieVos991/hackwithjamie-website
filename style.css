@@ -99,6 +99,54 @@ html { scroll-behavior: smooth; }
 .spine a[aria-current="true"]::before { opacity: 1; }
 .spine a.is-empty .t { color: var(--color-muted); }
 
+/* Submenu: de kopjes van een samenvatting, open en dicht te klappen met het pijltje */
+.spine li.has-sub { position: relative; }
+.spine li.has-sub > a { padding-inline-end: 2.25rem; }
+.spine .fold {
+  position: absolute;
+  top: 0;
+  inset-inline-end: 0;
+  width: 2rem;
+  height: calc(var(--space-xs) * 2 + 1.5em);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+.spine .fold::before {
+  content: "";
+  width: 0.45em;
+  height: 0.45em;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-25%) rotate(45deg);
+  transition: transform var(--dur-short) var(--ease-out);
+}
+.spine .is-open > .fold::before { transform: translateY(25%) rotate(-135deg); }
+.spine .fold:hover { color: var(--color-ink); background: var(--color-rule); }
+.spine .fold:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
+.spine .sub { list-style: none; margin: 0 0 var(--space-xs); padding: 0; }
+.spine > li:not(.is-open) > .sub { display: none; }
+.spine .sub a {
+  display: block;
+  padding: 3px var(--space-sm) 3px calc(var(--space-sm) + 3.6rem + var(--space-xs));
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.spine .sub a::before { display: none; }
+.spine .sub .deep a { padding-inline-start: calc(var(--space-sm) + 3.6rem + var(--space-xs) + var(--space-md)); }
+.spine .sub a:hover { color: var(--color-ink); }
+.spine .sub a[aria-current="true"] { background: none; color: var(--color-accent); }
+.panels > section[id] { scroll-margin-top: var(--space-xl); }
+
 .none { padding: var(--space-sm) 0; color: var(--color-muted); font-size: var(--text-sm); }
 
 kbd {

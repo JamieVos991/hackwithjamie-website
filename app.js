@@ -293,8 +293,9 @@
     const out = [];
     let cur = { title: '', lines: [] };
     for (const line of body) {
-      const m = /^##\s+(.+)$/.exec(line.trim());
-      if (m) { out.push(cur); cur = { title: m[1].trim(), lines: [] }; } else cur.lines.push(line);
+      // ## is een vak, ### een vak dat in het submenu onder het vorige ## vak valt
+      const m = /^(#{2,3})\s+(.+)$/.exec(line.trim());
+      if (m) { out.push(cur); cur = { title: m[2].trim(), lines: [], deep: m[1].length === 3 }; } else cur.lines.push(line);
     }
     out.push(cur);
     return out.filter((s) => s.title || s.lines.some((l) => l.trim()));
@@ -371,7 +372,7 @@
         '<p class="day__meta"><span class="day__num">' + esc(e.group) + '</span>' +
         (e.date ? ' <time class="measured" datetime="' + esc(m.datum) + '">' + esc(fmtDate.format(e.date)) + '</time>' : '') + '</p>' +
         '<h2 class="note__title">' + inline(e.title) + '</h2>' + coverHtml(m) +
-        (secs.length ? '<div class="panels">' + secs.map((s) => '<section>' + (s.title ? '<h3>' + inline(s.title) + '</h3>' : '') + blocks(s.lines) + '</section>').join('') + '</div>' : '') +
+        (secs.length ? '<div class="panels">' + secs.map((s) => '<section' + (s.title ? ' id="' + uniqueId(e.id + '--' + slug(s.title)) + '"' : '') + (s.deep ? ' class="is-deep"' : '') + '>' + (s.title ? '<h3>' + inline(s.title) + '</h3>' : '') + blocks(s.lines) + '</section>').join('') + '</div>' : '') +
         tagsHtml(m) + '</article>';
     }).join('');
 
@@ -560,6 +561,7 @@
     // Lijst links
     const links = new Map();
     const counts = new Map();
+    const subLinks = new Map();
     let currentKey = null, ol = null;
     const addGroup = (label) => {
       const group = document.createElement('div');
@@ -596,6 +598,33 @@
       ol.appendChild(li);
       links.set(e.el, a);
       if (PAGE === 'links') counts.set(e.el, d);
+
+      // Submenu: de kopjes van deze samenvatting, met een knop om het open en dicht te klappen
+      const secs = [...e.el.querySelectorAll(':scope > .panels > section[id]')];
+      if (secs.length > 1) {
+        const sub = document.createElement('ol');
+        sub.className = 'sub';
+        const items = secs.map((sec) => {
+          const sli = document.createElement('li');
+          const sa = document.createElement('a');
+          sa.href = '#' + sec.id;
+          sa.textContent = sec.querySelector('h3').textContent;
+          if (sec.classList.contains('is-deep')) sli.className = 'deep';
+          sli.appendChild(sa);
+          sub.appendChild(sli);
+          return [sec, sa];
+        });
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'fold';
+        btn.setAttribute('aria-expanded', 'false');
+        btn.setAttribute('aria-label', 'Kopjes van ' + t.textContent + ' tonen');
+        sub.id = e.id + '--menu';
+        btn.setAttribute('aria-controls', sub.id);
+        li.classList.add('has-sub');
+        li.append(btn, sub);
+        subLinks.set(e.el, items);
+      }
     });
 
     const setSummary = (shown, term) => {
@@ -607,6 +636,21 @@
 
     // Huidige markeren
     const setCurrent = (el) => links.forEach((a, art) => a.setAttribute('aria-current', art === el ? 'true' : 'false'));
+    const fold = (li, open) => {
+      li.classList.toggle('is-open', open);
+      li.querySelector('.fold').setAttribute('aria-expanded', String(open));
+    };
+    nav.addEventListener('click', (ev) => {
+      const btn = ev.target.closest('.fold');
+      if (btn) fold(btn.parentElement, !btn.parentElement.classList.contains('is-open'));
+    });
+    const setSub = (el, line) => {
+      const items = subLinks.get(el);
+      if (!items) return;
+      let cur = null;
+      for (const [sec] of items) { if (sec.getBoundingClientRect().top <= line) cur = sec; else break; }
+      items.forEach(([sec, a]) => a.setAttribute('aria-current', sec === cur ? 'true' : 'false'));
+    };
     const visible = () => units.filter((el) => !el.hidden);
     let ticking = false;
     const track = () => {
@@ -614,13 +658,13 @@
       const line = innerHeight * 0.3;
       let cur = visible()[0];
       for (const el of visible()) { if (el.getBoundingClientRect().top <= line) cur = el; else break; }
-      if (cur) setCurrent(cur);
+      if (cur) { setCurrent(cur); setSub(cur, line); }
     };
     addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(track); } }, { passive: true });
 
     // Beginpunt: een #adres, of in het logboek de laatste dag tot en met vandaag.
     const fromHash = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
-    let first = units.includes(fromHash) ? fromHash : null;
+    let first = fromHash ? units.find((el) => el.contains(fromHash)) || null : null;
     if (!first && PAGE === 'logboek' && list.length) {
       const now = new Date();
       now.setHours(0, 0, 0, 0);
@@ -628,10 +672,13 @@
       first = past.length ? past[past.length - 1].el : null;
     }
     setCurrent(first || units[0]);
-    if (first && first !== units[0]) {
+    const target = first && first.contains(fromHash) ? fromHash : first;
+    if (target && target !== units[0]) {
       history.scrollRestoration = 'manual';
-      first.scrollIntoView({ block: 'start', behavior: 'instant' });
-      if (days.open) links.get(first).scrollIntoView({ block: 'nearest', behavior: 'instant' });
+      target.scrollIntoView({ block: 'start', behavior: 'instant' });
+      setSub(first, innerHeight * 0.3);
+      if (target !== first && subLinks.has(first)) fold(links.get(first).parentElement, true);
+      if (days.open) links.get(first).parentElement.scrollIntoView({ block: 'nearest', behavior: 'instant' });
     }
 
     // Zoekwoorden markeren
@@ -680,7 +727,7 @@
         links.get(e.el).parentElement.hidden = !hit;
         shown += hit;
       });
-      nav.querySelectorAll('.week').forEach((g) => { g.hidden = !g.querySelector('li:not([hidden])'); });
+      nav.querySelectorAll('.week').forEach((g) => { g.hidden = !g.querySelector(':scope > ol > li:not([hidden])'); });
       none.hidden = shown > 0;
       noResults.hidden = shown > 0 || !term || !list.length;
       noResultsTerm.textContent = '“' + q.value.trim() + '”';

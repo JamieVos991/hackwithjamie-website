@@ -12,6 +12,7 @@
   onderschrift: Hoe de DOM eruitziet    (mag weg)
 
   ## In het kort                 (elke ## kop wordt een eigen vak)
+  ### Onderdeel                  (een ### kop staat in het menu onder het ## kop erboven)
   Gewone tekst.
 
   ## Begrippen
@@ -116,7 +117,7 @@ Een opdracht in HTTP heet een **methode**. De afspraken over HTTP staan in RFC d
 
 GET en POST zijn verreweg het meest gebruikt.
 
-## GET
+### GET
 Met GET haal je iets op van een webserver. Typ je een adres in je browser, dan bouwt de browser zelf de request voor je, bijvoorbeeld:
 
 ```
@@ -133,7 +134,7 @@ Je kunt in elke browser zien welke requests er gestuurd worden:
 4. Herlaad de pagina. Je ziet nu alle GET requests verschijnen.
 5. Klik op de eerste request voor de details.
 
-## Velden in een request
+### Velden in een request
 - **Scheme**: Welk protocol er gebruikt is, HTTP of HTTPS.
 - **Host**: De naam van de server waar je iets van vraagt.
 - **Filename**: Welk bestand je opvraagt. Een `/` betekent de startpagina, meestal `index.html`.
@@ -163,7 +164,7 @@ De hypervisor is de software die virtuele machines maakt en beheert. Hij:
 - houdt de VM's van elkaar gescheiden;
 - start, stopt, pauzeert, kopieert (clone) en verwijdert VM's.
 
-## Type 1 en type 2
+### Type 1 en type 2
 - **Type 1**: Draait direct op de hardware, zonder besturingssysteem eronder. Snel en efficiënt. *Voor:* productieservers, databaseservers en datacenters. *Bijvoorbeeld:* VMware ESXi, Proxmox en Hyper-V.
 - **Type 2**: Draait als programma binnen een bestaand besturingssysteem, zoals Windows. Makkelijk te installeren. *Voor:* Kali Linux draaien, software testen en verdachte bestanden onderzoeken. *Bijvoorbeeld:* VirtualBox en VMware Workstation.
 
@@ -199,7 +200,7 @@ Met virtualisatie kunnen meerdere virtuele computers veilig dezelfde fysieke ser
 ## Eén server, één taak
 Vroeger was de regel in de IT: één server is één applicatie. Elke fysieke machine had één duidelijke taak, zoals een website draaien of gegevens opslaan. Wilde een bedrijf een website, een database, een mailserver en een interne app, dan had het vier aparte servers nodig.
 
-## De problemen
+### De problemen
 - **Duur**: Niet alleen de servers zelf kosten geld, maar ook stroom, koeling, onderhoud en ruimte in het datacenter.
 - **Slecht benut**: De meeste applicaties gebruiken maar een klein deel van de server. Veel servers draaiden op 5 tot 20 procent, de rest van de CPU, het geheugen en de opslag lag stil.
 - **Traag**: Een nieuwe fysieke server opzetten kon dagen of weken duren.
@@ -212,7 +213,7 @@ Virtualisatie draaide de vraag om: wat als meerdere applicaties dezelfde server 
 
 Daarvoor kwam een extra laag tussen de hardware en de systemen: de **hypervisor**. Die werkt als een scheidsrechter. Hij verdeelt CPU, geheugen en opslag over de virtuele machines en zorgt dat ze elkaar niet in de weg zitten. Elke VM heeft een eigen besturingssysteem, eigen programma's en eigen instellingen, ook al delen ze dezelfde hardware.
 
-## Het flatgebouw
+### Het flatgebouw
 Stel dat één persoon in een heel flatgebouw van tien verdiepingen woont. Die persoon gebruikt maar één verdieping, maar moet het hele gebouw onderhouden. Het meeste staat leeg, en het is duur en zonde.
 
 Verdeel je het gebouw in appartementen, dan heeft iedere bewoner een eigen deur, muren, keuken en privacy. Ze wonen los van elkaar, maar delen wel de stroom, het water en de lift. Dat is goedkoper voor iedereen.
@@ -314,7 +315,7 @@ Voor elk lampje heb je één cijfer nodig: 1 is aan, 0 is uit. Zo'n cijfer heet 
 - `110`: Rood en groen, geel.
 - `111`: Alles aan, wit.
 
-## Van 8 naar 16 miljoen kleuren
+### Van 8 naar 16 miljoen kleuren
 Acht kleuren is te weinig. Geef je elk lampje 256 standen in plaats van 2, dan krijg je 256 × 256 × 256 = 16.777.216 kleuren, ruim 16 miljoen.
 
 - **Bit**: Eén 1 of 0. Daarmee kun je 2 standen aangeven.
@@ -328,7 +329,7 @@ Een kleur bestaat dus uit ==3 bytes, ofwel 24 bits==: één byte voor rood, éé
 
 Dat is lastig te lezen en te typen. Daarom gebruik je hexadecimaal.
 
-## Hexadecimaal
+### Hexadecimaal
 Een hexadecimaal cijfer staat voor precies 4 bits. Er zijn 16 cijfers: 0 tot en met 9 en daarna A tot en met F.
 
 ```
@@ -375,7 +376,7 @@ Wiskundig schrijf je 213 zo:
     = 2 × 100 + 1 × 10  + 3 × 1
 ```
 
-## Binair naar decimaal
+### Binair naar decimaal
 Binair (grondtal 2) gebruikt alleen 0 en 1, en elke plek is een macht van 2. Het rechtercijfer keer je met 2⁰, het volgende met 2¹, enzovoort:
 
 ```
@@ -399,7 +400,7 @@ Nog een paar voorbeelden:
   1   0   1   0   0   0   1   1   =  128 + 32 + 2 + 1 = 163
 ```
 
-## Hexadecimaal naar decimaal
+### Hexadecimaal naar decimaal
 Hexadecimaal (grondtal 16) loopt van 0 tot en met F. Voor 10 tot en met 15 gebruik je de letters A tot en met F, zodat elk getal in één teken past:
 
 ```
@@ -424,7 +425,7 @@ Omrekenen gaat net als bij binair, maar nu is elke plek een macht van 16:
 
 Een kleiner voorbeeld: 3C. De C is 12 en staat rechts, dus telt als 12. De 3 staat één plek naar links, dus telt als 3 × 16 = 48. Samen is dat 48 + 12 = 60.
 
-## Octaal
+### Octaal
 Octaal (grondtal 8) gebruikt de cijfers 0 tot en met 7. Waar hexadecimaal 4 bits per cijfer gebruikt, gebruikt octaal er 3:
 
 ```
@@ -499,7 +500,7 @@ Wat je opvalt:
 - **Elk teken een eigen nummer**: Ook leestekens, zo is `[` hex 5B.
 - **Stuurtekens**: Nummer 0 tot en met 31 en 127 zijn geen zichtbare tekens, maar opdrachten, zoals een nieuwe regel beginnen. Ze hebben korte afkortingen, zoals DEL (127) en LF (10, line feed: een nieuwe regel).
 
-## Een woord in ASCII
+### Een woord in ASCII
 Typ je TryHackMe in een tekstbestand en druk je op Enter, dan staat er op de schijf:
 
 ```
@@ -523,7 +524,7 @@ ASCII kent alleen Engelse letters. Voor tekens als ñ, ß, ü, ł of č is meer 
 
 Het probleem: dezelfde byte betekent in elke standaard iets anders. Sla je een bestand op in Latin-1 en open je het als Latin-2, dan zie je bij letters buiten het Engels de verkeerde tekens.
 
-## Het probleem met al die standaarden
+### Het probleem met al die standaarden
 Met 8 bits kwamen er regionale varianten van ASCII bij, zoals ISO 8859-1, ISO 8859-2 en Windows-1252. Dat werd een chaos. Sla je `Ø` op in Latin-1 en opent iemand het bestand als Latin-2, dan ziet die `Ř`. Je moest dus altijd weten met welke encoding een bestand was opgeslagen.
 
 En 256 tekens is lang niet genoeg voor alle talen:
@@ -541,7 +542,7 @@ Dan heb je emoji nog niet eens meegeteld. Er was één encoding nodig voor alle 
 
 Omdat iedereen Unicode gebruikt, hoef je niet meer te raden welke encoding de schrijver koos, en kun je meerdere talen in één bestand of bericht zetten. Unicode 17.0 (2025) bevat ongeveer 160.000 tekens.
 
-## UTF-8, UTF-16 en UTF-32
+### UTF-8, UTF-16 en UTF-32
 Unicode zegt welk nummer bij een teken hoort. Een **UTF** bepaalt hoe je dat nummer in bytes opslaat.
 - **UTF-8**: Gebruikt 1 tot 4 bytes, afhankelijk van het teken. ASCII tekens (`U+0000` tot `U+007F`) kosten precies 1 byte en zijn gelijk aan gewoon ASCII. Daardoor werkt oude ASCII tekst gewoon. Dit is de standaard op het web.
 - **UTF-16**: Gebruikt 2 of 4 bytes. De meeste tekens, ook Chinese, passen in 2 bytes. Zeldzamere tekens zoals de meeste emoji hebben 2 stukken van 2 bytes nodig, een **surrogate pair**. Geen van beide helften is los een teken.
@@ -557,13 +558,13 @@ A      U+0041       41             0041         00000041
 🔥     U+1F525      F0 9F 94 A5    D83D DD25    0001F525
 ```
 
-## Waarom 🔥 4 bytes nodig heeft
+### Waarom 🔥 4 bytes nodig heeft
 Het code point `U+1F525` is binair 17 bits lang: `1 1111 0101 0010 0101`.
 - **UTF-16**: Eén blok van 16 bits is net te klein, dus er zijn twee blokken nodig, samen 4 bytes.
 - **UTF-8**: Elke byte gebruikt een paar bits om aan te geven hoe de bytes bij elkaar horen. In 3 bytes passen daardoor maar 16 bits van het code point, dus voor 17 bits is een vierde byte nodig.
 - **UTF-32**: Vult het getal links aan met nullen tot 32 bits: `0000 0000 0000 0001 1111 0101 0010 0101`.
 
-## Nog een paar tekens
+### Nog een paar tekens
 - **龍**: `U+9F8D`, het Chinese teken voor draak. Een draak is ook het logo van Kali Linux.
 - **😊**: `U+1F60A`, voor de computer gewoon `1 1111 0110 0000 1010`.
 - **ツ**: `U+30C4`, de Japanse letter tsu. Buiten Japan gebruiken sommigen hem als smiley.
@@ -576,12 +577,12 @@ Het code point `U+1F525` is binair 17 bits lang: `1 1111 0101 0010 0101`.
 vak: Python
 datum: 2026-12-18
 titel: Python Simple Demo
-labels: Python, Programmeren, Variabelen, random, input, print, int, if, elif, else, Pseudocode, while, Lus
+labels: Python, Programmeren, Variables, random, input, print, int, if, elif, else, Pseudocode, while, Loop
 
 ## In het kort
 We bouwen een raadspel in Python. Het programma kiest een geheim getal tussen 1 en 20, en de gebruiker blijft raden tot het goed is. Deze eerste versie kiest het getal en leest één gok in, maar vergelijkt ze nog niet.
 
-## Variabelen
+## Variables
 - `secret`: Het geheime getal dat het programma kiest.
 - `guess`: De gok van de gebruiker.
 - `tries`: Hoeveel pogingen de gebruiker nodig had.
@@ -627,7 +628,7 @@ guess = int(text)  # tekst omzetten naar een getal
 tries = tries + 1  # 1 poging erbij
 ```
 
-Uitvoeren doe je met `python3 guess_v1.py`. Het programma kiest een getal en leest je gok, maar zegt nog niet of die goed is. Daarvoor zijn voorwaarden (`if`) en vergelijkingen nodig.
+Uitvoeren doe je met `python3 guess_v1.py`. Het programma kiest een getal en leest je gok, maar zegt nog niet of die goed is. Daarvoor zijn conditions (`if`) en vergelijkingen nodig.
 
 ## Een hint geven
 Nu vergelijken we `guess` met `secret` en geven we een hint. Eerst in gewone taal, ook wel **pseudocode** genoemd:
@@ -636,12 +637,12 @@ Nu vergelijken we `guess` met `secret` en geven we een hint. Eerst in gewone taa
 3. Zo niet: is de gok groter dan het geheime getal? Zeg dan "te hoog".
 4. Anders: dan is de gok precies goed.
 
-Is de gok niet kleiner en niet groter, dan moet hij wel gelijk zijn. Daarom heeft de laatste stap geen voorwaarde nodig.
+Is de gok niet kleiner en niet groter, dan moet hij wel gelijk zijn. Daarom heeft de laatste stap geen condition nodig.
 
-## if, elif en else
-- `if VOORWAARDE:`: Python voert dit stuk uit als de voorwaarde waar is.
-- `elif VOORWAARDE:`: Kort voor else if. Wordt alleen gecontroleerd als alles erboven onwaar was.
-- `else:`: Wordt uitgevoerd als geen enkele voorwaarde erboven waar was.
+### if, elif en else
+- `if CONDITION:`: Python voert dit stuk uit als de condition waar is.
+- `elif CONDITION:`: Kort voor else if. Wordt alleen gecontroleerd als alles erboven onwaar was.
+- `else:`: Wordt uitgevoerd als geen enkele condition erboven waar was.
 
 Python controleert ze van boven naar beneden en voert ==alleen het eerste stuk uit dat klopt==. In code:
 
@@ -657,16 +658,16 @@ else:
     print("Goed geraden in", tries, "poging(en)!")
 ```
 
-> [!let op] Inspringen telt: de regels onder een `if`, `elif` of `else` beginnen met 4 spaties. Zo weet Python welke regels erbij horen.
+> [!let op] Indentation telt: de regels onder een `if`, `elif` of `else` beginnen met 4 spaties. Zo weet Python welke regels erbij horen.
 
-## Voorbeelden
+### Voorbeelden
 Stel dat het geheime getal 10 is:
-- **Gok 30**: De eerste voorwaarde is waar, want 30 is groter dan 20. Python zegt "buiten het bereik".
-- **Gok 5**: De eerste voorwaarde is onwaar. De tweede is waar, want 5 is kleiner dan 10. Python zegt "te laag".
-- **Gok 15**: De eerste en tweede voorwaarde zijn onwaar. De derde is waar, want 15 is groter dan 10. Python zegt "te hoog".
-- **Gok 10**: Alle drie de voorwaarden zijn onwaar, dus Python voert de `else` uit: goed geraden.
+- **Gok 30**: De eerste condition is waar, want 30 is groter dan 20. Python zegt "buiten het bereik".
+- **Gok 5**: De eerste condition is onwaar. De tweede is waar, want 5 is kleiner dan 10. Python zegt "te laag".
+- **Gok 15**: De eerste en tweede condition zijn onwaar. De derde is waar, want 15 is groter dan 10. Python zegt "te hoog".
+- **Gok 10**: Alle drie de conditions zijn onwaar, dus Python voert de `else` uit: goed geraden.
 
-## De tweede versie
+### De tweede versie
 Alles bij elkaar, opgeslagen als `guess_v2.py`:
 
 ```python
@@ -694,19 +695,19 @@ else:
     print("Goed geraden in", tries, "poging(en)!")
 ```
 
-Dit programma werkt, maar je krijgt maar één kans. Om te blijven raden tot het goed is, is een lus nodig.
+Dit programma werkt, maar je krijgt maar één kans. Om te blijven raden tot het goed is, is een loop nodig.
 
-## Lussen
-Met één kans is het spel te moeilijk. Daarom laten we de gebruiker raden tot het goed is. Daarvoor gebruik je een **lus** (ook wel iteratie): dezelfde code steeds opnieuw uitvoeren, zolang een voorwaarde waar is.
+## Loops
+Met één kans is het spel te moeilijk. Daarom laten we de gebruiker raden tot het goed is. Daarvoor gebruik je een **loop** (ook wel iteration): dezelfde code steeds opnieuw uitvoeren, zolang een condition waar is.
 
 In het dagelijks leven doe je dit ook. Je loopt winkel na winkel af tot je een shirt vindt dat je bevalt, of rij na rij op een parkeerplaats tot je een vrij plekje ziet.
 
-## De while lus
+### De while loop
 In het spel herhalen we de code uit de tweede versie zolang de gok niet gelijk is aan het geheime getal.
 - `!=`: Betekent "is niet gelijk aan". `guess != secret` is waar zolang de gok fout is.
-- `while VOORWAARDE:`: Voert de ingesprongen regels eronder steeds opnieuw uit, zolang de voorwaarde waar is.
+- `while CONDITION:`: Voert de regels met indentation eronder steeds opnieuw uit, zolang de condition waar is.
 
-Python controleert de voorwaarde voor elke ronde. Is hij waar, dan draait de hele ingesprongen code nog een keer. Is hij onwaar, dan stopt de lus.
+Python controleert de condition voor elke ronde. Is hij waar, dan draait alle code met indentation nog een keer. Is hij onwaar, dan stopt de loop.
 
 ```python
 # Herhalen tot de gebruiker het geheime getal raadt
@@ -726,15 +727,15 @@ while guess != secret:
         print("Goed geraden in", tries, "poging(en)!")
 ```
 
-Hier zie je ook waarom `guess` op 0 begint: zo is `guess != secret` de eerste keer altijd waar, en start de lus.
+Hier zie je ook waarom `guess` op 0 begint: zo is `guess != secret` de eerste keer altijd waar, en start de loop.
 
-## Voorbeelden
+### Voorbeelden
 Stel dat het geheime getal 10 is:
-- **Start**: `guess` is 0. `0 != 10` is waar, dus de lus begint en vraagt om een gok.
+- **Start**: `guess` is 0. `0 != 10` is waar, dus de loop begint en vraagt om een gok.
 - **Gok 5**: `5 != 10` is waar, dus de gebruiker krijgt nog een kans.
-- **Gok 10**: `10 != 10` is onwaar, dus de lus stopt. Daarvoor is binnen de lus al "goed geraden" getoond.
+- **Gok 10**: `10 != 10` is onwaar, dus de loop stopt. Daarvoor is binnen de loop al "goed geraden" getoond.
 
-## De derde versie
+### De derde versie
 Het spel is nu af, opgeslagen als `guess_v3.py`:
 
 ```python
@@ -789,12 +790,12 @@ Netwerken zie je overal, ook buiten computers:
 - je buren die je groet;
 - de post, die brieven en pakketjes rondbrengt.
 
-## Computernetwerken
+### Computernetwerken
 In de computerwereld is het hetzelfde idee, maar dan met apparaten. Een netwerk kan bestaan uit twee apparaten, maar ook uit miljarden. Denk aan laptops en telefoons, maar ook aan beveiligingscamera's, verkeerslichten en machines in de landbouw.
 
 Netwerken zitten overal in het dagelijks leven: ze verzamelen weergegevens, brengen stroom naar huizen en regelen wie er voorrang heeft op een kruispunt.
 
-## Waarom belangrijk voor security?
+### Waarom belangrijk voor security?
 Omdat bijna alles tegenwoordig via een netwerk verbonden is, loopt ook bijna elke aanval via een netwerk. Wie weet hoe apparaten met elkaar praten, snapt beter hoe een aanvaller binnenkomt en hoe je dat tegenhoudt. Daarom is netwerken een basisonderwerp in cybersecurity.
 
 ## Wat is het internet?
@@ -804,12 +805,12 @@ Een voorbeeld: Alice, Bob en Jim vormen samen een netwerk van vrienden. Alice le
 
 Op het internet werkt het net zo: apparaten die netwerken met elkaar verbinden, zorgen dat berichten van het ene netwerk in het andere komen.
 
-## Een stukje geschiedenis
+### Een stukje geschiedenis
 - **Eind jaren 60**: ARPANET, een project van het Amerikaanse ministerie van Defensie. Een van de eerste computernetwerken en de voorloper van het internet.
 - **1983**: ARPANET stapt over op TCP/IP, de afspraken waarmee netwerken met elkaar praten. Dit geldt als de geboorte van het internet.
 - **1989**: Tim Berners-Lee bedenkt het World Wide Web (WWW): webpagina's met links ertussen. Vanaf toen werd het internet een plek om informatie op te slaan en te delen, zoals we het nu kennen.
 
-## Privé en publiek
+### Privé en publiek
 Er zijn twee soorten netwerken:
 - **Privé netwerk**: Een klein netwerk, zoals je thuisnetwerk of het netwerk van een bedrijf.
 - **Publiek netwerk**: Het netwerk dat al die privé netwerken met elkaar verbindt: het internet.
@@ -819,7 +820,7 @@ Om met elkaar te praten moeten apparaten op een netwerk weten wie wie is. Net al
 - **Naam**: Die kun je veranderen. Voor een apparaat is dat het **IP adres**.
 - **Vingerafdruk**: Die blijft altijd hetzelfde. Voor een apparaat is dat het **MAC adres**, een soort serienummer.
 
-## IP adressen
+### IP adressen
 Een **IP adres** (Internet Protocol) wijst een apparaat aan op een netwerk, voor een bepaalde tijd. Later kan hetzelfde adres aan een ander apparaat gegeven worden. Binnen één netwerk mag een IP adres wel ==maar door één apparaat tegelijk== gebruikt worden.
 
 Een IPv4 adres bestaat uit vier getallen, de **octetten**, gescheiden door punten. Elk octet is 8 bits, dus een getal van 0 tot en met 255:
@@ -828,7 +829,7 @@ Een IPv4 adres bestaat uit vier getallen, de **octetten**, gescheiden door punte
 192.168.1.25
 ```
 
-## Privé en publieke IP adressen
+### Privé en publieke IP adressen
 Of een apparaat in een privé of publiek netwerk zit, bepaalt welk soort IP adres het heeft:
 - **Privé IP adres**: Herkent een apparaat binnen het eigen netwerk, zoals thuis. Deze adressen beginnen vaak met `192.168.`, `10.` of `172.16.` tot en met `172.31.`.
 - **Publiek IP adres**: Herkent je op het internet. Dit adres krijg je van je internetprovider (ISP), als onderdeel van je abonnement.
@@ -844,7 +845,7 @@ allebei        203.0.113.25    publiek
 
 Binnen het netwerk praten ze met elkaar via hun privé adressen. Alles wat ze naar het internet sturen, komt naar buiten met hetzelfde publieke adres. De router regelt dat.
 
-## IPv4 en IPv6
+### IPv4 en IPv6
 - **IPv4**: Gebruikt 32 bits, dus 2³² adressen: ongeveer 4,3 miljard. Dat is te weinig voor alle apparaten op aarde. Cisco schatte al in 2011 dat er rond 2020 zo'n 50 miljard apparaten verbonden zouden zijn.
 - **IPv6**: De nieuwere versie, met 128 bits, dus 2¹²⁸ adressen: ongeveer 340 sextiljoen (een 34 met 37 nullen). Daarmee is het tekort opgelost, en IPv6 werkt ook efficiënter.
 
@@ -855,7 +856,7 @@ IPv4:  192.168.1.25
 IPv6:  2001:db8:85a3::8a2e:370:7334
 ```
 
-## MAC adressen
+### MAC adressen
 Elk apparaat op een netwerk heeft een netwerkadapter. Die krijgt in de fabriek een uniek adres mee: het **MAC adres** (Media Access Control). Het bestaat uit 12 hexadecimale tekens, in paren gescheiden door dubbele punten:
 
 ```
@@ -865,7 +866,7 @@ a4:c3:f0:85:ac:2d
 - **Eerste 6 tekens**: Het bedrijf dat de netwerkadapter maakte.
 - **Laatste 6 tekens**: Een uniek nummer voor deze adapter.
 
-## MAC spoofing
+### MAC spoofing
 Een MAC adres kun je vervalsen. Dat heet **spoofing**: een apparaat doet zich voor als een ander apparaat door diens MAC adres over te nemen.
 
 Dat breekt slecht ontworpen beveiliging die blind vertrouwt op MAC adressen. Stel dat een firewall alle verkeer van het MAC adres van de beheerder doorlaat. Neemt een aanvaller dat MAC adres over, dan denkt de firewall dat de beheerder aan het werk is.
@@ -894,11 +895,11 @@ PING 192.168.1.254 (192.168.1.254) 56(84) bytes of data.
 rtt min/avg/max/mdev = 3.71/4.16/4.58/0.29 ms
 ```
 
-Er zijn 6 pakketjes verstuurd en alle 6 kwamen terug, gemiddeld na 4,16 milliseconden.
+Er zijn 6 packets verstuurd en alle 6 kwamen terug, gemiddeld na 4,16 milliseconden.
 
-- `-c 6`: Stuur 6 pakketjes en stop dan. Zonder `-c` blijft ping op Linux doorgaan tot je op `Ctrl + C` drukt. Op Windows stuurt ping standaard 4 pakketjes.
+- `-c 6`: Stuur 6 packets en stop dan. Zonder `-c` blijft ping op Linux doorgaan tot je op `Ctrl + C` drukt. Op Windows stuurt ping standaard 4 packets.
 - `packet loss`: Hoeveel procent niet terugkwam. Hoe hoger, hoe slechter de verbinding.
-- `time`: Hoe lang een pakketje heen en terug deed.
+- `time`: Hoe lang een packet heen en terug deed.
 
 > [!security] Krijg je geen antwoord, dan staat het apparaat niet per se uit. Veel firewalls blokkeren ICMP juist, zodat een aanvaller niet zomaar kan zien welke apparaten er zijn.
 
@@ -906,7 +907,7 @@ Er zijn 6 pakketjes verstuurd en alle 6 kwamen terug, gemiddeld na 4,16 millisec
 vak: JavaScript
 datum: 2026-12-21
 titel: JavaScript Simple Demo
-labels: JavaScript, Programmeren, Node.js, Variabelen, let, const, Math.random, console.log, readline, await, parseInt, try, finally, if, else, Pseudocode, while, Lus
+labels: JavaScript, Programmeren, Node.js, Variables, let, const, Math.random, console.log, readline, await, parseInt, try, finally, if, else, Pseudocode, while, Loop
 
 ## In het kort
 We bouwen een raadspel in JavaScript. Het programma kiest een geheim getal tussen 1 en 20 en de gebruiker probeert het te raden. De eerste versie leest één gok in, de tweede geeft een hint en de derde laat de gebruiker blijven raden tot het goed is.
@@ -923,8 +924,8 @@ Hier is `demo.js` de naam van je JavaScript bestand.
 > [!tip]
 > Je kunt JavaScript ook direct in je browser proberen. Druk op F12 om de ontwikkelaarstools te openen en ga naar het tabblad Console. Daar kun je losse regels code intypen en uitvoeren.
 
-## Variabelen met let
-Een variabele is een plek in het geheugen waar je een waarde in bewaart die later mag veranderen. Met `let` maak je een variabele aan. Voor het spel houden we twee dingen bij:
+## Variables met let
+Een variable is een plek in het geheugen waar je een waarde in bewaart die later mag veranderen. Met `let` maak je een variable aan. Voor het spel houden we twee dingen bij:
 - `tries`: Hoeveel pogingen de gebruiker al heeft gedaan. Dat begint op 0.
 - `guess`: De gok van de gebruiker. Die begint op 0, een waarde die nooit het geheime getal kan zijn, want dat ligt tussen 1 en 20.
 
@@ -933,8 +934,8 @@ let tries = 0;
 let guess = 0; // kan nooit het geheime getal zijn
 ```
 
-## Constanten met const
-Met `const` maak je een constante: een waarde die tijdens het programma ==niet meer kan veranderen==. Het geheime getal `secret` hoort niet te veranderen, dus dat wordt een constante. Met `const secret = 12` zou het getal elke keer hetzelfde zijn. Daarom laat je JavaScript met `Math.random()` elke keer een nieuw getal kiezen:
+## Constants met const
+Met `const` maak je een constant: een waarde die tijdens het programma ==niet meer kan veranderen==. Het geheime getal `secret` hoort niet te veranderen, dus dat wordt een constant. Met `const secret = 12` zou het getal elke keer hetzelfde zijn. Daarom laat je JavaScript met `Math.random()` elke keer een nieuw getal kiezen:
 
 ```javascript
 const secret = Math.floor(Math.random() * 20) + 1; // 1 t/m 20
@@ -963,7 +964,7 @@ const text = await rl.question("Doe een gok: "); // geeft altijd tekst terug
 guess = parseInt(text, 10); // tekst omzetten naar een getal
 ```
 
-## Wachten op invoer in Node.js
+### Wachten op invoer in Node.js
 Node.js is gemaakt voor servers en webapplicaties. Daar wil je niet dat het hele programma stil staat tot iemand iets intypt, dus standaard wacht Node.js niet op het toetsenbord. Om dat toch te doen heb je een paar extra regels nodig:
 
 ```javascript
@@ -978,9 +979,9 @@ const rl = readline.createInterface({ input, output });
 - **Regel 3**: Maakt met die twee een verbinding `rl` (kort voor readline) waarmee het programma vragen stelt en antwoorden leest.
 
 > [!notitie]
-> `import` en `await` buiten een functie werken alleen als Node.js het bestand als ES module leest. Nieuwe versies van Node.js zien dat zelf. Lukt het niet, geef het bestand dan de extensie `.mjs`.
+> `import` en `await` buiten een function werken alleen als Node.js het bestand als ES module leest. Nieuwe versies van Node.js zien dat zelf. Lukt het niet, geef het bestand dan de extensie `.mjs`.
 
-## Netjes afsluiten
+### Netjes afsluiten
 Zolang `rl` open staat, blijft het programma op het toetsenbord letten en stopt het niet vanzelf. Daarom sluit je de verbinding aan het eind met `rl.close()`, zoals je een microfoon uitzet na een vraag en antwoord sessie.
 
 ```javascript
@@ -1003,11 +1004,11 @@ De code in `finally` wordt ==altijd uitgevoerd==, ook als er in `try` iets fout 
 ## Wat het programma nu doet
 1. Het haalt de module `readline` binnen, met `/promises` zodat het kan wachten zonder vast te lopen.
 2. Het haalt `stdin` en `stdout` binnen als `input` en `output`.
-3. Daarmee maakt het de constante `rl`.
-4. Het kiest met `Math.random()` een geheim getal en bewaart dat in de constante `secret`.
-5. Het maakt de variabelen `tries` en `guess` aan.
+3. Daarmee maakt het de constant `rl`.
+4. Het kiest met `Math.random()` een geheim getal en bewaart dat in de constant `secret`.
+5. Het maakt de variables `tries` en `guess` aan.
 6. Het laat op het scherm zien dat er een getal tussen 1 en 20 gekozen is.
-7. Het bewaart het antwoord van de gebruiker in de constante `text`.
+7. Het bewaart het antwoord van de gebruiker in de constant `text`.
 8. Het zet dat antwoord met `parseInt()` om naar een getal.
 9. Het telt 1 op bij `tries`.
 10. Het sluit `rl` af.
@@ -1053,13 +1054,13 @@ Nu vergelijken we `guess` met `secret` en geven we een hint. Eerst in gewone taa
 3. Zo niet: is de gok groter dan het geheime getal? Zeg dan "te hoog".
 4. Anders: dan is de gok precies goed.
 
-Klopt een voorwaarde, dan heeft het geen zin om de volgende nog te controleren. Daarom gebruik je `else`. Is de gok niet kleiner en niet groter, dan moet hij wel gelijk zijn. Daarom heeft de laatste stap geen voorwaarde nodig.
+Klopt een condition, dan heeft het geen zin om de volgende nog te controleren. Daarom gebruik je `else`. Is de gok niet kleiner en niet groter, dan moet hij wel gelijk zijn. Daarom heeft de laatste stap geen condition nodig.
 
-## if, else if en else
-- `if (VOORWAARDE)`: JavaScript voert het blok tussen `{ }` uit als de voorwaarde waar is.
-- `else if (VOORWAARDE)`: Wordt alleen gecontroleerd als alles erboven onwaar was.
-- `else`: Wordt uitgevoerd als geen enkele voorwaarde erboven waar was.
-- `||`: Betekent "of". De voorwaarde is waar als minstens één van de twee kanten waar is.
+### if, else if en else
+- `if (CONDITION)`: JavaScript voert het blok tussen `{ }` uit als de condition waar is.
+- `else if (CONDITION)`: Wordt alleen gecontroleerd als alles erboven onwaar was.
+- `else`: Wordt uitgevoerd als geen enkele condition erboven waar was.
+- `||`: Betekent "of". De condition is waar als minstens één van de twee kanten waar is.
 
 JavaScript controleert ze van boven naar beneden en voert ==alleen het eerste blok uit dat klopt==. In code:
 
@@ -1077,19 +1078,19 @@ if (guess < 1 || guess > 20) {
 ```
 
 > [!notitie]
-> In Python bepaalt het inspringen welke regels bij een `if` horen. In JavaScript doen de accolades `{ }` dat. Inspringen doe je hier alleen voor de leesbaarheid.
+> In Python bepaalt de indentation welke regels bij een `if` horen. In JavaScript doen de accolades `{ }` dat. Indentation gebruik je hier alleen voor de leesbaarheid.
 
-## Voorbeelden
+### Voorbeelden
 Stel dat het geheime getal 10 is:
-- **Gok 30**: De eerste voorwaarde is waar, want 30 is groter dan 20. JavaScript zegt "buiten het bereik".
-- **Gok 5**: De eerste voorwaarde is onwaar. De tweede is waar, want 5 is kleiner dan 10. JavaScript zegt "te laag".
-- **Gok 15**: De eerste en tweede voorwaarde zijn onwaar. De derde is waar, want 15 is groter dan 10. JavaScript zegt "te hoog".
-- **Gok 10**: Alle drie de voorwaarden zijn onwaar, dus JavaScript voert de `else` uit: goed geraden.
+- **Gok 30**: De eerste condition is waar, want 30 is groter dan 20. JavaScript zegt "buiten het bereik".
+- **Gok 5**: De eerste condition is onwaar. De tweede is waar, want 5 is kleiner dan 10. JavaScript zegt "te laag".
+- **Gok 15**: De eerste en tweede condition zijn onwaar. De derde is waar, want 15 is groter dan 10. JavaScript zegt "te hoog".
+- **Gok 10**: Alle drie de conditions zijn onwaar, dus JavaScript voert de `else` uit: goed geraden.
 
 > [!let op]
-> Typt de gebruiker geen getal, bijvoorbeeld "hallo", dan geeft `parseInt()` de waarde `NaN` (Not a Number). Elke vergelijking met `NaN` is onwaar, dus het programma komt bij de `else` uit en zegt "goed geraden". Dit kun je opvangen met `Number.isNaN(guess)` in de eerste voorwaarde.
+> Typt de gebruiker geen getal, bijvoorbeeld "hallo", dan geeft `parseInt()` de waarde `NaN` (Not a Number). Elke vergelijking met `NaN` is onwaar, dus het programma komt bij de `else` uit en zegt "goed geraden". Dit kun je opvangen met `Number.isNaN(guess)` in de eerste condition.
 
-## De tweede versie
+### De tweede versie
 Alles bij elkaar, opgeslagen als `guess_v2.js`:
 
 ```javascript
@@ -1133,10 +1134,10 @@ Kort samengevat:
 
 Na één gok stopt het programma nog, ook als die fout was. "Probeer opnieuw" klopt dus nog niet helemaal.
 
-## De while lus
-Met één kans is het spel te moeilijk. Daarom herhalen we de code uit de tweede versie zolang de gok niet gelijk is aan het geheime getal. Daarvoor gebruik je een **lus**: dezelfde code steeds opnieuw uitvoeren, zolang een voorwaarde waar is.
+## De while loop
+Met één kans is het spel te moeilijk. Daarom herhalen we de code uit de tweede versie zolang de gok niet gelijk is aan het geheime getal. Daarvoor gebruik je een **loop**: dezelfde code steeds opnieuw uitvoeren, zolang een condition waar is.
 - `!==`: Betekent "is niet gelijk aan". `guess !== secret` is waar zolang de gok fout is.
-- `while (VOORWAARDE)`: Voert het blok tussen `{ }` steeds opnieuw uit, zolang de voorwaarde waar is.
+- `while (CONDITION)`: Voert het blok tussen `{ }` steeds opnieuw uit, zolang de condition waar is.
 
 ```javascript
 // Herhalen tot de gebruiker het geheime getal raadt
@@ -1145,13 +1146,13 @@ while (guess !== secret) {
 }
 ```
 
-JavaScript controleert de voorwaarde voor elke ronde. Is hij waar, dan draait het hele blok nog een keer. Is hij onwaar, dan stopt de lus.
+JavaScript controleert de condition voor elke ronde. Is hij waar, dan draait het hele blok nog een keer. Is hij onwaar, dan stopt de loop.
 
 > [!notitie]
 > JavaScript heeft ook `!=`, maar dat zet waarden soms eerst om voordat het vergelijkt. Zo is `"5" != 5` onwaar, omdat de tekst "5" eerst een getal wordt. `!==` doet dat niet en kijkt ook of het type klopt, daarom gebruik je meestal `!==` en `===`.
 
-## Wat er in de lus komt
-Elke ronde doet de lus het volgende:
+### Wat er in de loop komt
+Elke ronde doet de loop het volgende:
 1. De gebruiker om een gok vragen.
 2. Die tekst omzetten naar een getal en bewaren in `guess`.
 3. 1 optellen bij `tries`.
@@ -1179,15 +1180,15 @@ while (guess !== secret) {
 }
 ```
 
-Hier zie je ook waarom `guess` op 0 begint: zo is `guess !== secret` de eerste keer altijd waar, en start de lus.
+Hier zie je ook waarom `guess` op 0 begint: zo is `guess !== secret` de eerste keer altijd waar, en start de loop.
 
-## Voorbeelden met de lus
+### Voorbeelden met de loop
 Stel dat het geheime getal 10 is:
-- **Start**: `guess` is 0. `0 !== 10` is waar, dus de lus begint en vraagt om een gok.
+- **Start**: `guess` is 0. `0 !== 10` is waar, dus de loop begint en vraagt om een gok.
 - **Gok 5**: `5 !== 10` is waar, dus de gebruiker krijgt nog een kans.
-- **Gok 10**: `10 !== 10` is onwaar, dus de lus stopt. Daarvoor is binnen de lus al "goed geraden" getoond.
+- **Gok 10**: `10 !== 10` is onwaar, dus de loop stopt. Daarvoor is binnen de loop al "goed geraden" getoond.
 
-## De derde versie
+### De derde versie
 Het spel is nu af, opgeslagen als `guess_v3.js`:
 
 ```javascript
@@ -1235,7 +1236,7 @@ $ node guess_v3.js
 Elke keer dat je het programma start, kiest het een nieuw geheim getal.
 
 > [!let op]
-> Een gok buiten het bereik telt ook als poging. En typ je iets dat geen getal is, zoals "hallo", dan wordt `guess` `NaN`. Het programma zegt dan "goed geraden", maar omdat `NaN !== secret` waar is, ==gaat de lus gewoon door==.
+> Een gok buiten het bereik telt ook als poging. En typ je iets dat geen getal is, zoals "hallo", dan wordt `guess` `NaN`. Het programma zegt dan "goed geraden", maar omdat `NaN !== secret` waar is, ==gaat de loop gewoon door==.
 
 ---
 vak: Databases
@@ -1287,12 +1288,12 @@ Zo'n vraag heet een **query**. Een query die gegevens opvraagt verandert niets a
 > [!let op]
 > Niet elke query is alleen een vraag. Met SQL kun je ook rijen toevoegen, aanpassen of verwijderen. Die queries veranderen de gegevens wel.
 
-## De tabellen van het café
+### De tabellen van het café
 Het café heeft twee tabellen:
 - **Orders**: Alle bestellingen, met de kolommen `id`, `drink`, `price` en `time`.
 - **Menu**: Alle drankjes op de kaart, met de kolommen `drink` en `price`.
 
-## SELECT en FROM: alles laten zien
+### SELECT en FROM: alles laten zien
 De simpelste query laat een hele tabel zien.
 - `SELECT`: Kiest welke kolommen je wilt zien. Een `*` betekent alle kolommen.
 - `FROM`: Zegt uit welke tabel de gegevens komen.
@@ -1303,7 +1304,7 @@ SELECT * FROM Orders;
 
 Dit laat elke bestelling in de tabel zien. De `;` sluit de query af.
 
-## Alleen bepaalde kolommen
+### Alleen bepaalde kolommen
 Heb je niet alle kolommen nodig, dan zet je de kolommen die je wilt na `SELECT`, gescheiden door komma's:
 
 ```sql
@@ -1312,8 +1313,8 @@ SELECT drink, price FROM Orders;
 
 Nu zie je alleen de kolommen `drink` en `price`.
 
-## WHERE: rijen filteren
-Met `WHERE` hou je alleen de rijen over die aan een voorwaarde voldoen. Tekst zet je tussen enkele aanhalingstekens.
+### WHERE: rijen filteren
+Met `WHERE` hou je alleen de rijen over die aan een condition voldoen. Tekst zet je tussen enkele aanhalingstekens.
 
 ```sql
 SELECT * FROM Orders WHERE drink = 'Koffie';
@@ -1324,7 +1325,7 @@ Nu zie je alleen de bestellingen van koffie.
 > [!tip]
 > Weet je niet welke drankjes er zijn? Bekijk dan eerst de hele kaart met `SELECT * FROM Menu;`.
 
-## ORDER BY: sorteren
+### ORDER BY: sorteren
 Met `ORDER BY` sorteer je de uitkomst op een kolom. Standaard is dat ==van laag naar hoog==, dat heet oplopend (`ASC`).
 
 ```sql
@@ -1337,7 +1338,7 @@ Wil je het andersom, van hoog naar laag, zet er dan `DESC` (aflopend) achter:
 SELECT * FROM Orders ORDER BY price DESC;
 ```
 
-## Filteren en sorteren samen
+### Filteren en sorteren samen
 In de praktijk combineer je de onderdelen. Deze query houdt alleen de koffie over en zet de duurste bovenaan:
 
 ```sql
@@ -1351,19 +1352,19 @@ SELECT * FROM Orders WHERE drink = 'Koffie' ORDER BY price DESC;
 vak: Netwerken
 datum: 2026-12-23
 titel: OSI Model
-labels: Netwerken, OSI, Lagen, Encapsulation, Physical, Ethernet, Data Link, MAC adres, NIC, Frame, Network, Routing, Router, OSPF, RIP
+labels: Netwerken, OSI, Layers, Encapsulation, Physical, Ethernet, Data Link, MAC adres, NIC, Frame, Network, Routing, Router, OSPF, RIP, Transport, TCP, UDP, Segment, Session, Checkpoint
 
 ## In het kort
-Het OSI model (Open Systems Interconnection) beschrijft in zeven lagen hoe apparaten in een netwerk data versturen, ontvangen en begrijpen. Elke laag heeft zijn eigen taak.
+Het OSI model (Open Systems Interconnection) beschrijft in zeven layers hoe apparaten in een netwerk data versturen, ontvangen en begrijpen. Elke layer heeft zijn eigen taak.
 
 ## Wat is het OSI model?
 Het OSI model is een raamwerk voor netwerken. Het legt vast welke stappen data doorloopt als het van het ene apparaat naar het andere gaat. Het grote voordeel: apparaten kunnen ==heel verschillend gebouwd zijn en toch met elkaar praten==. Zolang ze dezelfde afspraken volgen, begrijpen ze elkaars data.
 
 > [!notitie]
-> Het OSI model is vooral een denkmodel om netwerken uit te leggen en problemen te zoeken. Het internet zelf werkt met het TCP/IP model, dat minder lagen heeft. De lagen van OSI kun je daar wel in terugzien.
+> Het OSI model is vooral een denkmodel om netwerken uit te leggen en problemen te zoeken. Het internet zelf werkt met het TCP/IP model, dat minder layers heeft. De layers van OSI kun je daar wel in terugzien.
 
-## De zeven lagen
-De lagen worden genummerd van 7 (bovenaan) tot 1 (onderaan):
+## De zeven layers
+De layers worden genummerd van 7 (bovenaan) tot 1 (onderaan):
 
 ```
 7  Application
@@ -1375,52 +1376,99 @@ De lagen worden genummerd van 7 (bovenaan) tot 1 (onderaan):
 1  Physical
 ```
 
-Laag 7 staat het dichtst bij de gebruiker, zoals je browser. Laag 1 is het kabeltje of het radiosignaal waar de bits echt overheen gaan.
+Layer 7 staat het dichtst bij de gebruiker, zoals je browser. Layer 1 is het kabeltje of het radiosignaal waar de bits echt overheen gaan.
 
 ## Encapsulation
-Bij elke laag waar de data doorheen gaat, gebeurt er iets en komt er extra informatie bij. Dat heet **encapsulation** (inpakken).
+Bij elke layer waar de data doorheen gaat, gebeurt er iets en komt er extra informatie bij. Dat heet **encapsulation** (inpakken).
 
-## Laag 1: Physical
-Dit is de onderste laag en een van de makkelijkste om te snappen. Het gaat om de ==fysieke onderdelen== van het netwerk: de hardware waar de data echt overheen gaat. Apparaten sturen de data als bits, dus enen en nullen.
+## Layer 1: Physical
+Dit is de onderste layer en een van de makkelijkste om te snappen. Het gaat om de ==fysieke onderdelen== van het netwerk: de hardware waar de data echt overheen gaat. Apparaten sturen de data als bits, dus enen en nullen.
 
 Een voorbeeld is een ethernetkabel tussen je computer en je router. Daarin worden de enen en nullen als elektrische signalen verstuurd.
 
 > [!notitie]
-> Niet alles gaat via elektriciteit. Een glasvezelkabel stuurt de bits als lichtpulsen, en wifi stuurt ze als radiogolven door de lucht. Ook dat hoort allemaal bij laag 1.
+> Niet alles gaat via elektriciteit. Een glasvezelkabel stuurt de bits als lichtpulsen, en wifi stuurt ze als radiogolven door de lucht. Ook dat hoort allemaal bij layer 1.
 
-## Laag 2: Data Link
-Deze laag regelt de **fysieke adressering**. Hij krijgt een pakketje van laag 3 (de netwerklaag), waar het IP adres van de ontvanger al in staat. Daar zet laag 2 het **MAC adres** (Media Access Control) bij van het apparaat dat het pakketje moet ontvangen. Het pakketje heet vanaf hier een **frame**.
+## Layer 2: Data Link
+Deze layer regelt de **fysieke adressering**. Hij krijgt een packet van layer 3 (de network layer), waar het IP adres van de ontvanger al in staat. Daar zet layer 2 het **MAC adres** (Media Access Control) bij van het apparaat dat het packet moet ontvangen. Het packet heet vanaf hier een **frame**.
 
 Elk apparaat dat op een netwerk kan, heeft een netwerkkaart: de **NIC** (Network Interface Card). Elke NIC heeft een eigen MAC adres waarmee hij herkend wordt, zoals `a4:5e:60:d2:1b:3c`.
 
-Verder zorgt laag 2 ervoor dat de data in een vorm staat die geschikt is om te versturen over laag 1.
+Verder zorgt layer 2 ervoor dat de data in een vorm staat die geschikt is om te versturen over layer 1.
 
 - **MAC adres**: Het fysieke adres van een netwerkkaart. De fabrikant zet het erin.
 - **NIC**: De netwerkkaart in een apparaat, voor een kabel of voor wifi.
-- **Frame**: Het pakketje met de MAC adressen erbij.
+- **Frame**: Het packet met de MAC adressen erbij.
 
 > [!notitie]
-> Een MAC adres werkt ==alleen binnen je eigen netwerk==. Moet de data naar een computer ergens anders op het internet, dan zet laag 2 het MAC adres van je router erin. De router pakt het frame uit en zet er voor de volgende stap een nieuw MAC adres op. Het IP adres blijft de hele reis hetzelfde.
+> Een MAC adres werkt ==alleen binnen je eigen netwerk==. Moet de data naar een computer ergens anders op het internet, dan zet layer 2 het MAC adres van je router erin. De router pakt het frame uit en zet er voor de volgende stap een nieuw MAC adres op. Het IP adres blijft de hele reis hetzelfde.
 
 > [!security]
 > Het MAC adres zit vast in de netwerkkaart, maar je kunt je apparaat wel een ander MAC adres laten gebruiken. Dat heet **MAC spoofing**. Een netwerk dat alleen bekende MAC adressen toelaat, is daardoor niet echt veilig.
 
-## Laag 3: Network
-Op deze laag gebeurt de **routing**: bepalen langs welke weg de data het best naar de ontvanger kan. De stukjes data heten hier **pakketten**. Alles werkt op deze laag met ==IP adressen==, zoals `192.168.1.25`.
+## Layer 3: Network
+Op deze layer gebeurt de **routing**: bepalen langs welke weg de data het best naar de ontvanger kan. De stukjes data heten hier **packets**. Alles werkt op deze layer met ==IP adressen==, zoals `192.168.1.25`.
 
 Welke weg het best is, hangt onder andere af van:
 1. **De kortste weg**: Langs zo weinig mogelijk apparaten.
-2. **De betrouwbaarste weg**: Een weg waar weinig pakketten verloren gaan.
+2. **De betrouwbaarste weg**: Een weg waar weinig packets verloren gaan.
 3. **De snelste verbinding**: Glasvezel is bijvoorbeeld veel sneller dan koper.
 
 Routers gebruiken speciale protocollen om de beste weg te kiezen. Twee bekende zijn:
 - **OSPF (Open Shortest Path First)**: Kiest de weg met de laagste kosten, vooral op basis van hoe snel de verbindingen zijn.
 - **RIP (Routing Information Protocol)**: Kiest de weg met de minste tussenstappen (hops).
 
-Apparaten die pakketten afleveren op basis van IP adressen, zoals een router, heten **laag 3 apparaten**.
+Apparaten die packets afleveren op basis van IP adressen, zoals een router, heten **layer 3 apparaten**.
 
 > [!notitie]
-> Het weer in elkaar zetten van de stukjes data tot het geheel gebeurt vooral op laag 4 (Transport). Laag 3 zorgt dat elk pakket op de goede plek aankomt.
+> Het weer in elkaar zetten van de stukjes data tot het geheel gebeurt vooral op layer 4 (Transport). Layer 3 zorgt dat elk packet op de goede plek aankomt.
+
+## Layer 4: Transport
+Deze layer zorgt dat de data goed van het ene apparaat naar het andere komt. Hij hakt de data in stukjes, die hier **segments** heten, en zet ze bij de ontvanger weer in de goede volgorde. Daarvoor gebruikt hij een van twee protocollen:
+- **TCP (Transmission Control Protocol)**: Betrouwbaar. Alles komt aan, in de goede volgorde.
+- **UDP (User Datagram Protocol)**: Snel. Data wordt verstuurd, maar of het aankomt wordt niet gecontroleerd.
+
+### TCP
+TCP is gemaakt om ==zeker te weten dat alles aankomt==. Voordat er data gaat, maken de twee apparaten eerst een verbinding met elkaar. Die blijft bestaan zolang er data heen en weer gaat.
+
+TCP controleert ook op fouten. Elk segment krijgt een volgnummer, en de ontvanger laat weten wat er is aangekomen. Mist er een stukje, dan wordt dat opnieuw verstuurd. Zo kan de ontvanger alles in de goede volgorde weer in elkaar zetten.
+
+**Voordelen**
+- De data komt compleet en zonder fouten aan.
+- De apparaten stemmen de snelheid op elkaar af, zodat de ontvanger niet overspoeld wordt met data.
+- Er gebeurt veel om de verbinding betrouwbaar te houden.
+
+**Nadelen**
+- Er is een stabiele verbinding nodig. Gaan er stukjes verloren, dan moet de ontvanger wachten tot ze opnieuw binnen zijn.
+- Een trage verbinding kan het andere apparaat ophouden, omdat de verbinding de hele tijd open blijft.
+- TCP is een stuk langzamer dan UDP, omdat er meer werk gedaan moet worden.
+
+TCP gebruik je als de data compleet en precies moet zijn, zoals bij bestanden delen, websites bekijken en mail versturen. Een half bestand heb je niks aan.
+
+### UDP
+UDP is veel simpeler dan TCP. Er is geen verbinding vooraf, geen foutcontrole en geen garantie. De data wordt gewoon verstuurd, ==of het nu aankomt of niet==.
+
+**Voordelen**
+- UDP is veel sneller dan TCP.
+- Het programma zelf (layer 7) mag bepalen hoe snel de data verstuurd wordt. Dat geeft ontwikkelaars veel vrijheid.
+- Er blijft geen verbinding open staan op het apparaat, zoals bij TCP.
+
+**Nadelen**
+- UDP controleert niet of de data aankomt. Verloren stukjes zijn gewoon weg.
+- Bij een slechte verbinding merk je dat dus meteen, bijvoorbeeld als haperend beeld.
+
+UDP gebruik je als snelheid belangrijker is dan dat elk stukje aankomt. Denk aan videobellen, online games en livestreams: een korte hapering is minder erg dan vertraging. Ook voor kleine berichten is het handig, zoals bij DHCP (een IP adres krijgen) en DNS (een domeinnaam opzoeken).
+
+> [!notitie]
+> ARP, het protocol dat bij een IP adres het MAC adres zoekt, gebruikt geen UDP. Het werkt direct op layer 2 en komt dus niet bij layer 4.
+
+## Layer 5: Session
+Als layer 6 (Presentation) de data in de goede vorm heeft gezet, maakt layer 5 een verbinding met de computer waar de data naartoe moet. Zo'n verbinding heet een **session**. Zolang de verbinding actief is, bestaat de session ook.
+
+Layer 5 doet nog meer:
+- **Session sluiten**: Wordt de verbinding een tijdje niet gebruikt of valt hij weg, dan sluit layer 5 de session.
+- **Checkpoints**: Tijdens een session worden tussenstappen opgeslagen. Gaat er data verloren, dan hoeft alleen de data ==na het laatste checkpoint== opnieuw verstuurd te worden. Dat scheelt bandwidth.
+- **Unieke sessions**: Elke session staat op zichzelf. Data van de ene session gaat niet over een andere session.
 
 ---
 vak: Web
@@ -1512,7 +1560,7 @@ Aanvallers proberen altijd een van de drie delen van de CIA driehoek te raken. D
 2. Zwakke bestandsrechten.
 3. Kwaadaardige programma's.
 
-## Authenticatie en zwakke wachtwoorden
+### Authenticatie en zwakke wachtwoorden
 Authenticatie is bewijzen wie je bent, op je eigen computer of op een systeem op afstand. Dat kan op drie manieren:
 
 - **Iets wat je weet**: Een wachtwoord of pincode.
@@ -1552,7 +1600,7 @@ Een goed wachtwoord:
 
 Letters vervangen door cijfers, zoals `W4chtw00rd`, helpt nauwelijks. Aanvallers proberen die vervangingen als eerste.
 
-## Zwakke bestandsrechten
+### Zwakke bestandsrechten
 Goede beveiliging volgt het principe van *least privilege*: iedereen krijgt alleen toegang tot wat hij nodig heeft voor zijn werk, en niet meer. Plan je een reis met vrienden, dan deel je de bestanden alleen met wie meegaat, niet met iedereen. Kort gezegd: wie mag waarbij?
 
 Zijn de rechten op bestanden te ruim, dan raakt dat twee delen van de CIA driehoek:
@@ -1560,7 +1608,7 @@ Zijn de rechten op bestanden te ruim, dan raakt dat twee delen van de CIA drieho
 - **Vertrouwelijkheid**: Een aanvaller kan bestanden lezen die hij niet zou mogen zien.
 - **Integriteit**: Een aanvaller kan bestanden veranderen die hij niet zou mogen aanpassen.
 
-## Kwaadaardige programma's
+### Kwaadaardige programma's
 Kwaadaardige programma's (malware) kunnen alle drie de delen van de CIA driehoek raken, afhankelijk van het soort.
 
 - **Trojaans paard**: Lijkt een normaal programma, maar geeft de aanvaller stiekem toegang tot je computer. Hij kan dan je bestanden lezen en veranderen. Dat raakt de vertrouwelijkheid en integriteit.
@@ -1821,7 +1869,7 @@ Een map of bestand zelf laten scannen:
 
 Vindt Windows iets, dan zie je via **Details bekijken** welk bestand het is en wat voor bedreiging.
 
-## Windows Defender Firewall
+### Windows Defender Firewall
 Een firewall bewaakt de netwerkverbindingen van je computer. Met regels bepaalt hij welke verbindingen wel en niet mogen. Windows Defender Firewall gebruikt drie netwerkprofielen, elk met hun eigen regels:
 
 - **Domein**: Als de computer verbonden is met het netwerk van een organisatie.
@@ -1838,7 +1886,7 @@ Bij **Geavanceerde instellingen** (snel te openen met Windows toets + R en `wf.m
 vak: Besturingssystemen
 datum: 2026-12-12
 titel: Linux CLI Basics 4
-labels: Linux, Terminal, Cron, Crontab, apt, Pakketten, Repository
+labels: Linux, Terminal, Cron, Crontab, apt, Packages, Repository
 
 ## In het kort
 Met cron laat je Linux taken vanzelf uitvoeren op een vast moment, zoals een backup elke nacht of een script elk uur. Je schrijft de taken in een crontab, met per regel wanneer het moet gebeuren en welk commando er draait. Daarna lees je hoe je software installeert met apt en hoe je er een extra repository bij zet.
@@ -1880,7 +1928,7 @@ Het schema is in het begin lastig te lezen. Met [Crontab Guru](https://crontab.g
 In cybersecurity is cron interessant omdat aanvallers het gebruiken om hun programma steeds opnieuw te laten starten. Bij een onderzoek check je daarom altijd de crontabs.
 
 ## Software installeren (apt)
-Op Ubuntu installeer je software met `apt`, de pakketbeheerder. Programma's komen uit een *repository*: een online verzameling pakketten. Ontwikkelaars sturen hun software in, en na goedkeuring kan iedereen het installeren. Ubuntu heeft zijn eigen repositories, maar je kunt er ook die van anderen bij zetten.
+Op Ubuntu installeer je software met `apt`, de package manager. Programma's komen uit een *repository*: een online verzameling packages. Ontwikkelaars sturen hun software in, en na goedkeuring kan iedereen het installeren. Ubuntu heeft zijn eigen repositories, maar je kunt er ook die van anderen bij zetten.
 
 ```bash
 $ sudo apt update
@@ -1888,7 +1936,7 @@ $ sudo apt install nano
 $ sudo apt remove nano
 ```
 
-- `apt update`: De lijst met beschikbare pakketten en versies ophalen bij alle repositories.
+- `apt update`: De lijst met beschikbare packages en versies ophalen bij alle repositories.
 - `apt install`: Een programma installeren.
 - `apt remove`: Een programma verwijderen.
 - `apt upgrade`: Alle geïnstalleerde programma's bijwerken naar de nieuwste versie.
@@ -1897,7 +1945,7 @@ Het voordeel van `apt` boven een los installatiebestand (met `dpkg`): software u
 
 Welke repositories `apt` gebruikt, staat in `/etc/apt/sources.list` en in de map `/etc/apt/sources.list.d/`.
 
-## Een repository toevoegen
+### Een repository toevoegen
 Niet alle software zit in de repositories van Ubuntu. Sublime Text, een teksteditor, moet je bijvoorbeeld zelf toevoegen. Dat gaat in vier stappen.
 
 **1. De GPG sleutel van de ontwikkelaar toevoegen.** Daarmee controleert je systeem dat de software echt van die ontwikkelaar komt en onderweg niet is veranderd. Klopt de sleutel niet, dan downloadt `apt` niets.
@@ -1932,8 +1980,8 @@ $ sudo apt install sublime-text
 
 Verwijderen gaat andersom: verwijder het bestand uit `/etc/apt/sources.list.d/` en daarna het programma met `sudo apt remove sublime-text`. Een repository die je met `add-apt-repository` hebt toegevoegd, haal je weg met `add-apt-repository --remove`.
 
-- **Repository**: Een online verzameling software waar `apt` pakketten uit haalt.
-- **Pakket**: Een programma, klaar om te installeren.
+- **Repository**: Een online verzameling software waar `apt` packages uit haalt.
+- **Package**: Een programma, klaar om te installeren.
 - **GPG sleutel**: Een digitale handtekening waarmee je controleert dat software echt van de ontwikkelaar komt.
 - **PPA**: Personal Package Archive: een repository van een persoon of klein team, toe te voegen met `add-apt-repository`.
 
@@ -2080,7 +2128,7 @@ jamie  230  0.0  0.1 ps aux
 
 Met `top` zie je de processen live. De lijst ververst zich steeds vanzelf, zodat je ziet welk proces nu de meeste CPU of geheugen gebruikt. Met `q` sluit je `top` af.
 
-## Processen stoppen (kill)
+### Processen stoppen (kill)
 Met `kill` en de PID stop je een proces. Om PID 1337 te stoppen typ je `kill 1337`.
 
 Eigenlijk stuurt `kill` een signaal naar het proces. Het signaal bepaalt hoe netjes het proces stopt:
@@ -2089,7 +2137,7 @@ Eigenlijk stuurt `kill` een signaal naar het proces. Het signaal bepaalt hoe net
 - **SIGKILL**: Stop meteen, zonder op te ruimen. Gebruik je met `kill -9 1337` als een proces niet wil stoppen.
 - **SIGSTOP**: Pauzeer het proces, zonder het te stoppen.
 
-## Hoe processen starten
+### Hoe processen starten
 Het besturingssysteem verdeelt de computer met *namespaces* in stukken, als de punten van een taart. Elk proces krijgt een deel van de CPU en het geheugen. Processen zien alleen andere processen in dezelfde namespace. Dat is goed voor de veiligheid, omdat processen zo van elkaar gescheiden zijn.
 
 Als de computer opstart, start eerst het initproces. Op Ubuntu is dat `systemd`, met PID 1. Het zit tussen het besturingssysteem en de gebruiker in en beheert de andere processen.
@@ -2100,7 +2148,7 @@ Elk programma dat je daarna start, is een *child process* (kindproces) van `syst
 - **systemd**: Het eerste proces na het opstarten, dat alle andere processen beheert.
 - **Child process**: Een proces dat door een ander proces is gestart.
 
-## Services beheren (systemctl)
+### Services beheren (systemctl)
 Sommige programma's moeten altijd draaien, zoals een webserver, een database of een SSH server. Zo'n programma op de achtergrond heet een service. Met `systemctl` vertel je `systemd` wat het met een service moet doen.
 
 ```bash
@@ -2123,7 +2171,7 @@ $ systemctl status apache2
 
 > [!let op] `start` start de service alleen nu, `enable` zorgt dat hij na elke herstart weer start.
 
-## Achtergrond en voorgrond
+### Achtergrond en voorgrond
 Een commando draait normaal op de voorgrond: je wacht tot het klaar is voordat je iets anders kunt typen. Zet je `&` achter een commando, dan draait het op de achtergrond en kun je meteen verder.
 
 ```bash
@@ -2220,7 +2268,7 @@ Bestanden en mappen waarvan de naam met een punt begint, zijn verborgen.
 - `-a`: Korte vorm, één streepje en een letter.
 - `--all`: Lange vorm van dezelfde optie, twee streepjes en een woord.
 
-## Welke opties zijn er? (--help)
+### Welke opties zijn er? (--help)
 Veel commando's hebben de optie `--help`. Die laat alle opties zien, met een korte uitleg en hoe je het commando gebruikt.
 
 ```bash
@@ -2232,7 +2280,7 @@ Usage: ls [OPTION]... [FILE]...
 ...
 ```
 
-## De handleiding lezen (man)
+### De handleiding lezen (man)
 Met `man` (manual) open je de handleiding van een commando, net als de handleiding bij een nieuwe telefoon. Je ziet daar welke opties er zijn en wat ze doen, met meer uitleg dan bij `--help`.
 
 ```bash
