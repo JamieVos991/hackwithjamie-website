@@ -25,6 +25,11 @@ onderwerp: Hardware hacking
 - [ESP Terminator](https://espterminator.com/) Firmware op een ESP32 of Flipper zetten via je browser, met een seriële terminal, wardriving en ducky scripts erbij.
 
 ---
+onderwerp: OSINT
+- [WhatsMyName](https://whatsmyname.io/) Een username invullen en zien op welke websites die bestaat.
+- [Sherlock](https://sherlockproject.xyz/) Een command line tool die één username op honderden websites controleert.
+
+---
 onderwerp: Linux
 - [Crontab Guru](https://crontab.guru/) Een cronschema intypen en in gewone taal zien wanneer het draait.
 - [Crontab Generator](https://crontab-generator.org/) Een cronregel in elkaar klikken in plaats van hem zelf te schrijven.

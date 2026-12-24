@@ -1352,7 +1352,7 @@ SELECT * FROM Orders WHERE drink = 'Koffie' ORDER BY price DESC;
 vak: Netwerken
 datum: 2026-12-23
 titel: OSI Model
-labels: Netwerken, OSI, Layers, Encapsulation, Physical, Ethernet, Data Link, MAC adres, NIC, Frame, Network, Routing, Router, OSPF, RIP, Transport, TCP, UDP, Segment, Session, Checkpoint
+labels: Netwerken, OSI, Layers, Encapsulation, Physical, Ethernet, Data Link, MAC adres, NIC, Frame, Network, Routing, Router, OSPF, RIP, Transport, TCP, UDP, Segment, Session, Checkpoint, Presentation, Encryption, HTTPS, Application, GUI, DNS
 
 ## In het kort
 Het OSI model (Open Systems Interconnection) beschrijft in zeven layers hoe apparaten in een netwerk data versturen, ontvangen en begrijpen. Elke layer heeft zijn eigen taak.
@@ -1469,6 +1469,152 @@ Layer 5 doet nog meer:
 - **Session sluiten**: Wordt de verbinding een tijdje niet gebruikt of valt hij weg, dan sluit layer 5 de session.
 - **Checkpoints**: Tijdens een session worden tussenstappen opgeslagen. Gaat er data verloren, dan hoeft alleen de data ==na het laatste checkpoint== opnieuw verstuurd te worden. Dat scheelt bandwidth.
 - **Unieke sessions**: Elke session staat op zichzelf. Data van de ene session gaat niet over een andere session.
+
+## Layer 6: Presentation
+Op deze layer begint de **standaardisatie**. Ontwikkelaars kunnen software op hun eigen manier bouwen, zoals elk mailprogramma anders werkt. Toch moet de data overal op dezelfde manier begrepen worden.
+
+Layer 6 werkt als een ==vertaler== voor de data van en naar layer 7 (Application). Stuur je een mail vanuit het ene mailprogramma, en gebruikt de ontvanger een ander programma, dan ziet de inhoud er bij die persoon toch hetzelfde uit.
+
+Wat er op deze layer gebeurt:
+- **Format**: Data omzetten naar een vorm die beide kanten snappen, zoals tekst in UTF-8 (zie Data Encoding) of een plaatje als JPEG.
+- **Compression**: Data kleiner maken, zodat het sneller verstuurd kan worden.
+- **Encryption**: Data versleutelen, zodat anderen het niet kunnen lezen. Bijvoorbeeld bij HTTPS als je een beveiligde website bezoekt.
+
+> [!notitie]
+> In het OSI model hoort encryption bij layer 6. In de praktijk zit TLS, de encryption achter HTTPS, ergens tussen layer 4 en layer 7 in. Het is dus geen strakke grens.
+
+## Layer 7: Application
+Dit is de bovenste layer en degene die je het best kent. Hier zitten de **protocols** die bepalen hoe programma's data versturen en ontvangen die de gebruiker te zien krijgt.
+
+Programma's die je elke dag gebruikt, zoals een mailprogramma, een browser of FileZilla (bestanden overzetten naar een server), hebben een **GUI** (Graphical User Interface). Daarmee werk je makkelijk met de data, en op de achtergrond gebruiken ze de protocols van layer 7.
+
+Bekende protocols op deze layer:
+- **HTTP / HTTPS**: Websites ophalen in je browser.
+- **SMTP**: Mail versturen.
+- **FTP**: Bestanden overzetten, zoals FileZilla doet.
+- **DNS (Domain Name System)**: Een websiteadres omzetten naar een IP adres.
+
+> [!notitie]
+> Het programma zelf, zoals je browser, hoort niet bij layer 7. Layer 7 zijn ==de protocols== die het programma gebruikt, zoals HTTP.
+
+---
+vak: Netwerken
+datum: 2026-12-23
+titel: Packets & Frames
+labels: Netwerken, Packet, Frame, Encapsulation, Header, Payload, TTL, Checksum
+
+## In het kort
+Packets en frames zijn kleine stukjes data die samen een groter bericht vormen. Een packet hoort bij layer 3 en bevat IP adressen. Een frame hoort bij layer 2 en pakt het packet in, met MAC adressen erbij.
+
+## Packet en frame
+Packets en frames lijken op elkaar, maar in het OSI model zijn het twee verschillende dingen:
+- **Packet**: Een stukje data van layer 3 (Network). Het bevat een **IP header** en de **payload**, de data zelf.
+- **Frame**: Hoort bij layer 2 (Data Link). Het pakt het packet in en zet er extra informatie bij, zoals de MAC adressen.
+
+Dit inpakken heet **encapsulation** (zie OSI Model). Gaat het over IP adressen, dan heb je het over packets. Haal je de frame informatie eraf, dan ==blijft het packet over==.
+
+## De brief en de envelop
+Je kunt het vergelijken met een brief versturen. De envelop is het frame: die zorgt dat de inhoud op de goede plek komt. De brief in de envelop is het packet. Als de ontvanger de envelop opent, weet die persoon wat er met de brief moet gebeuren.
+
+## Waarom kleine stukjes?
+Packets zijn een efficiënte manier om data tussen apparaten te versturen. Omdat de data in kleine stukjes gaat, is er minder kans op een **bottleneck** in het netwerk dan wanneer één groot bericht in één keer verstuurd wordt.
+
+Laad je bijvoorbeeld een plaatje op een website, dan komt dat niet in één keer binnen. Het wordt in stukjes verstuurd en op je computer weer in elkaar gezet.
+
+## Headers
+Hoe een packet eruitziet, hangt af van het soort packet. Netwerken zitten vol met **standaarden** en **protocols**: afspraken over hoe een apparaat een packet moet behandelen. Met miljarden apparaten op het internet gaat het zonder die afspraken snel mis.
+
+Een packet volgens het Internet Protocol (IP) heeft een aantal **headers**: extra informatie naast de data die verstuurd wordt. Een paar belangrijke:
+- **Time to Live (TTL)**: Een getal dat elke router met 1 verlaagt. Komt het op 0, dan wordt het packet weggegooid. Zo blijft een packet dat zijn bestemming nooit bereikt niet eeuwig rondgaan.
+- **Checksum**: Een controlegetal. Is er onderweg iets aan de header veranderd, dan klopt het getal niet meer en wordt het packet weggegooid.
+- **Source Address**: Het IP adres van het apparaat dat het packet verstuurt, zodat het antwoord weet waar het naartoe moet.
+- **Destination Address**: Het IP adres van het apparaat waar het packet naartoe moet.
+
+> [!notitie]
+> TTL is geen klok die aftelt in seconden, maar telt het aantal routers (hops). Daarom stuurt bijvoorbeeld Windows packets standaard met een TTL van 128 en Linux met 64.
+
+> [!security]
+> Een checksum vangt per ongeluk beschadigde data op, maar beschermt niet tegen iemand die het packet expres aanpast. Die persoon kan de checksum gewoon opnieuw uitrekenen.
+
+---
+vak: Cyber Security
+datum: 2026-12-24
+titel: OSINT
+labels: Cyber Security, OSINT, Reconnaissance, Phishing, robots.txt, Metadata, exiftool, Username, Sherlock, WhatsMyName, Social engineering
+
+## In het kort
+OSINT is informatie verzamelen die gewoon openbaar is. Een aanvaller begint meestal niet met hacken, maar met lezen: een teampagina, een vergeten pagina en de metadata van een PDF zijn samen al genoeg voor een overtuigende phishing mail.
+
+## Wat is OSINT?
+OSINT staat voor **Open Source Intelligence**. "Open source" heeft hier niks met software te maken. Het betekent dat de informatie openbaar is en dat iedereen erbij kan.
+
+Voorbeelden:
+- Iemands openbare profiel op social media bekijken.
+- De teampagina van een bedrijf lezen.
+- Zoeken in nieuwsartikelen, vacatures of oude documenten.
+
+Er komt geen hacken en geen wachtwoord aan te pas. Dat maakt OSINT zo handig voor aanvallers en zo lastig om te zien: het doelwit merkt niet dat iemand meekijkt. Deze eerste fase van een aanval heet **reconnaissance**, verkenning.
+
+> [!let op]
+> Openbaar betekent niet dat je alles met de informatie mag doen. Informatie opzoeken is meestal legaal, maar persoonsgegevens verzamelen en bewaren valt in Nederland onder de AVG. Iemand er daarna mee oplichten is gewoon strafbaar.
+
+## De teampagina
+Veel bedrijven hebben een pagina "Ons team" met namen, functies en mailadressen. Voor lezers is dat handig, maar een aanvaller leest het als een boodschappenlijstje.
+
+Staan er een paar adressen op, dan zie je meteen het **format**, bijvoorbeeld:
+```
+voornaam.achternaam@voorbeeld.nl
+```
+Met dat format kun je iedereen in het bedrijf mailen, ook de mensen die niet op de pagina staan. Weet je ook nog hun functie, dan schrijf je zo een mail die geloofwaardig klinkt.
+
+## robots.txt
+De meeste websites hebben een bestand `robots.txt` in de root van de site. Daarin vraagt de eigenaar aan zoekmachines zoals Google om bepaalde pagina's niet in de zoekresultaten te zetten.
+
+Je opent het gewoon in je browser, bijvoorbeeld op `http://10.10.12.34/robots.txt`:
+```
+User-agent: *
+Disallow: /intern-archief
+```
+Elke regel met `Disallow:` is een pad op de website. Plak je dat achter het adres, dan ==laadt de pagina gewoon==. Er staat nergens een link naartoe, maar dat betekent niet dat hij beveiligd is.
+
+> [!security]
+> robots.txt is een verzoek aan zoekmachines, geen slot op de deur. Zet er dus nooit pagina's in die geheim moeten blijven: je wijst een aanvaller dan juist de weg. Wat niet openbaar mag zijn, moet achter een login.
+
+## Metadata
+Elk bestand slaat stilletjes informatie over zichzelf op: **metadata**. Een foto onthoudt de camera, de datum en soms de exacte GPS locatie. Een document onthoudt het programma waarmee het gemaakt is en vaak de **username** van de maker. Je ziet dit niet als je het bestand opent, en bijna niemand weet dat het erin zit.
+
+Met `exiftool` lees je de metadata uit:
+```bash
+exiftool Downloads/jaarverslag-2025.pdf
+```
+```
+File Name     : jaarverslag-2025.pdf
+File Type     : PDF
+Create Date   : 2025:11:14 09:42:17+00:00
+Creator       : Microsoft Word
+Author        : jvos
+Title         : Jaarverslag 2025
+```
+Kijk vooral naar de regel `Author`. Vaak staat daar geen naam, maar de username waarmee iemand inlogt op de computer.
+
+> [!tip]
+> Haal metadata weg voordat je iets online zet. Met `exiftool -all= bestand.pdf` wis je alles, en Word heeft er een optie voor onder **Document inspecteren**.
+
+## Eén username, overal
+Bijna niemand bedenkt voor elke website een nieuwe username. Mensen kiezen een naam die ze leuk vinden en gebruiken die jarenlang: op social media, fora, game accounts en werk.
+
+Eén gevonden username is dus een draadje waar je aan kunt trekken. Zoek je erop, dan vind je het ene account na het andere van dezelfde persoon. Tools die dit automatisch doen:
+- **Sherlock**: Een command line tool die één username op honderden websites controleert.
+- **WhatsMyName**: Doet hetzelfde, ook als website te gebruiken.
+
+## Van puzzelstukjes naar phishing
+Los lijkt elk stukje onschuldig. Samen krijg je dit:
+1. De teampagina geeft namen, functies en het mail format.
+2. robots.txt wijst naar een pagina zonder link, met een document erop.
+3. De metadata van dat document geeft een username.
+4. Die username leidt naar een echte naam, een functie en een persoonlijke bio.
+
+Daarmee schrijf je een phishing mail die precies klopt. ==Er is niks gestolen en niks gehackt==: alles lag gewoon open.
 
 ---
 vak: Web
