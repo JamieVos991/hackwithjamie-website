@@ -232,6 +232,11 @@
         for (; i < lines.length && lines[i].trim().startsWith('>'); i++) body.push(lines[i].trim().replace(/^>\s?/, ''));
         i--;
         const kop = /^\[!([^\]]+)\]\s*/.exec(body[0]);
+        // > [!vraag] De vraag, met het antwoord op de regels eronder. Het antwoord klapt open als je op de vraag klikt.
+        if (kop && kop[1].trim().toLowerCase() === 'vraag') {
+          out.push('<details class="vraag"><summary>' + inline(body[0].slice(kop[0].length)) + '</summary><div class="vraag-antwoord">' + blocks(body.slice(1)) + '</div></details>');
+          continue;
+        }
         const soort = CALLOUT[kop ? kop[1].trim().toLowerCase() : 'notitie'] || CALLOUT.notitie;
         if (kop) body[0] = body[0].slice(kop[0].length);
         out.push('<aside class="callout callout-' + soort[0] + '"><p class="callout-kop">' + soort[1] + '</p>' + blocks(body) + '</aside>');

@@ -25,6 +25,10 @@
   > [!tip] Een gekleurd notitieblok. Soorten: tip (groen), let op (geel),
   > security (rood) en notitie (blauw). Elke regel begint met >.
 
+  > [!vraag] Een quizvraag op de eerste regel.
+  > Het antwoord op de regels eronder. Klapt open als je op de vraag klikt.
+  Zet de vragen onderaan in een vak  ## Quiz
+
   Met ==dubbele isgelijktekens== markeer je een woord, als met een markeerstift.
 
   Zet je achter de drie backticks van een codeblok een taal (python, bash, javascript, sql of html), dan krijgt de code kleur.
@@ -50,6 +54,16 @@ Hardware is alles van een computer wat je kunt aanraken. Elk onderdeel heeft zij
 
 ## Zo werken ze samen
 Je start een programma. Het staat op de **SSD**, wordt in het **RAM** geladen en de **CPU** voert het uit. Wat je ziet, rekent de **GPU** uit. Haalt het programma iets van internet, dan gaat dat via de **netwerkadapter**. Het **moederbord** verbindt alles, en de **voeding** geeft iedereen stroom.
+
+## Quiz
+> [!vraag] Wat is het verschil tussen RAM en een SSD?
+> RAM is het werkgeheugen: snel, maar leeg zodra de computer uitgaat. Een SSD is opslag: je bestanden blijven erop staan als de computer uit is.
+
+> [!vraag] Waarom is een GPU goed in games en video?
+> Hij heeft heel veel kleine rekenkernen die tegelijk werken. Daardoor rekent hij snel alles uit wat je op het scherm ziet.
+
+> [!vraag] Welk onderdeel verbindt alle andere onderdelen met elkaar?
+> Het moederbord: de grote printplaat waar alles op aansluit.
 
 ---
 vak: Netwerken
@@ -88,6 +102,16 @@ Een server werkt net zo. Hij kan meerdere diensten tegelijk draaien, en elke die
 Alice wist alleen de naam van de pizzeria, niet waar die zat. Bob typte "Luigi's Pizza" in zijn navigatie en kreeg de locatie terug.
 
 **DNS** (Domain Name System) doet hetzelfde voor computers: je geeft de naam van een website, en DNS zoekt op op welk **IP adres** de server staat. Een IP adres is het huisadres van een computer op het netwerk.
+
+## Quiz
+> [!vraag] Wat is het verschil tussen een request en een response?
+> Een request is de vraag van de client aan de server. De response is het antwoord van de server, dat ook een foutmelding kan zijn.
+
+> [!vraag] Waarom heb je naast een IP adres ook een poort nodig?
+> Op één server kunnen meerdere services draaien. Het IP adres zegt welke computer, de poort zegt welke service op die computer.
+
+> [!vraag] Wat doet DNS?
+> DNS zet een naam zoals een websiteadres om naar het IP adres van de server, zodat je geen getallen hoeft te onthouden.
 
 ---
 vak: Netwerken
@@ -148,6 +172,16 @@ Een response bestaat uit twee delen:
 
 De body zie je in de Developer Tools onder het tabblad Response.
 
+## Quiz
+> [!vraag] Wat betekent het dat HTTP stateless is?
+> Elke request staat op zichzelf: de server onthoudt niets van eerdere requests. Daarom gebruiken websites bijvoorbeeld cookies om te weten wie je bent.
+
+> [!vraag] Wat betekent statuscode `200 OK`?
+> Dat de request gelukt is.
+
+> [!vraag] Wat is het verschil tussen de header en de body van een response?
+> De header is informatie over de response, zoals de statuscode en het soort inhoud. De body is de inhoud zelf, bijvoorbeeld de HTML van de pagina.
+
 ---
 vak: Virtualisatie
 datum: 2026-12-15
@@ -187,6 +221,16 @@ Daardoor:
 Omdat een container de kernel van de host deelt, moet hij bij het systeem passen. Een Windows container draait dus niet op een Linux host.
 
 De bekendste tool voor containers is **Docker**: open source software waarmee je applicaties in containers bouwt en draait.
+
+## Quiz
+> [!vraag] Wat is het verschil tussen een type 1 en een type 2 hypervisor?
+> Type 1 draait direct op de hardware en is snel, voor servers. Type 2 draait als programma binnen een besturingssysteem zoals Windows, bijvoorbeeld VirtualBox.
+
+> [!vraag] Waarom test je malware in een VM?
+> De VM is afgeschermd van je echte computer. Gaat er iets mis, dan gooi je de VM weg of zet je een snapshot terug.
+
+> [!vraag] Waarom is een container lichter dan een VM?
+> Een container deelt de kernel van de host en heeft geen eigen besturingssysteem nodig. Een VM draait een compleet eigen besturingssysteem.
 
 ---
 vak: Virtualisatie
@@ -242,6 +286,16 @@ In de vergelijking met het flatgebouw is een VM een heel appartement: maximaal g
 - **Container image**: Een kant en klaar sjabloon waarmee je containers aanmaakt, een soort recept.
 - **Netwerkpoort**: Een genummerd toegangspunt waarlangs programma's via het netwerk communiceren.
 
+## Quiz
+> [!vraag] Noem twee problemen van "één server, één taak".
+> Bijvoorbeeld: het is duur (stroom, koeling, ruimte), servers worden slecht benut, een nieuwe server opzetten duurt lang en uitbreiden is lastig.
+
+> [!vraag] Wie is in het flatgebouw de beheerder, en wat zijn de appartementen?
+> De beheerder is de hypervisor, die het gebouw veilig verdeelt. De appartementen zijn de virtuele machines.
+
+> [!vraag] Wat is een container image?
+> Een kant en klaar sjabloon waarmee je containers aanmaakt, een soort recept.
+
 ---
 vak: Cloud
 datum: 2026-12-15
@@ -292,6 +346,16 @@ Bedrijven kiezen voor de cloud omdat ze zo makkelijk kunnen opschalen, kosten be
 ## EC2 en instance types
 - **EC2**: Elastic Compute Cloud, een virtuele computer in de cloud van AWS. Net als een echte computer heeft hij een CPU en RAM en kan hij applicaties draaien. Elke EC2 instance die je toevoegt, is een extra computer in je omgeving.
 - **Instance type**: Hoe krachtig die virtuele computer is, bijvoorbeeld `t3.micro` of `m5.large`. Het eerste deel (t3, m5) is de familie, het tweede deel de grootte. Hoe groter, hoe meer CPU en RAM, en hoe duurder. Een kleinere instance is minder krachtig maar goedkoper. Kies dus wat je applicatie echt nodig heeft.
+
+## Quiz
+> [!vraag] Wat is het verschil tussen IaaS, PaaS en SaaS?
+> Bij IaaS huur je virtuele servers en beheer je zelf het besturingssysteem. Bij PaaS beheert de provider dat ook en bouw je alleen je applicatie. Bij SaaS gebruik je een kant en klare applicatie, zoals Gmail.
+
+> [!vraag] Wat is een hybrid cloud?
+> Een mix van public en private cloud. Gevoelige gegevens blijven privé, en bij drukte schaal je op in de public cloud.
+
+> [!vraag] Wat betekent "pay as you go"?
+> Je betaalt alleen voor wat je gebruikt, in plaats van alle hardware vooraf te kopen.
 
 ---
 vak: Data
@@ -454,6 +518,16 @@ En voor kleuren:
 - **Byte**: Op moderne systemen 8 bits, ook wel een octet genoemd.
 - **Hex kleur**: Een kleur is een mix van rood, groen en blauw. Met één byte per kleur krijg je ruim 16 miljoen combinaties.
 
+## Quiz
+> [!vraag] Hoeveel standen kun je aangeven met één byte?
+> 256, van 0 tot en met 255. Een byte is 8 bits, en 2⁸ = 256.
+
+> [!vraag] Wat is binair `1010` in decimaal?
+> 10: 8 + 0 + 2 + 0.
+
+> [!vraag] Waarom is hexadecimaal handig?
+> Elk hex cijfer staat voor precies 4 bits. Zo schrijf je een byte als twee tekens, bijvoorbeeld `FF` voor 255.
+
 ---
 vak: Data
 datum: 2026-12-17
@@ -572,6 +646,16 @@ Het code point `U+1F525` is binair 17 bits lang: `1 1111 0101 0010 0101`.
 - **♞**: `U+265E`, het zwarte paard uit schaken. De computer leest `0010 0110 0101 1110` en laat een paard zien.
 
 > [!tip] Tekens die niet op je toetsenbord staan, zoals emoji, voeg je in met `Windows toets + .` op Windows of `Ctrl + Cmd + spatie` op een Mac.
+
+## Quiz
+> [!vraag] Wat is het verschil tussen representatie en encoding?
+> Representatie is het idee dat data als bits en getallen in het geheugen staat. Encoding is de afspraak welk getal bij welk teken hoort.
+
+> [!vraag] Hoeveel bytes kost een ASCII teken in UTF-8?
+> Eén byte. UTF-8 gebruikt 1 tot 4 bytes, en de ASCII tekens passen in de eerste.
+
+> [!vraag] Hoe misbruiken aanvallers encoding voor nep webadressen?
+> Ze gebruiken letters uit andere alfabetten die er hetzelfde uitzien, een homoglyph. Het adres lijkt echt, maar het is een andere website.
 
 ---
 vak: Python
@@ -773,6 +857,16 @@ while guess != secret:
 
 > [!let op] Een gok buiten het bereik telt ook als poging. En typ je iets dat geen getal is, zoals `abc`, dan stopt het programma met een `ValueError`, omdat `int()` daar geen getal van kan maken.
 
+## Quiz
+> [!vraag] Waarom moet je `input()` omzetten met `int()`?
+> `input()` geeft altijd tekst terug. Om te kunnen vergelijken met een getal moet je er eerst een getal van maken.
+
+> [!vraag] Wanneer voert Python het `else` blok uit?
+> Als alle conditions erboven onwaar zijn.
+
+> [!vraag] Wanneer stopt de while loop in het raadspel?
+> Als `guess != secret` onwaar wordt, dus als de gok gelijk is aan het geheime getal.
+
 ---
 vak: Netwerken
 datum: 2026-12-20
@@ -902,6 +996,16 @@ Er zijn 6 packets verstuurd en alle 6 kwamen terug, gemiddeld na 4,16 millisecon
 - `time`: Hoe lang een packet heen en terug deed.
 
 > [!security] Krijg je geen antwoord, dan staat het apparaat niet per se uit. Veel firewalls blokkeren ICMP juist, zodat een aanvaller niet zomaar kan zien welke apparaten er zijn.
+
+## Quiz
+> [!vraag] Wat is het verschil tussen een IP adres en een MAC adres?
+> Een IP adres kan veranderen en hangt af van het netwerk, net als een naam. Een MAC adres zit vast in de netwerkadapter, een soort vingerafdruk.
+
+> [!vraag] Waarom kwam IPv6 er?
+> IPv4 heeft ongeveer 4,3 miljard adressen, en dat is te weinig voor alle apparaten op het internet. IPv6 heeft er veel meer.
+
+> [!vraag] Welk protocol gebruikt `ping`, en wat test je ermee?
+> ICMP. Je test of een apparaat bereikbaar is en hoe lang het antwoord erover doet.
 
 ---
 vak: JavaScript
@@ -1238,6 +1342,16 @@ Elke keer dat je het programma start, kiest het een nieuw geheim getal.
 > [!let op]
 > Een gok buiten het bereik telt ook als poging. En typ je iets dat geen getal is, zoals "hallo", dan wordt `guess` `NaN`. Het programma zegt dan "goed geraden", maar omdat `NaN !== secret` waar is, ==gaat de loop gewoon door==.
 
+## Quiz
+> [!vraag] Wat is het verschil tussen `let` en `const`?
+> Een `let` variable mag je later een nieuwe waarde geven. Een `const` krijgt één keer een waarde en die blijft hetzelfde.
+
+> [!vraag] Wat is het verschil tussen `!=` en `!==`?
+> `!==` vergelijkt ook het type, dus `"5" !== 5` is waar. `!=` zet de types eerst om, daarom gebruik je in JavaScript liever `!==`.
+
+> [!vraag] Waarom staat `rl.close()` in een `finally` blok?
+> Het `finally` blok draait altijd, ook als er een fout is. Zo wordt de verbinding altijd netjes gesloten en blijft het programma niet hangen.
+
 ---
 vak: Databases
 datum: 2026-12-22
@@ -1347,6 +1461,16 @@ SELECT * FROM Orders WHERE drink = 'Koffie' ORDER BY price DESC;
 
 > [!let op]
 > De volgorde van de onderdelen ligt vast: eerst `SELECT`, dan `FROM`, dan `WHERE` en als laatste `ORDER BY`. Zet je ze anders neer, dan geeft de database een foutmelding.
+
+## Quiz
+> [!vraag] Wat is een rij in een tabel?
+> Eén compleet record, zoals één bestelling met al zijn kolommen.
+
+> [!vraag] Wat doet `SELECT * FROM orders;`?
+> Alle kolommen en alle rijen uit de tabel `orders` laten zien.
+
+> [!vraag] In welke volgorde zet je `WHERE` en `ORDER BY`?
+> Eerst `WHERE` om te filteren, daarna `ORDER BY` om te sorteren. Andersom geeft een fout.
 
 ---
 vak: Netwerken
@@ -1497,6 +1621,16 @@ Bekende protocols op deze layer:
 > [!notitie]
 > Het programma zelf, zoals je browser, hoort niet bij layer 7. Layer 7 zijn ==de protocols== die het programma gebruikt, zoals HTTP.
 
+## Quiz
+> [!vraag] Wat is encapsulation?
+> Elke layer voegt bij het versturen zijn eigen informatie toe aan de data, zoals een envelop om een brief. De ontvanger haalt die er laag voor laag weer af.
+
+> [!vraag] Wanneer kies je UDP in plaats van TCP?
+> Als snelheid belangrijker is dan dat alles aankomt, zoals bij videobellen, streaming of games.
+
+> [!vraag] Op welke layer zit encryption, en op welke zit routing?
+> Encryption zit op layer 6 (Presentation). Routing zit op layer 3 (Network).
+
 ---
 vak: Netwerken
 datum: 2026-12-23
@@ -1535,6 +1669,16 @@ Een packet volgens het Internet Protocol (IP) heeft een aantal **headers**: extr
 
 > [!security]
 > Een checksum vangt per ongeluk beschadigde data op, maar beschermt niet tegen iemand die het packet expres aanpast. Die persoon kan de checksum gewoon opnieuw uitrekenen.
+
+## Quiz
+> [!vraag] Wat is het verschil tussen een packet en een frame?
+> Een packet hoort bij layer 3 en bevat IP adressen. Een frame hoort bij layer 2 en pakt het packet in, met MAC adressen erbij.
+
+> [!vraag] Wat gebeurt er met een packet als de TTL op 0 komt?
+> Het wordt weggegooid. Elke router verlaagt de TTL met 1, zo gaat een packet niet eeuwig rond.
+
+> [!vraag] Beschermt een checksum tegen een aanvaller die het packet aanpast?
+> Nee. Een checksum vangt alleen per ongeluk beschadigde data op. Een aanvaller rekent de checksum gewoon opnieuw uit.
 
 ---
 vak: Cyber Security
@@ -1616,6 +1760,16 @@ Los lijkt elk stukje onschuldig. Samen krijg je dit:
 
 Daarmee schrijf je een phishing mail die precies klopt. ==Er is niks gestolen en niks gehackt==: alles lag gewoon open.
 
+## Quiz
+> [!vraag] Wat betekent "open source" in OSINT?
+> Dat de informatie openbaar is en iedereen erbij kan. Het heeft niks met software te maken.
+
+> [!vraag] Waarom is robots.txt geen beveiliging?
+> Het is alleen een verzoek aan zoekmachines. Iedereen kan het bestand lezen en de paden erin gewoon openen.
+
+> [!vraag] Wat kan de metadata van een PDF verraden?
+> Bijvoorbeeld het programma waarmee het gemaakt is, de datum en de username van de maker. Die lees je uit met `exiftool`.
+
 ---
 vak: Web
 datum: 2026-12-10
@@ -1658,6 +1812,16 @@ Een complete, kleine pagina.
 </body>
 </html>
 ```
+
+## Quiz
+> [!vraag] Wat is het verschil tussen een tag en een element?
+> Een tag is de code tussen punthaken, zoals `<p>`. Een element is de openingstag, de inhoud en de sluittag samen.
+
+> [!vraag] Wat is een leeg element? Noem een voorbeeld.
+> Een element zonder inhoud en zonder sluittag, zoals `<img>`, `<br>` of `<input>`.
+
+> [!vraag] Wat is de DOM?
+> De boom van elementen die de browser van je HTML maakt.
 
 ---
 vak: Besturingssystemen
@@ -1761,6 +1925,16 @@ Kwaadaardige programma's (malware) kunnen alle drie de delen van de CIA driehoek
 - **Ransomware**: Versleutelt al je bestanden, zodat ze onleesbaar worden. De aanvaller vraagt losgeld (*ransom*) voor de sleutel om ze terug te krijgen. Dat raakt de beschikbaarheid.
 
 > [!security] De beste bescherming tegen ransomware is een goede backup die niet aan je computer vastzit. Dan kun je je bestanden terugzetten zonder te betalen.
+
+## Quiz
+> [!vraag] Waar staan de drie letters van de CIA driehoek voor?
+> Confidentiality (alleen de juiste mensen zien het), Integrity (niemand verandert het ongemerkt) en Availability (het werkt als je het nodig hebt).
+
+> [!vraag] Noem de drie soorten authenticatie.
+> Iets wat je weet (wachtwoord), iets wat je bent (vingerafdruk) en iets wat je hebt (je telefoon).
+
+> [!vraag] Wat doet ransomware?
+> Het versleutelt al je bestanden en de aanvaller vraagt losgeld om ze terug te krijgen.
 
 ---
 vak: Besturingssystemen
@@ -1918,6 +2092,16 @@ Met deze gegevens zie je hoe een computer met het netwerk verbonden is. In Linux
 - `uname -a`: In Windows zie je dit met `systeminfo`.
 - `ip a`: In Windows is dit `ipconfig`.
 
+## Quiz
+> [!vraag] Met welk commando zie je wat er in een map staat?
+> `dir`. Met `dir /s` zoek je ook in alle mappen eronder.
+
+> [!vraag] Wat laat `ipconfig` zien?
+> Hoe de computer in het netwerk zit, zoals het IPv4 adres en de default gateway (de router).
+
+> [!vraag] Waarom is de OS Version uit `systeminfo` interessant voor security?
+> Met het versienummer kun je opzoeken of er bekende lekken in die versie van Windows zitten.
+
 ---
 vak: Besturingssystemen
 datum: 2026-12-13
@@ -2028,6 +2212,16 @@ Bij **Geavanceerde instellingen** (snel te openen met Windows toets + R en `wf.m
 2. Per regel de naam, groep, het profiel, of hij aan staat en of hij verkeer toestaat of blokkeert.
 3. Knoppen om nieuwe regels te maken of de lijst te filteren.
 
+## Quiz
+> [!vraag] Wat is het verschil tussen een standaard account en een administrator?
+> Met een standaard account gebruik je programma's en pas je je eigen instellingen aan. Een administrator heeft volledige controle, zoals software installeren en systeeminstellingen aanpassen.
+
+> [!vraag] Waar vind je welke processen draaien en hoeveel ze gebruiken?
+> In Taakbeheer, onder Processen.
+
+> [!vraag] Welk firewall profiel kies je voor wifi in een café?
+> Openbaar. Dat is voor netwerken die je niet vertrouwt, en daar zijn de regels het strengst.
+
 ---
 vak: Besturingssystemen
 datum: 2026-12-12
@@ -2132,6 +2326,16 @@ Verwijderen gaat andersom: verwijder het bestand uit `/etc/apt/sources.list.d/` 
 - **PPA**: Personal Package Archive: een repository van een persoon of klein team, toe te voegen met `add-apt-repository`.
 
 > [!let op] In oudere uitleg zie je `apt-key add`. Dat werkt nog maar is verouderd, omdat een sleutel dan voor alle repositories geldt. Met `signed-by` hoort een sleutel bij één repository.
+
+## Quiz
+> [!vraag] Waarvoor gebruik je cron?
+> Om taken automatisch op vaste momenten te laten draaien, bijvoorbeeld elke nacht een backup.
+
+> [!vraag] Wat is een repository?
+> Een online verzameling software waar `apt` packages uit haalt.
+
+> [!vraag] Waarom voeg je een GPG sleutel toe bij een nieuwe repository?
+> Met die digitale handtekening controleert `apt` dat de software echt van de ontwikkelaar komt en niet is aangepast.
 
 ---
 vak: Besturingssystemen
@@ -2348,6 +2552,16 @@ Dit blijft herhalen tot ik stop!
 - `bg`: Een gepauzeerde taak verder laten draaien op de achtergrond (*background*).
 - `Ctrl + C`: Het proces op de voorgrond helemaal stoppen.
 
+## Quiz
+> [!vraag] Wat is het verschil tussen SIGTERM en SIGKILL?
+> SIGTERM vraagt een proces te stoppen en eerst netjes op te ruimen. SIGKILL stopt het meteen, zonder opruimen, met `kill -9`.
+
+> [!vraag] Waarvoor gebruik je `scp`?
+> Om bestanden veilig te kopiëren tussen twee computers, via SSH.
+
+> [!vraag] Welk proces start als eerste en beheert de rest?
+> systemd.
+
 ---
 vak: Besturingssystemen 
 datum: 2026-12-12
@@ -2471,6 +2685,16 @@ Alles in Linux begint bij één map: `/`, de root. Alle andere mappen hangen daa
 - `/var`: Bestanden die steeds veranderen, zoals logbestanden in `/var/log`.
 
 In cybersecurity zijn vooral `/etc` (instellingen en gebruikers), `/var/log` (wat er is gebeurd) en `/tmp` (waar aanvallers vaak hun bestanden neerzetten) interessant.
+
+## Quiz
+> [!vraag] Wat heb je nodig om met SSH in te loggen?
+> Het IP adres van de computer en een gebruiker met wachtwoord die op die computer bestaat.
+
+> [!vraag] Hoe zie je welke opties een commando heeft?
+> Met `--help` achter het commando, of uitgebreider met `man` gevolgd door het commando.
+
+> [!vraag] Hoe zoek je naar een woord in een `man` pagina, en hoe sluit je hem?
+> Zoeken doe je met `/woord`, sluiten met `q`.
 
 ---
 vak: Besturingssystemen 
@@ -2612,3 +2836,13 @@ ID_LIKE=debian
 - `/etc`: De map met instellingen van het systeem.
 - `cat`: Laat de inhoud van een bestand zien.
 - `os-release`: Bestand met de naam en versie van de distributie.
+
+## Quiz
+> [!vraag] Wat is het verschil tussen een CLI en een GUI?
+> Bij een CLI bedien je de computer door tekst te typen. Bij een GUI gebruik je vensters, knoppen en de muis.
+
+> [!vraag] Wat is een shell?
+> Het programma dat je commando's leest en uitvoert, meestal Bash.
+
+> [!vraag] Welk commando laat zien in welke map je bent?
+> `pwd`, print working directory.

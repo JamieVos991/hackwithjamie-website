@@ -303,6 +303,29 @@ kbd {
 .terms dd { margin: 0; color: var(--color-ink-2); }
 @media (max-width: 40rem) { .terms > div { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); } }
 
+/* Quizvragen: > [!vraag] De vraag, met het antwoord eronder. Klik op de vraag en het antwoord klapt open. */
+.vraag { border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-card); background: var(--color-paper); }
+.panels > section > .vraag + .vraag { margin-top: var(--space-xs); }
+.vraag summary {
+  display: flex; align-items: baseline; gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  color: var(--color-ink); font-weight: 500;
+  cursor: pointer; list-style: none;
+}
+.vraag summary::-webkit-details-marker { display: none; }
+.vraag summary::before {
+  content: ""; flex: none; width: 0.45em; height: 0.45em;
+  border-right: 2px solid var(--color-accent); border-bottom: 2px solid var(--color-accent);
+  transform: translateY(-0.15em) rotate(-45deg); transition: transform 150ms ease;
+}
+.vraag[open] summary::before { transform: translateY(-0.25em) rotate(45deg); }
+.vraag summary:hover { color: var(--color-accent); }
+.vraag summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: var(--radius-card); }
+.vraag-antwoord { padding: 0 var(--space-md) var(--space-sm) calc(var(--space-md) + 0.45em + var(--space-sm)); }
+.vraag-antwoord > * + * { margin-top: var(--space-xs); }
+@media (prefers-reduced-motion: reduce) { .vraag summary::before { transition: none; } }
+
+
 .panels {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
