@@ -645,6 +645,11 @@
       li.classList.toggle('is-open', open);
       li.querySelector('.fold').setAttribute('aria-expanded', String(open));
     };
+    // Klapt iemand een antwoord zelf open of dicht, dan laat zoeken het verder met rust
+    entries.addEventListener('click', (ev) => {
+      const d = ev.target.closest('details.vraag > summary') && ev.target.closest('details.vraag');
+      if (d) delete d.dataset.zoek;
+    });
     nav.addEventListener('click', (ev) => {
       const btn = ev.target.closest('.fold');
       if (btn) fold(btn.parentElement, !btn.parentElement.classList.contains('is-open'));
@@ -738,6 +743,12 @@
       noResultsTerm.textContent = '“' + q.value.trim() + '”';
       setSummary(shown, term);
       entries.querySelectorAll('.feed').forEach((f) => f.classList.toggle('is-searching', !!term));
+      // Quizantwoorden met het zoekwoord erin klappen open. Wat zoeken heeft opengeklapt, gaat weer dicht als het woord verandert.
+      entries.querySelectorAll('details.vraag').forEach((d) => {
+        const hit = !!term && d.querySelector('.vraag-antwoord').textContent.toLowerCase().includes(term);
+        if (hit && !d.open) { d.open = true; d.dataset.zoek = ''; }
+        else if (!hit && 'zoek' in d.dataset) { d.open = false; delete d.dataset.zoek; }
+      });
       mark(term);
     });
     document.getElementById('clear-search').addEventListener('click', () => {
