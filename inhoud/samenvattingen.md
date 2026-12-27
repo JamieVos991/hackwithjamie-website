@@ -1635,7 +1635,7 @@ Bekende protocols op deze layer:
 vak: Netwerken
 datum: 2026-12-23
 titel: Packets & Frames
-labels: Netwerken, Packet, Frame, Encapsulation, Header, Payload, TTL, Checksum, TCP, TCP/IP, Three-way handshake, SYN, ACK, FIN, RST, Sequence number, Segment
+labels: Netwerken, Packet, Frame, Encapsulation, Header, Payload, TTL, Checksum
 
 ## In het kort
 Packets en frames zijn kleine stukjes data die samen een groter bericht vormen. Een packet hoort bij layer 3 en bevat IP adressen. Een frame hoort bij layer 2 en pakt het packet in, met MAC adressen erbij.
@@ -1670,6 +1670,25 @@ Een packet volgens het Internet Protocol (IP) heeft een aantal **headers**: extr
 > [!security]
 > Een checksum vangt per ongeluk beschadigde data op, maar beschermt niet tegen iemand die het packet expres aanpast. Die persoon kan de checksum gewoon opnieuw uitrekenen.
 
+## Quiz
+> [!vraag] Wat is het verschil tussen een packet en een frame?
+> Een packet hoort bij layer 3 en bevat IP adressen. Een frame hoort bij layer 2 en pakt het packet in, met MAC adressen erbij.
+
+> [!vraag] Wat gebeurt er met een packet als de TTL op 0 komt?
+> Het wordt weggegooid. Elke router verlaagt de TTL met 1, zo gaat een packet niet eeuwig rond.
+
+> [!vraag] Beschermt een checksum tegen een aanvaller die het packet aanpast?
+> Nee. Een checksum vangt alleen per ongeluk beschadigde data op. Een aanvaller rekent de checksum gewoon opnieuw uit.
+
+---
+vak: Netwerken
+datum: 2026-12-27
+titel: TCP
+labels: Netwerken, TCP, TCP/IP, Protocol, Three-way handshake, SYN, ACK, FIN, RST, Sequence number, Segment, Poort, Checksum, SYN flood
+
+## In het kort
+TCP maakt eerst een verbinding met de Three-way handshake en verstuurt daarna pas data. Alles komt compleet en in de goede volgorde aan, maar daardoor is TCP langzamer dan UDP.
+
 ## TCP/IP
 **TCP** (Transmission Control Protocol) is een protocol dat zorgt dat data compleet en in de goede volgorde aankomt. Het hoort bij het **TCP/IP model**, dat lijkt op een kortere versie van het OSI model. Het heeft vier layers in plaats van zeven:
 ```
@@ -1683,7 +1702,7 @@ Ook hier voegt elke layer bij het versturen informatie toe: **encapsulation**. D
 
 TCP is **connection-based**: de client en de server maken ==eerst een verbinding== en versturen daarna pas data. Dat gaat met de **Three-way handshake**.
 
-### Voordelen en nadelen
+## Voordelen en nadelen
 **Voordelen**
 - De data komt compleet en zonder fouten aan.
 - De apparaten stemmen op elkaar af, zodat data in de goede volgorde staat en niemand overspoeld wordt.
@@ -1694,7 +1713,7 @@ TCP is **connection-based**: de client en de server maken ==eerst een verbinding
 - Een trage verbinding kan een bottleneck zijn, omdat het andere apparaat de verbinding al die tijd openhoudt.
 - TCP is langzamer dan UDP, omdat de apparaten meer werk moeten doen.
 
-### TCP headers
+## Headers
 Een stukje data van TCP heet een **segment**. Dit zijn de belangrijkste headers:
 - **Source Port**: De poort van de verzender. Het apparaat kiest zelf een willekeurige poort die nog vrij is.
 - **Destination Port**: De poort waarop de service bij de ontvanger draait, zoals 80 voor een webserver. Deze is dus niet willekeurig.
@@ -1740,7 +1759,7 @@ Het ACK nummer is steeds ==het ontvangen nummer + 1==, want dat is wat het appar
 > [!security]
 > Bij een **SYN flood** stuurt een aanvaller heel veel SYN berichten, maar nooit de laatste ACK. De server houdt al die halve verbindingen open, tot er geen plek meer is voor echte bezoekers.
 
-### De verbinding sluiten
+## De verbinding sluiten
 Een open verbinding kost geheugen, dus je sluit een TCP verbinding het liefst zodra alle data binnen is. Stel dat Alice klaar is met Bob:
 1. Alice stuurt een **FIN**: ik ben klaar.
 2. Bob stuurt een **ACK**: dat heb ik ontvangen.
@@ -1750,14 +1769,79 @@ Een open verbinding kost geheugen, dus je sluit een TCP verbinding het liefst zo
 Bob mag stap 2 en 3 ook samen in één bericht sturen.
 
 ## Quiz
-> [!vraag] Wat is het verschil tussen een packet en een frame?
-> Een packet hoort bij layer 3 en bevat IP adressen. Een frame hoort bij layer 2 en pakt het packet in, met MAC adressen erbij.
-
-> [!vraag] Wat gebeurt er met een packet als de TTL op 0 komt?
-> Het wordt weggegooid. Elke router verlaagt de TTL met 1, zo gaat een packet niet eeuwig rond.
-
 > [!vraag] Welke drie berichten horen bij de Three-way handshake?
 > SYN van de client, SYN/ACK van de server en ACK van de client. Daarna kan er data verstuurd worden.
+
+> [!vraag] Waarvoor dient het Sequence Number?
+> Het is het volgnummer van de data. Hiermee zet de ontvanger alles in de goede volgorde en merkt die of er iets mist.
+
+> [!vraag] Wat is het verschil tussen FIN en RST?
+> FIN sluit de verbinding netjes af als alle data binnen is. RST breekt de verbinding meteen af, omdat er iets mis is.
+
+---
+vak: Netwerken
+datum: 2026-12-27
+titel: UDP
+labels: Netwerken, UDP, Protocol, Datagram, Stateless, Poort, Checksum, IP spoofing
+
+## In het kort
+UDP verstuurt data meteen, zonder eerst een verbinding te maken. Dat is snel, maar niemand controleert of alles aankomt.
+
+## Wat is UDP?
+**UDP** (User Datagram Protocol) is net als TCP een protocol om data tussen apparaten te versturen. Het grote verschil: UDP is **stateless**. Er is geen Three-way handshake, er worden geen volgnummers afgesproken en er blijft geen verbinding open. De data wordt ==gewoon meteen verstuurd==.
+
+UDP gebruik je als het niet erg is dat er af en toe een stukje mist, zoals bij een livestream of een gesprek via internet.
+
+## Voordelen en nadelen
+**Voordelen**
+- UDP is veel sneller dan TCP.
+- Het programma bepaalt zelf hoe snel de data verstuurd wordt. Dat geeft ontwikkelaars veel vrijheid.
+- Er blijft geen verbinding open staan die geheugen kost.
+
+**Nadelen**
+- UDP controleert niet of de data aankomt. Wat onderweg kwijtraakt, wordt niet opnieuw verstuurd.
+- De data kan in de verkeerde volgorde aankomen. Het programma moet dat zelf oplossen.
+- Bij een slechte verbinding merkt de gebruiker dat meteen, bijvoorbeeld door haperend beeld of geluid.
+
+## Headers
+Een stukje data van UDP heet een **datagram**. Het is veel simpeler dan een segment van TCP en heeft maar vier headers:
+- **Source Port**: De poort van de verzender, meestal een willekeurige poort die nog vrij is.
+- **Destination Port**: De poort waarop de service bij de ontvanger draait, zoals 53 voor DNS.
+- **Length**: Hoe groot het datagram is, met de header erbij.
+- **Checksum**: Een controlegetal waarmee de ontvanger beschadigde data herkent.
+
+Daarna komt de **data** zelf. De TTL, het Source Address en het Destination Address staan net als bij TCP in de IP header eromheen (zie Packets & Frames).
+
+> [!notitie]
+> UDP heeft dus wel een checksum. Klopt die niet, dan wordt het datagram weggegooid, maar de verzender krijgt daar niks over te horen.
+
+## Een gesprek via UDP
+Alice vraagt iets aan Bob. Ze begint meteen, zonder eerst een verbinding te maken:
+```
+Alice                                 Bob
+  |  vraag                              |
+  | ----------------------------------> |
+  |  antwoord, deel 1                   |
+  | <---------------------------------- |
+  |  antwoord, deel 2                   |
+  | <---------------------------------- |
+  |  antwoord, deel 3                   |
+  | <---------------------------------- |
+```
+Niemand stuurt een ACK. Raakt deel 2 kwijt, dan weet Bob dat niet en gaat Bob gewoon door.
+
+> [!security]
+> Omdat er geen handshake is, kan een aanvaller makkelijk een vals Source Address invullen. De antwoorden gaan dan naar iemand anders. Dat heet **IP spoofing** en wordt misbruikt om een slachtoffer met verkeer te overspoelen.
+
+## Quiz
+> [!vraag] Waarom is UDP sneller dan TCP?
+> Er is geen handshake, er worden geen ACK berichten gestuurd en verloren data wordt niet opnieuw verstuurd.
+
+> [!vraag] Welke vier headers heeft een UDP datagram?
+> Source Port, Destination Port, Length en Checksum.
+
+> [!vraag] Wat gebeurt er als een datagram onderweg kwijtraakt?
+> Niks. De verzender weet het niet en gaat gewoon door. Het programma moet zelf met het gat omgaan.
 
 ---
 vak: Cyber Security
