@@ -2217,7 +2217,7 @@ Eén aanval kan meer dan één onderdeel raken. Ransomware versleutelt je bestan
 vak: Cyber Security
 datum: 2026-12-27
 titel: Cryptography Concepts
-labels: Cyber Security, Cryptography, Encryption, Decryption, Plaintext, Ciphertext, Key, Algorithm, Symmetric, Asymmetric, Caesar cipher, AES, Key distribution problem, Public key, Private key, CIA Triad
+labels: Cyber Security, Cryptography, Encryption, Decryption, Plaintext, Ciphertext, Key, Algorithm, Symmetric, Asymmetric, Caesar cipher, AES, Key distribution problem, Public key, Private key, Digital signature, HTTPS, Certificate, Certificate Authority, CIA Triad
 
 ## In het kort
 Cryptography maakt data onleesbaar voor iedereen die er niet bij mag. Dat gaat met wiskundige regels en geheime keys. Je kunt er ook mee controleren of data onderweg veranderd is.
@@ -2300,16 +2300,66 @@ Hoe krijgt Bob de key? Stuurt Alice die gewoon over het internet, dan kan iemand
 Dit heet het **key distribution problem**. Het is het grootste zwakke punt van symmetric encryption, en asymmetric encryption lost het op.
 
 ## Asymmetric encryption
-Bij **asymmetric encryption** heb je twee keys die bij elkaar horen: een **public key** die iedereen mag hebben, en een **private key** die je geheim houdt. Je kunt het zien als een brievenbus: iedereen kan er iets in stoppen, maar alleen de eigenaar kan hem openen. Dit is wel langzamer.
+Bij **asymmetric encryption** heb je ==twee keys die bij elkaar horen==:
+- **Public key**: Mag iedereen hebben en gebruiken.
+- **Private key**: Houdt de eigenaar geheim.
 
-Je browser gebruikt ze bij HTTPS allebei. Met asymmetric cryptography controleert de browser of de website echt is en spreken ze samen een geheime key af. Daarna versleutelt symmetric encryption al het verkeer, omdat dat veel sneller is.
+Wat je met iemands public key versleutelt, is alleen met de private key van die persoon weer te lezen. De twee keys hangen wiskundig samen, maar de private key uitrekenen op basis van de public key kost een gewone computer veel te veel tijd.
+
+> [!notitie]
+> Met een private key kun je ook een **digital signature** zetten, een digitale handtekening. Iedereen met de public key kan dan controleren dat het bericht echt van jou komt en niet veranderd is.
+
+### De brievenbus
+Je kunt het vergelijken met een brievenbus op straat. De gleuf is de **public key**: iedereen kan er een brief in doen. Het deurtje is de **private key**: alleen de eigenaar kan de brieven eruit halen.
+
+Zo stuurt Alice een geheim bericht naar Bob:
+1. Bob maakt een public key en een private key. De public key deelt hij met iedereen, bijvoorbeeld op zijn website.
+2. Alice pakt de public key van Bob.
+3. Ze versleutelt haar bericht met die public key en stuurt het op.
+4. Bob maakt het weer leesbaar met zijn private key.
+
+Dit lost het key distribution problem op: er hoeft ==nooit een geheime key over het internet==. Alleen de public key wordt gedeeld, en die is niet geheim.
+
+### Symmetric en asymmetric naast elkaar
+```
+              Symmetric          Asymmetric
+Keys          1 key              public en private key
+Key delen     moet geheim        public key is openbaar
+Snelheid      heel snel          langzamer
+Gebruik       veel data          keys afspreken, signatures
+Vergelijking  kistje met slot    brievenbus
+```
+
+## HTTPS: allebei tegelijk
+Bij HTTPS werken de twee soorten samen. Dat heet een **hybrid** aanpak, en VPNs en versleutelde chatapps doen het ook zo:
+1. Je browser maakt verbinding met de website.
+2. De website stuurt een **certificate** met de public key erin.
+3. De browser controleert het certificate.
+4. Met asymmetric cryptography spreken ze samen een geheime key af, zonder dat iemand die kan meelezen.
+5. Vanaf dan versleutelt snelle symmetric encryption al het verkeer met die key.
+
+### Certificates
+Hoe weet je dat een public key echt van die website is, en niet van een aanvaller? Daarvoor is er een **certificate**: een digitaal document waarin staat welke public key bij welke website hoort. Een **Certificate Authority (CA)**, een organisatie die je browser vertrouwt, zet er een digitale handtekening onder.
+
+Je browser controleert drie dingen:
+- **Handtekening**: Is het certificate ondertekend door een CA die de browser vertrouwt?
+- **Naam**: Hoort het certificate bij het adres dat je bezoekt?
+- **Geldigheid**: Is het certificate niet verlopen of ingetrokken?
+
+Klopt er iets niet, dan krijg je een waarschuwing.
+
+> [!tip]
+> Bekijk zelf eens een certificate: klik op het icoon links in de adresbalk, vaak een slotje, en zoek naar de beveiliging van de verbinding. Je ziet dan voor welke website het is, welke CA het heeft uitgegeven en hoe lang het geldig is.
+
+> [!security]
+> HTTPS betekent dat je verbinding veilig is, ==niet dat de website eerlijk is==. Een phishing website kan ook gewoon een geldig certificate hebben. Controleer dus altijd het adres.
 
 ## Quiz
 > [!vraag] Wat wordt `HALLO` met de Caesar cipher en key 3?
 > `KDOOR`. Elke letter schuift 3 plekken op in het alfabet.
 
-> [!vraag] Wat moet geheim blijven: het algorithm of de key?
-> De key. Het algorithm mag iedereen kennen, zolang de key maar geheim is.
+> [!vraag] Alice wil Bob iets geheims sturen met asymmetric encryption. Welke key gebruikt ze?
+> De public key van Bob. Alleen Bob kan het bericht daarna lezen, met zijn private key.
 
 > [!vraag] Wat is het verschil tussen symmetric en asymmetric encryption?
 > Symmetric gebruikt één key om te versleutelen en weer leesbaar te maken. Asymmetric gebruikt er twee: een public key en een private key.
