@@ -1920,6 +1920,129 @@ Er zijn meerdere soorten firewalls. Dit zijn de twee belangrijkste:
 > Een stateful firewall kijkt naar de hele verbinding. Een stateless firewall bekijkt elk packet apart met een vaste lijst regels.
 
 ---
+vak: Netwerken
+datum: 2026-12-27
+titel: VPN Basics
+labels: Netwerken, VPN, Tunnel, Encryption, Privacy, Anonimiteit, ISP, Sniffing, PPP, PPTP, IPsec, OpenVPN, WireGuard
+
+## In het kort
+Een VPN maakt een beveiligde tunnel over het internet. Apparaten in verschillende netwerken kunnen daardoor met elkaar praten alsof ze in hetzelfde privé netwerk zitten.
+
+## Wat is een VPN?
+**VPN** staat voor Virtual Private Network. Normaal kunnen alleen apparaten binnen hetzelfde netwerk direct bij elkaar. Een VPN legt over het internet een eigen, versleutelde verbinding aan: de **tunnel**. Alle apparaten in die tunnel vormen samen ==een nieuw privé netwerk==.
+
+Een voorbeeld met twee kantoren:
+```
+Netwerk 1 (kantoor 1)           Netwerk 2 (kantoor 2)
+    laptop A  <==== VPN tunnel ====>  laptop B
+              Netwerk 3 (de VPN)
+```
+Laptop A hoort nog steeds bij kantoor 1 en laptop B bij kantoor 2. Samen vormen ze ook netwerk 3, en daar kunnen alleen apparaten bij die met de VPN verbonden zijn.
+
+## Voordelen
+- **Netwerken verbinden**: Een bedrijf met meerdere kantoren kan overal bij dezelfde servers, ook als die in een andere stad staan.
+- **Privacy**: Het verkeer in de tunnel is versleuteld. Wie meeluistert op het netwerk (**sniffing**), kan het niet lezen. Dat is handig op openbare wifi.
+- **Anonimiteit**: Je internetprovider (ISP) ziet niet meer welke websites je bezoekt, en die websites zien het IP adres van de VPN. Journalisten en activisten gebruiken dit in landen zonder vrije meningsuiting.
+
+> [!let op]
+> Een VPN maakt je niet onzichtbaar. De VPN provider kan zien wat je internetprovider eerst zag. Houdt die provider alles bij, dan schiet je er voor je privacy weinig mee op.
+
+## VPN bij TryHackMe
+TryHackMe gebruikt een VPN om je te verbinden met machines die expres kwetsbaar zijn:
+- Jij kunt er veilig bij, zonder dat die machines open op het internet staan.
+- Je internetprovider denkt niet dat je iemand op het internet aanvalt.
+- Aanvallers van buiten kunnen niet bij de kwetsbare machines.
+
+## VPN technieken
+- **PPP (Point-to-Point Protocol)**: Regelt het inloggen en kan data versleutelen. PPP kan zelf het netwerk niet uit en heeft daar een ander protocol voor nodig, zoals PPTP.
+- **PPTP (Point-to-Point Tunneling Protocol)**: Zorgt dat de data van PPP het netwerk uit kan. Makkelijk in te stellen en werkt op veel apparaten, maar de encryption is zwak.
+- **IPsec (Internet Protocol Security)**: Versleutelt de IP packets zelf. Lastiger in te stellen, maar met sterke encryption en ondersteuning op veel apparaten.
+
+Tegenwoordig kom je ook vaak deze twee tegen:
+- **OpenVPN**: Open source en al jaren veel gebruikt. Inloggen gaat vaak met een certificaat en een private key, die samen in een `.ovpn` bestand kunnen staan.
+- **WireGuard**: Nieuwer, snel en simpel in te stellen, met moderne encryption.
+
+> [!security]
+> Gebruik PPTP niet meer. De beveiliging is al jaren gekraakt, dus een aanvaller kan het verkeer alsnog lezen. Kies voor IPsec, OpenVPN of WireGuard.
+
+## Quiz
+> [!vraag] Wat is een VPN tunnel?
+> Een versleutelde verbinding over het internet. Apparaten in de tunnel vormen samen een eigen privé netwerk.
+
+> [!vraag] Waarom maakt een VPN je niet helemaal anoniem?
+> De VPN provider kan je verkeer zien. Houdt die provider alles bij, dan ben je nog steeds te volgen.
+
+> [!vraag] Wat is het verschil tussen PPTP en IPsec?
+> PPTP is makkelijk in te stellen, maar zwak beveiligd. IPsec is lastiger in te stellen, maar heeft sterke encryption.
+
+---
+vak: Netwerken
+datum: 2026-12-27
+titel: Routers & Switches
+labels: Netwerken, Router, Routing, Switch, Layer 2, Layer 3, VLAN, LAN, MAC adres, IP adres, Frame, Packet, Ethernet
+
+## In het kort
+Een switch verbindt apparaten binnen één netwerk. Een router verbindt netwerken met elkaar. Met een VLAN splits je één switch op in meerdere gescheiden netwerken.
+
+## Wat is een router?
+Een **router** verbindt netwerken en stuurt data van het ene naar het andere netwerk. Dat heet **routing**: een weg zoeken zodat de data op de goede plek aankomt. Een router werkt op layer 3 van het OSI model en kijkt dus naar ==IP adressen==.
+
+De meeste routers hebben een webpagina of console waarop de beheerder ze instelt. Daar regel je bijvoorbeeld port forwarding en de firewall (zie Port Forwarding & Firewalls).
+
+### Welke weg kiest de router?
+Vaak zijn er meerdere wegen naar hetzelfde netwerk:
+```
+              Router B
+             /        \
+PC 1 -- Router A    Router D -- PC 2
+             \        /
+              Router C
+```
+Een routing protocol, zoals OSPF of RIP (zie OSI Model), bepaalt welke weg het beste is. Daarbij telt mee:
+- **Afstand**: Welke weg is het kortst?
+- **Betrouwbaarheid**: Op welke weg gaat het minst mis?
+- **Snelheid**: Welke weg heeft de snelste verbinding? Glasvezel is bijvoorbeeld vaak sneller dan koper.
+
+## Wat is een switch?
+Een **switch** verbindt meerdere apparaten met elkaar, meestal met ethernetkabels. Kleine switches voor thuis hebben vaak 5 of 8 poorten, grote switches voor bedrijven 24 of 48.
+
+> [!notitie]
+> Met een poort op een switch bedoel je de aansluiting voor een kabel. Dat is iets anders dan een netwerkpoort zoals poort 80.
+
+### Layer 2 en layer 3 switches
+- **Layer 2 switch**: Stuurt frames door naar het juiste apparaat op basis van het ==MAC adres==. De switch onthoudt welk MAC adres op welke poort zit.
+- **Layer 3 switch**: Doet hetzelfde, maar kan ook packets tussen netwerken doorsturen op basis van het IP adres. Deze switch neemt dus een deel van het werk van een router over.
+
+Een layer 2 switch kan niet routen. Daarvoor heb je een layer 3 switch of een router nodig.
+
+## VLAN
+Met een **VLAN** (Virtual Local Area Network) splits je een netwerk virtueel op. Apparaten hangen aan dezelfde switch, maar doen alsof ze in ==verschillende netwerken== zitten.
+
+Een voorbeeld met een layer 3 switch en twee afdelingen:
+```
+                 Internet
+                    |
+              Layer 3 switch
+              /            \
+VLAN 10: Verkoop        VLAN 20: Boekhouding
+192.168.1.1             192.168.2.1
+```
+De twee adressen zijn van de switch zelf: elk VLAN heeft een eigen adres als uitgang naar andere netwerken. Beide afdelingen kunnen het internet op, maar de regels op de switch zorgen dat ze niet bij elkaar kunnen.
+
+> [!security]
+> VLANs beperken de schade bij een aanval. Is een computer van Verkoop besmet, dan kan de aanvaller niet zomaar door naar Boekhouding. Dat werkt alleen als de regels tussen de VLANs goed staan.
+
+## Quiz
+> [!vraag] Wat is het verschil tussen een router en een switch?
+> Een switch verbindt apparaten binnen één netwerk. Een router verbindt netwerken met elkaar.
+
+> [!vraag] Welk adres gebruikt een layer 2 switch om een frame door te sturen?
+> Het MAC adres. Een router en een layer 3 switch kunnen ook naar het IP adres kijken.
+
+> [!vraag] Waarom zet je twee afdelingen in een apart VLAN?
+> Ze kunnen dan niet zomaar bij elkaar, ook al hangen ze aan dezelfde switch. Dat is veiliger, en ze kunnen allebei nog wel het internet op.
+
+---
 vak: Cyber Security
 datum: 2026-12-24
 titel: OSINT
