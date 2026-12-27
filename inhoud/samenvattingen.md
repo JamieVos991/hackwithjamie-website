@@ -1635,7 +1635,7 @@ Bekende protocols op deze layer:
 vak: Netwerken
 datum: 2026-12-23
 titel: Packets & Frames
-labels: Netwerken, Packet, Frame, Encapsulation, Header, Payload, TTL, Checksum
+labels: Netwerken, Packet, Frame, Encapsulation, Header, Payload, TTL, Checksum, TCP, TCP/IP, Three-way handshake, SYN, ACK, FIN, RST, Sequence number, Segment
 
 ## In het kort
 Packets en frames zijn kleine stukjes data die samen een groter bericht vormen. Een packet hoort bij layer 3 en bevat IP adressen. Een frame hoort bij layer 2 en pakt het packet in, met MAC adressen erbij.
@@ -1670,6 +1670,85 @@ Een packet volgens het Internet Protocol (IP) heeft een aantal **headers**: extr
 > [!security]
 > Een checksum vangt per ongeluk beschadigde data op, maar beschermt niet tegen iemand die het packet expres aanpast. Die persoon kan de checksum gewoon opnieuw uitrekenen.
 
+## TCP/IP
+**TCP** (Transmission Control Protocol) is een protocol dat zorgt dat data compleet en in de goede volgorde aankomt. Het hoort bij het **TCP/IP model**, dat lijkt op een kortere versie van het OSI model. Het heeft vier layers in plaats van zeven:
+```
+TCP/IP               OSI
+Application          Layer 5, 6 en 7
+Transport            Layer 4
+Internet             Layer 3
+Network Interface    Layer 1 en 2
+```
+Ook hier voegt elke layer bij het versturen informatie toe: **encapsulation**. De ontvanger haalt die er weer af, en dat heet **decapsulation**.
+
+TCP is **connection-based**: de client en de server maken ==eerst een verbinding== en versturen daarna pas data. Dat gaat met de **Three-way handshake**.
+
+### Voordelen en nadelen
+**Voordelen**
+- De data komt compleet en zonder fouten aan.
+- De apparaten stemmen op elkaar af, zodat data in de goede volgorde staat en niemand overspoeld wordt.
+- Er zijn veel controles die de verbinding betrouwbaar maken.
+
+**Nadelen**
+- Er is een betrouwbare verbinding nodig. Mist er een stukje, dan moet dat opnieuw verstuurd worden en wacht de rest daarop.
+- Een trage verbinding kan een bottleneck zijn, omdat het andere apparaat de verbinding al die tijd openhoudt.
+- TCP is langzamer dan UDP, omdat de apparaten meer werk moeten doen.
+
+### TCP headers
+Een stukje data van TCP heet een **segment**. Dit zijn de belangrijkste headers:
+- **Source Port**: De poort van de verzender. Het apparaat kiest zelf een willekeurige poort die nog vrij is.
+- **Destination Port**: De poort waarop de service bij de ontvanger draait, zoals 80 voor een webserver. Deze is dus niet willekeurig.
+- **Sequence Number**: Het volgnummer van de data. Hiermee zet de ontvanger alles in de goede volgorde.
+- **Acknowledgement Number**: Het volgnummer dat de ontvanger als volgende verwacht. Alles daarvoor is dus binnen.
+- **Checksum**: Een controlegetal over de header en de data. Komt de ontvanger op een ander getal uit, dan is de data beschadigd.
+- **Flag**: Geeft aan wat voor bericht het is, zoals SYN, ACK of FIN.
+
+Na de headers komt de **data** zelf, bijvoorbeeld een stukje van een bestand.
+
+> [!notitie]
+> Het Source IP en Destination IP staan niet in de TCP header, maar in de IP header eromheen. TCP regelt de poorten, IP regelt de adressen.
+
+## Three-way handshake
+Met de Three-way handshake maken twee apparaten een verbinding. Ze spreken daarbij af met welk volgnummer ze beginnen: het **Initial Sequence Number (ISN)**. In het echt is dat een willekeurig getal. In dit voorbeeld begint de client met 0 en de server met 5000:
+```
+Client                                Server
+  |  1. SYN      seq=0                  |
+  | ----------------------------------> |
+  |  2. SYN/ACK  seq=5000  ack=1        |
+  | <---------------------------------- |
+  |  3. ACK      seq=1     ack=5001     |
+  | ----------------------------------> |
+  |          verbinding is open         |
+```
+1. **SYN**: De client zegt: ik wil verbinden, mijn volgnummer begint bij 0.
+2. **SYN/ACK**: De server zegt: ik heb je 0 ontvangen, en mijn volgnummer begint bij 5000.
+3. **ACK**: De client zegt: ik heb je 5000 ontvangen. Vanaf nu kan er data verstuurd worden.
+
+Het ACK nummer is steeds ==het ontvangen nummer + 1==, want dat is wat het apparaat als volgende verwacht.
+
+> [!let op]
+> Bij SYN gaat het nummer met 1 omhoog, maar bij data telt TCP de bytes. Verstuur je 100 bytes, dan gaat het volgnummer met 100 omhoog.
+
+### Alle berichten
+- **SYN**: Start de verbinding en stemt de volgnummers af.
+- **SYN/ACK**: De server bevestigt de SYN en stuurt zijn eigen volgnummer.
+- **ACK**: Bevestigt dat er iets goed is aangekomen. Beide kanten gebruiken dit, ook na de handshake.
+- **DATA**: De data zelf, zoals de bytes van een bestand. Dit is geen flag, maar gewoon de inhoud.
+- **FIN**: Sluit de verbinding netjes af.
+- **RST**: Breekt de verbinding meteen af. Dit gebeurt als er iets mis is, bijvoorbeeld als de service niet goed werkt of het systeem te weinig geheugen heeft.
+
+> [!security]
+> Bij een **SYN flood** stuurt een aanvaller heel veel SYN berichten, maar nooit de laatste ACK. De server houdt al die halve verbindingen open, tot er geen plek meer is voor echte bezoekers.
+
+### De verbinding sluiten
+Een open verbinding kost geheugen, dus je sluit een TCP verbinding het liefst zodra alle data binnen is. Stel dat Alice klaar is met Bob:
+1. Alice stuurt een **FIN**: ik ben klaar.
+2. Bob stuurt een **ACK**: dat heb ik ontvangen.
+3. Bob stuurt zelf ook een **FIN**: ik ben ook klaar.
+4. Alice stuurt een **ACK**, en de verbinding is dicht.
+
+Bob mag stap 2 en 3 ook samen in één bericht sturen.
+
 ## Quiz
 > [!vraag] Wat is het verschil tussen een packet en een frame?
 > Een packet hoort bij layer 3 en bevat IP adressen. Een frame hoort bij layer 2 en pakt het packet in, met MAC adressen erbij.
@@ -1677,8 +1756,8 @@ Een packet volgens het Internet Protocol (IP) heeft een aantal **headers**: extr
 > [!vraag] Wat gebeurt er met een packet als de TTL op 0 komt?
 > Het wordt weggegooid. Elke router verlaagt de TTL met 1, zo gaat een packet niet eeuwig rond.
 
-> [!vraag] Beschermt een checksum tegen een aanvaller die het packet aanpast?
-> Nee. Een checksum vangt alleen per ongeluk beschadigde data op. Een aanvaller rekent de checksum gewoon opnieuw uit.
+> [!vraag] Welke drie berichten horen bij de Three-way handshake?
+> SYN van de client, SYN/ACK van de server en ACK van de client. Daarna kan er data verstuurd worden.
 
 ---
 vak: Cyber Security
