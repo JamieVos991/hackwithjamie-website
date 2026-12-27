@@ -1844,6 +1844,82 @@ Niemand stuurt een ACK. Raakt deel 2 kwijt, dan weet Bob dat niet en gaat Bob ge
 > Niks. De verzender weet het niet en gaat gewoon door. Het programma moet zelf met het gat omgaan.
 
 ---
+vak: Netwerken
+datum: 2026-12-27
+titel: Port Forwarding & Firewalls
+labels: Netwerken, Port forwarding, Poort, Router, Intranet, Firewall, NAT, Publiek IP adres, Privé IP adres, Webserver, Packet inspection, Stateful, Stateless, DDoS
+
+## In het kort
+Met port forwarding maak je een service in je eigen netwerk bereikbaar vanaf het internet. Je stelt het in op de router. Die stuurt verkeer op een bepaalde poort door naar het juiste apparaat. Een firewall bepaalt daarna of dat verkeer erdoor mag.
+
+## Zonder port forwarding
+Stel dat er in een netwerk een webserver draait op `192.168.1.10`, poort 80. Alleen de andere apparaten in datzelfde netwerk kunnen de website openen. Zo'n website die alleen binnen het eigen netwerk werkt, hoort bij een **intranet**.
+
+Van buitenaf lukt het niet, want `192.168.1.10` is een privé IP adres. Dat werkt alleen binnen het eigen netwerk (zie What is Networking?). Het internet ziet alleen het publieke IP adres van de router, en de router weet niet voor welk apparaat het verkeer bedoeld is.
+
+## Met port forwarding
+De beheerder zet in de router een regel: ==alles wat binnenkomt op poort 80, gaat naar== `192.168.1.10`. Iemand in een ander netwerk opent dan de website via het publieke IP adres:
+```
+Bezoeker op het internet
+        |
+        |  naar 203.0.113.25, poort 80
+        v
+Router (publiek IP adres 203.0.113.25)
+        |
+        |  regel: poort 80 naar 192.168.1.10
+        v
+Webserver (privé IP adres 192.168.1.10)
+```
+De bezoeker ziet het privé IP adres van de webserver nooit. Dat vertalen tussen publieke en privé adressen doet de router met **NAT** (Network Address Translation).
+
+## Port forwarding of firewall?
+Die twee worden vaak door elkaar gehaald, maar ze doen iets anders:
+- **Port forwarding**: Bepaalt waar het verkeer op een poort naartoe gaat.
+- **Firewall**: Bepaalt of dat verkeer erdoor mag.
+
+Een firewall kan verkeer dus tegenhouden, ook als er port forwarding voor die poort is ingesteld.
+
+> [!security]
+> Alles wat je doorstuurt, is voor het hele internet te bereiken, ook voor aanvallers. Zij scannen de hele dag op open poorten. Stuur dus alleen door wat echt nodig is, houd die service up to date en haal regels weg die je niet meer gebruikt.
+
+## Firewalls
+Een **firewall** bepaalt welk verkeer een netwerk in en uit mag. Je kunt het zien als de grenscontrole van een netwerk: elk packet wordt bekeken, en ==alleen wat volgens de regels mag, komt erdoor==.
+
+Dat bekijken heet **packet inspection**. De beheerder maakt regels op basis van vragen zoals:
+- **Waar komt het vandaan?**: Verkeer van een bepaald netwerk of IP adres toestaan of blokkeren.
+- **Waar gaat het naartoe?**: Verkeer naar een bepaald netwerk of apparaat toestaan of blokkeren.
+- **Voor welke poort is het?**: Bijvoorbeeld alleen verkeer naar poort 80 toestaan.
+- **Welk protocol is het?**: TCP, UDP of allebei.
+
+Een firewall kan een los apparaat zijn, zoals in grote bedrijven die veel verkeer verwerken. Hij kan ook in je router thuis zitten, of een programma zijn, zoals Windows Defender Firewall.
+
+### Stateful en stateless
+Er zijn meerdere soorten firewalls. Dit zijn de twee belangrijkste:
+- **Stateful**: Kijkt naar de hele verbinding. De firewall onthoudt welke verbindingen er open staan en controleert of een packet daarbij hoort.
+- **Stateless**: Kijkt naar elk packet apart en vergelijkt het met een vaste lijst regels. Wat er eerder gebeurde, weet deze firewall niet.
+
+**Stateful**
+- Slimmer: een packet dat bij geen enkele verbinding hoort, valt meteen op.
+- Kost meer geheugen en rekenkracht, omdat alle verbindingen bijgehouden worden.
+
+**Stateless**
+- Snel en licht, dus handig bij heel veel verkeer, zoals bij een DDoS aanval.
+- Minder slim: de firewall is maar zo goed als de regels die je zelf hebt gemaakt.
+
+> [!tip]
+> Blokkeer standaard alles en sta alleen toe wat nodig is. Vergeet je dan een regel, dan werkt er iets niet, maar staat er ook niks per ongeluk open. Dit heet **default deny**.
+
+## Quiz
+> [!vraag] Op welk apparaat stel je port forwarding in?
+> Op de router van het netwerk.
+
+> [!vraag] Wat is het verschil tussen port forwarding en een firewall?
+> Port forwarding bepaalt waar het verkeer op een poort naartoe gaat. Een firewall bepaalt of het verkeer erdoor mag.
+
+> [!vraag] Wat is het verschil tussen een stateful en een stateless firewall?
+> Een stateful firewall kijkt naar de hele verbinding. Een stateless firewall bekijkt elk packet apart met een vaste lijst regels.
+
+---
 vak: Cyber Security
 datum: 2026-12-24
 titel: OSINT
