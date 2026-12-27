@@ -2133,6 +2133,87 @@ Daarmee schrijf je een phishing mail die precies klopt. ==Er is niks gestolen en
 > Bijvoorbeeld het programma waarmee het gemaakt is, de datum en de username van de maker. Die lees je uit met `exiftool`.
 
 ---
+vak: Cyber Security
+datum: 2026-12-27
+titel: The CIA Triad
+labels: Cyber Security, CIA Triad, Confidentiality, Integrity, Availability, Encryption, Access control, Hash, Backup, DDoS, Rate limiting, Ransomware
+
+## In het kort
+Cyber security beschermt drie dingen: Confidentiality, Integrity en Availability. Samen heten ze de **CIA Triad**. Bijna alles in cyber security draait hierom: een aanvaller probeert één van de drie te breken, een verdediger houdt ze heel.
+
+## Waarom is dit nodig?
+Vroeger stond informatie vooral op papier. Nu staat bijna alles digitaal en gaat het over netwerken. Zonder goede beveiliging kan er van alles misgaan: de verkeerde mensen zien de data, iemand verandert die, of je kunt er niet bij als je die nodig hebt.
+
+Veilig zijn betekent dus niet alleen aanvallen stoppen of beveiligingssoftware installeren. Het betekent dat deze drie dingen kloppen:
+- **Confidentiality**: ==Alleen de juiste mensen== kunnen de data zien.
+- **Integrity**: De data klopt en is ==niet zonder toestemming veranderd==.
+- **Availability**: Data en systemen ==werken als je ze nodig hebt==.
+
+> [!notitie]
+> CIA heeft hier niks met de Amerikaanse geheime dienst te maken. Het zijn gewoon de eerste letters van de drie woorden.
+
+## Confidentiality
+Gevoelige data mag alleen te zien zijn voor mensen die daar toestemming voor hebben. Gaat dat mis, dan kan dat geld kosten, iemands privacy schaden of juridische problemen geven.
+
+**In het echt:** je bespreekt iets persoonlijks met een vriend, en een onbekende luistert mee en gebruikt dat later tegen je. De volgende keer kies je een rustige plek en let je op wie er om je heen zit.
+
+**Digitaal:** je logt in een café via de openbare wifi in op social media. Iemand op hetzelfde netwerk onderschept je wachtwoord en neemt je account over.
+
+Je beschermt dit met **encryption** (data onleesbaar maken voor anderen) en **access control** (bepalen wie waarbij mag).
+
+### Is de Confidentiality in orde?
+- **Ja**: Interne documenten zijn alleen te openen door medewerkers die ze nodig hebben.
+- **Nee**: Je wachtwoord hangt op een briefje op je bureau.
+- **Nee**: Een persoonlijk document van jou staat open op het internet.
+
+> [!security]
+> De meeste websites gebruiken HTTPS, dus je wachtwoord is op openbare wifi niet zomaar mee te lezen. Een aanvaller kan je wel naar een nep inlogpagina sturen. Klopt het adres niet of geeft je browser een waarschuwing, log dan niet in.
+
+## Integrity
+Data mag niet veranderd worden door iemand die dat niet mag. Anders kun je de data niet meer vertrouwen.
+
+**In het echt:** je haalt een goed cijfer, maar iemand past het aan voordat het bij de examencommissie ligt. Je docent kan de cijfers voortaan ook apart opschrijven en ze vergelijken voordat ze worden ingeleverd.
+
+**Digitaal:** je maakt geld over, maar iemand onderschept de opdracht en verandert het rekeningnummer. Het geld komt bij de verkeerde terecht.
+
+Je controleert dit bijvoorbeeld met een **hash**, die laat zien of een bestand veranderd is. Een digitale handtekening laat ook zien van wie het komt.
+
+### Is de Integrity in orde?
+- **Ja**: Data is aangepast door iemand die daar toestemming voor had.
+- **Nee**: De aanwezigheidslijst is veranderd nadat de docent hem had vastgezet.
+- **Nee**: Iemand heeft de prijs van een bestelling aangepast vlak voor het afrekenen.
+
+## Availability
+Data en diensten moeten werken op het moment dat je ze nodig hebt. Dit onderdeel staat als laatste, maar is net zo belangrijk. Veel bedrijven draaien op hun website of systemen, en zelfs een korte storing kan veel geld kosten.
+
+**In het echt:** je geld ligt veilig bij de bank, maar door een stroomstoring is de bank dicht. Het geld is er nog, maar je hebt er niks aan. Een noodgenerator lost dat op.
+
+**Digitaal:** aanvallers sturen zoveel requests naar een website dat die het niet meer aankan. Er is niks gestolen of veranderd, maar de schade is groot. Komt het verkeer van heel veel apparaten tegelijk, dan heet dat een **DDoS aanval**.
+
+Je beschermt dit met backups, reserve servers en **rate limiting**: wie te veel requests stuurt, wordt geblokkeerd.
+
+### Is de Availability in orde?
+- **Ja**: Alle systemen zijn tijdens werktijd te gebruiken.
+- **Nee**: De website van een bedrijf ligt plat tijdens kantooruren.
+- **Nee**: Belangrijke systemen vallen uit door de installatie van een programma.
+
+> [!let op]
+> Er is niet altijd een aanvaller nodig. Ook een stroomstoring, een foute update of een menselijke fout kan de CIA Triad raken.
+
+## Meerdere onderdelen tegelijk
+Eén aanval kan meer dan één onderdeel raken. Ransomware versleutelt je bestanden, dus je kunt er niet meer bij (Availability). Vaak worden ze ook eerst gestolen (Confidentiality).
+
+## Quiz
+> [!vraag] Waar staan de letters CIA voor?
+> Confidentiality, Integrity en Availability.
+
+> [!vraag] Een website ligt plat door veel te veel requests, maar er is niks gestolen. Welk onderdeel is geraakt?
+> Availability. De data is nog veilig, maar niemand kan er meer bij.
+
+> [!vraag] Iemand verandert het rekeningnummer in een overschrijving. Welk onderdeel is geraakt?
+> Integrity. De data is veranderd door iemand die dat niet mocht.
+
+---
 vak: Web
 datum: 2026-12-10
 titel: De basis van HTML
