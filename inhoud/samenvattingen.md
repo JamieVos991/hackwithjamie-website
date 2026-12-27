@@ -2214,6 +2214,107 @@ Eén aanval kan meer dan één onderdeel raken. Ransomware versleutelt je bestan
 > Integrity. De data is veranderd door iemand die dat niet mocht.
 
 ---
+vak: Cyber Security
+datum: 2026-12-27
+titel: Cryptography Concepts
+labels: Cyber Security, Cryptography, Encryption, Decryption, Plaintext, Ciphertext, Key, Algorithm, Symmetric, Asymmetric, Caesar cipher, AES, Key distribution problem, Public key, Private key, CIA Triad
+
+## In het kort
+Cryptography maakt data onleesbaar voor iedereen die er niet bij mag. Dat gaat met wiskundige regels en geheime keys. Je kunt er ook mee controleren of data onderweg veranderd is.
+
+## Waarom is cryptography belangrijk?
+De CIA Triad vertelt wat je wilt beschermen (zie The CIA Triad). Aanvallers proberen precies het omgekeerde te bereiken:
+- **Disclosure**: Geheime data bekijken of lekken. Dat breekt de Confidentiality.
+- **Alteration**: Data veranderen. Dat breekt de Integrity.
+- **Destruction**: Data of systemen kapotmaken of onbereikbaar maken. Dat breekt de Availability.
+
+Cryptography helpt vooral bij de eerste twee: ==data geheim houden en veranderingen ontdekken==.
+
+> [!notitie]
+> Tegen destruction helpt cryptography niet. Versleutelde data kan nog steeds verwijderd worden, dus daar heb je backups voor nodig.
+
+## Voorbeeld: een kleine kliniek
+Een kliniek stuurt gegevens van patiënten naar specialisten en verzekeraars: namen, ziektes en behandelingen. Die data gaat niet rechtstreeks naar de ontvanger, maar komt onderweg langs allerlei routers en andere computers:
+```
+Kliniek --> router --> router --> router --> Specialist
+               ^
+               |
+        iemand kijkt mee
+```
+Zonder bescherming kan iedereen die bij zo'n tussenstap kan, de data lezen, veranderen of tegenhouden. Met cryptography ziet die persoon alleen onleesbare tekens.
+
+## De belangrijkste begrippen
+- **Plaintext**: De gewone, leesbare data, zoals `HELLO`.
+- **Ciphertext**: Dezelfde data, maar dan versleuteld en onleesbaar, zoals `KHOOR`.
+- **Algorithm**: De stappen waarmee de data versleuteld wordt, een soort recept. Dat mag iedereen kennen.
+- **Key**: Het geheime stukje dat bepaalt hoe het algorithm de data versleutelt. Je kunt het zien als een wachtwoord.
+- **Encryption**: Van plaintext naar ciphertext.
+- **Decryption**: Van ciphertext terug naar plaintext.
+
+Zo werken ze samen:
+```
+Encryption:  plaintext  + algorithm + key  -->  ciphertext
+Decryption:  ciphertext + algorithm + key  -->  plaintext
+```
+
+> [!security]
+> De veiligheid zit in de key, niet in het algorithm. Goede algorithms zijn openbaar en worden door experts over de hele wereld getest. Lekt de geheime key uit, dan is de data niet meer veilig.
+
+## Symmetric encryption
+Bij **symmetric encryption** gebruik je ==dezelfde key== om data te versleutelen en weer leesbaar te maken. De verzender en de ontvanger hebben dus allebei een kopie van die key.
+
+### Het kistje met het slot
+Alice wil Bob een geheime brief sturen, maar onderweg kan iedereen de post openen:
+1. Alice schrijft de brief. Dat is de **plaintext**.
+2. Ze legt hem in een stevig kistje en doet het op slot met haar **key**.
+3. Het gesloten kistje gaat met de post mee. Dat is de **ciphertext**.
+4. Bob opent het kistje met zijn kopie van dezelfde key.
+
+Wie het kistje onderweg in handen krijgt, kan er niks mee. Iedereen weet hoe een slot werkt (het **algorithm**), maar zonder de key krijg je het niet open.
+
+### De Caesar cipher
+Een simpel voorbeeld is de **Caesar cipher**, genoemd naar Julius Caesar. Hij zou er meer dan 2000 jaar geleden berichten aan zijn leger mee hebben verstuurd. Je schuift elke letter een vast aantal plekken op in het alfabet, en dat aantal is de key. Met key 3:
+```
+Plaintext:   ABCDEFGHIJKLMNOPQRSTUVWXYZ
+Ciphertext:  DEFGHIJKLMNOPQRSTUVWXYZABC
+```
+Na de Z begin je weer bij de A. Zo wordt `HELLO` dus `KHOOR`. Om het te lezen, schuift Bob elke letter weer 3 plekken terug.
+
+> [!let op]
+> Gebruik de Caesar cipher nooit om echt iets te beveiligen. Er zijn maar 25 keys mogelijk, en een computer probeert ze allemaal in minder dan een seconde. Je ziet ook patronen: de dubbele L in `HELLO` is een dubbele O in `KHOOR`.
+
+Echte systemen gebruiken bijvoorbeeld **AES** (Advanced Encryption Standard). Dat is veel ingewikkelder, maar het idee blijft hetzelfde: plaintext, een algorithm en een key.
+
+### Voordelen en nadelen
+**Voordelen**
+- Heel snel, ook bij grote hoeveelheden data.
+- Daardoor geschikt voor bestanden, hele schijven en netwerkverkeer.
+
+**Nadelen**
+- Beide kanten hebben dezelfde key nodig, en die moet geheim blijven.
+- Je moet de key eerst veilig bij de ander krijgen.
+
+### Het key distribution problem
+Hoe krijgt Bob de key? Stuurt Alice die gewoon over het internet, dan kan iemand die meeluistert hem kopiëren en alle berichten lezen. De key versleutelen helpt niet, want daar heb je weer een nieuwe key voor nodig, en zo blijf je bezig.
+
+Dit heet het **key distribution problem**. Het is het grootste zwakke punt van symmetric encryption, en asymmetric encryption lost het op.
+
+## Asymmetric encryption
+Bij **asymmetric encryption** heb je twee keys die bij elkaar horen: een **public key** die iedereen mag hebben, en een **private key** die je geheim houdt. Je kunt het zien als een brievenbus: iedereen kan er iets in stoppen, maar alleen de eigenaar kan hem openen. Dit is wel langzamer.
+
+Je browser gebruikt ze bij HTTPS allebei. Met asymmetric cryptography controleert de browser of de website echt is en spreken ze samen een geheime key af. Daarna versleutelt symmetric encryption al het verkeer, omdat dat veel sneller is.
+
+## Quiz
+> [!vraag] Wat wordt `HALLO` met de Caesar cipher en key 3?
+> `KDOOR`. Elke letter schuift 3 plekken op in het alfabet.
+
+> [!vraag] Wat moet geheim blijven: het algorithm of de key?
+> De key. Het algorithm mag iedereen kennen, zolang de key maar geheim is.
+
+> [!vraag] Wat is het verschil tussen symmetric en asymmetric encryption?
+> Symmetric gebruikt één key om te versleutelen en weer leesbaar te maken. Asymmetric gebruikt er twee: een public key en een private key.
+
+---
 vak: Web
 datum: 2026-12-10
 titel: De basis van HTML
