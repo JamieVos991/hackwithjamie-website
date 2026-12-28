@@ -1729,19 +1729,9 @@ Na de headers komt de **data** zelf, bijvoorbeeld een stukje van een bestand.
 
 ## Three-way handshake
 Met de Three-way handshake maken twee apparaten een verbinding. Ze spreken daarbij af met welk volgnummer ze beginnen: het **Initial Sequence Number (ISN)**. In het echt is dat een willekeurig getal. In dit voorbeeld begint de client met 0 en de server met 5000:
-```
-Client                                Server
-  |  1. SYN      seq=0                  |
-  | ----------------------------------> |
-  |  2. SYN/ACK  seq=5000  ack=1        |
-  | <---------------------------------- |
-  |  3. ACK      seq=1     ack=5001     |
-  | ----------------------------------> |
-  |          verbinding is open         |
-```
 1. **SYN**: De client zegt: ik wil verbinden, mijn volgnummer begint bij 0.
-2. **SYN/ACK**: De server zegt: ik heb je 0 ontvangen, en mijn volgnummer begint bij 5000.
-3. **ACK**: De client zegt: ik heb je 5000 ontvangen. Vanaf nu kan er data verstuurd worden.
+2. **SYN/ACK**: De server zegt: ik heb je 0 ontvangen (ACK 1), en mijn volgnummer begint bij 5000.
+3. **ACK**: De client zegt: ik heb je 5000 ontvangen (ACK 5001). Vanaf nu kan er data verstuurd worden.
 
 Het ACK nummer is steeds ==het ontvangen nummer + 1==, want dat is wat het apparaat als volgende verwacht.
 
@@ -1816,18 +1806,8 @@ Daarna komt de **data** zelf. De TTL, het Source Address en het Destination Addr
 > UDP heeft dus wel een checksum. Klopt die niet, dan wordt het datagram weggegooid, maar de verzender krijgt daar niks over te horen.
 
 ## Een gesprek via UDP
-Alice vraagt iets aan Bob. Ze begint meteen, zonder eerst een verbinding te maken:
-```
-Alice                                 Bob
-  |  vraag                              |
-  | ----------------------------------> |
-  |  antwoord, deel 1                   |
-  | <---------------------------------- |
-  |  antwoord, deel 2                   |
-  | <---------------------------------- |
-  |  antwoord, deel 3                   |
-  | <---------------------------------- |
-```
+Alice vraagt iets aan Bob. Ze begint meteen, zonder eerst een verbinding te maken. Bob stuurt zijn antwoord in drie delen terug.
+
 Niemand stuurt een ACK. Raakt deel 2 kwijt, dan weet Bob dat niet en gaat Bob gewoon door.
 
 > [!security]
@@ -1858,18 +1838,8 @@ Stel dat er in een netwerk een webserver draait op `192.168.1.10`, poort 80. All
 Van buitenaf lukt het niet, want `192.168.1.10` is een privé IP adres. Dat werkt alleen binnen het eigen netwerk (zie What is Networking?). Het internet ziet alleen het publieke IP adres van de router, en de router weet niet voor welk apparaat het verkeer bedoeld is.
 
 ## Met port forwarding
-De beheerder zet in de router een regel: ==alles wat binnenkomt op poort 80, gaat naar== `192.168.1.10`. Iemand in een ander netwerk opent dan de website via het publieke IP adres:
-```
-Bezoeker op het internet
-        |
-        |  naar 203.0.113.25, poort 80
-        v
-Router (publiek IP adres 203.0.113.25)
-        |
-        |  regel: poort 80 naar 192.168.1.10
-        v
-Webserver (privé IP adres 192.168.1.10)
-```
+De beheerder zet in de router een regel: ==alles wat binnenkomt op poort 80, gaat naar== `192.168.1.10`. Iemand in een ander netwerk opent dan de website via het publieke IP adres van de router, bijvoorbeeld `203.0.113.25`. De router stuurt dat verkeer door naar de webserver.
+
 De bezoeker ziet het privé IP adres van de webserver nooit. Dat vertalen tussen publieke en privé adressen doet de router met **NAT** (Network Address Translation).
 
 ## Port forwarding of firewall?
@@ -1931,13 +1901,9 @@ Een VPN maakt een beveiligde tunnel over het internet. Apparaten in verschillend
 ## Wat is een VPN?
 **VPN** staat voor Virtual Private Network. Normaal kunnen alleen apparaten binnen hetzelfde netwerk direct bij elkaar. Een VPN legt over het internet een eigen, versleutelde verbinding aan: de **tunnel**. Alle apparaten in die tunnel vormen samen ==een nieuw privé netwerk==.
 
-Een voorbeeld met twee kantoren:
-```
-Netwerk 1 (kantoor 1)           Netwerk 2 (kantoor 2)
-    laptop A  <==== VPN tunnel ====>  laptop B
-              Netwerk 3 (de VPN)
-```
-Laptop A hoort nog steeds bij kantoor 1 en laptop B bij kantoor 2. Samen vormen ze ook netwerk 3, en daar kunnen alleen apparaten bij die met de VPN verbonden zijn.
+Stel dat een bedrijf twee kantoren heeft, elk met een eigen netwerk. Laptop A staat in kantoor 1 en laptop B in kantoor 2, en ze zijn verbonden met dezelfde VPN.
+
+Laptop A hoort nog steeds bij kantoor 1 en laptop B bij kantoor 2. Samen vormen ze ook een derde netwerk, en daar kunnen alleen apparaten bij die met de VPN verbonden zijn.
 
 ## Voordelen
 - **Netwerken verbinden**: Een bedrijf met meerdere kantoren kan overal bij dezelfde servers, ook als die in een andere stad staan.
@@ -1990,14 +1956,8 @@ Een **router** verbindt netwerken en stuurt data van het ene naar het andere net
 De meeste routers hebben een webpagina of console waarop de beheerder ze instelt. Daar regel je bijvoorbeeld port forwarding en de firewall (zie Port Forwarding & Firewalls).
 
 ### Welke weg kiest de router?
-Vaak zijn er meerdere wegen naar hetzelfde netwerk:
-```
-              Router B
-             /        \
-PC 1 -- Router A    Router D -- PC 2
-             \        /
-              Router C
-```
+Vaak zijn er meerdere wegen naar hetzelfde netwerk, elk via andere routers.
+
 Een routing protocol, zoals OSPF of RIP (zie OSI Model), bepaalt welke weg het beste is. Daarbij telt mee:
 - **Afstand**: Welke weg is het kortst?
 - **Betrouwbaarheid**: Op welke weg gaat het minst mis?
@@ -2019,15 +1979,10 @@ Een layer 2 switch kan niet routen. Daarvoor heb je een layer 3 switch of een ro
 Met een **VLAN** (Virtual Local Area Network) splits je een netwerk virtueel op. Apparaten hangen aan dezelfde switch, maar doen alsof ze in ==verschillende netwerken== zitten.
 
 Een voorbeeld met een layer 3 switch en twee afdelingen:
-```
-                 Internet
-                    |
-              Layer 3 switch
-              /            \
-VLAN 10: Verkoop        VLAN 20: Boekhouding
-192.168.1.1             192.168.2.1
-```
-De twee adressen zijn van de switch zelf: elk VLAN heeft een eigen adres als uitgang naar andere netwerken. Beide afdelingen kunnen het internet op, maar de regels op de switch zorgen dat ze niet bij elkaar kunnen.
+- **Verkoop**: Zit in VLAN 10, met `192.168.1.1` als uitgang.
+- **Boekhouding**: Zit in VLAN 20, met `192.168.2.1` als uitgang.
+
+Die twee adressen zijn van de switch zelf. Elk VLAN heeft er één nodig om bij andere netwerken te komen. Beide afdelingen kunnen het internet op, maar de regels op de switch zorgen dat ze niet bij elkaar kunnen.
 
 > [!security]
 > VLANs beperken de schade bij een aanval. Is een computer van Verkoop besmet, dan kan de aanvaller niet zomaar door naar Boekhouding. Dat werkt alleen als de regels tussen de VLANs goed staan.
@@ -2234,13 +2189,8 @@ Cryptography helpt vooral bij de eerste twee: ==data geheim houden en veranderin
 > Tegen destruction helpt cryptography niet. Versleutelde data kan nog steeds verwijderd worden, dus daar heb je backups voor nodig.
 
 ## Voorbeeld: een kleine kliniek
-Een kliniek stuurt gegevens van patiënten naar specialisten en verzekeraars: namen, ziektes en behandelingen. Die data gaat niet rechtstreeks naar de ontvanger, maar komt onderweg langs allerlei routers en andere computers:
-```
-Kliniek --> router --> router --> router --> Specialist
-               ^
-               |
-        iemand kijkt mee
-```
+Een kliniek stuurt gegevens van patiënten naar specialisten en verzekeraars: namen, ziektes en behandelingen. Die data gaat niet rechtstreeks naar de ontvanger, maar komt onderweg langs allerlei routers en andere computers.
+
 Zonder bescherming kan iedereen die bij zo'n tussenstap kan, de data lezen, veranderen of tegenhouden. Met cryptography ziet die persoon alleen onleesbare tekens.
 
 ## De belangrijkste begrippen
@@ -2250,12 +2200,6 @@ Zonder bescherming kan iedereen die bij zo'n tussenstap kan, de data lezen, vera
 - **Key**: Het geheime stukje dat bepaalt hoe het algorithm de data versleutelt. Je kunt het zien als een wachtwoord.
 - **Encryption**: Van plaintext naar ciphertext.
 - **Decryption**: Van ciphertext terug naar plaintext.
-
-Zo werken ze samen:
-```
-Encryption:  plaintext  + algorithm + key  -->  ciphertext
-Decryption:  ciphertext + algorithm + key  -->  plaintext
-```
 
 > [!security]
 > De veiligheid zit in de key, niet in het algorithm. Goede algorithms zijn openbaar en worden door experts over de hele wereld getest. Lekt de geheime key uit, dan is de data niet meer veilig.
@@ -2363,6 +2307,84 @@ Klopt er iets niet, dan krijg je een waarschuwing.
 
 > [!vraag] Wat is het verschil tussen symmetric en asymmetric encryption?
 > Symmetric gebruikt één key om te versleutelen en weer leesbaar te maken. Asymmetric gebruikt er twee: een public key en een private key.
+
+---
+vak: Cyber Security
+datum: 2026-12-28
+titel: IDOR
+labels: Cyber Security, IDOR, Insecure Direct Object Reference, Web, URL, Parameter, Enumeration, Authentication, Authorisation, Access control, Broken access control, Rate limiting
+
+## In het kort
+**IDOR** staat voor *Insecure Direct Object Reference*. Een website haalt gegevens op met een nummer dat jij meestuurt, maar ==controleert niet of die gegevens van jou zijn==. Verander je het nummer, dan zie je de gegevens van iemand anders.
+
+## Voorbeeld: de garderobe
+Je geeft je jas af en krijgt ticket 42. Je jas hangt op haak 42. Later geef je het ticket terug en krijg je je jas.
+
+Stel dat de medewerker nooit controleert wie er voor de balie staat. Je zegt "43 graag" en je krijgt zonder vragen de jas van iemand anders. Je hebt niks opengebroken, je hebt alleen om iets gevraagd wat niet van jou is.
+
+Bij een IDOR doet de website hetzelfde. Het nummer is het ticket, en jij kunt elk nummer invullen dat je wilt.
+
+## Het nummer in de URL
+Jamie logt in en komt op de eigen accountpagina. In de adresbalk staat:
+
+```
+http://voorbeeld.nl/account.php?user_id=54
+```
+
+- **account.php**: De pagina die je opvraagt.
+- **?**: Hierna komen de instructies voor die pagina.
+- **user_id**: De naam van de parameter.
+- **54**: De waarde van de parameter, hier het nummer van Jamies account.
+
+Een naam en een waarde met een `=` ertussen heet een **parameter**. Zijn het er meer, dan staat er een `&` tussen.
+
+De pagina laat dit account zien omdat er `54` in het adres staat, niet omdat Jamie is ingelogd.
+
+## Zo werkt de aanval
+1. Log in met je eigen account en zoek een nummer in de URL.
+2. Verander het nummer, bijvoorbeeld `54` in `55`, en druk op enter.
+3. Krijg je de gegevens van iemand anders te zien, dan is het een IDOR.
+
+Je hebt er geen speciale tools voor nodig. De request ziet er ook normaal uit, dus één zo'n request valt nauwelijks op.
+
+> [!let op]
+> Probeer dit alleen op je eigen website, in een lab of als je toestemming hebt. Ook alleen een nummer veranderen kan strafbaar zijn als je zo bij gegevens van anderen komt.
+
+### Enumeration
+Alle nummers één voor één proberen heet **enumeration**. Met de hand lukt dat voor een paar accounts, maar een script kan er in korte tijd duizenden opvragen en alles opslaan. Zo kan één kleine fout een groot datalek worden.
+
+Accounts krijgen vaak een nummer op volgorde. De laagste nummers zijn dan de oudste accounts, en die zijn vaak van beheerders.
+
+## Waarom werkt dit?
+Jamie was gewoon ingelogd met het juiste wachtwoord. Toch ging het mis, omdat er twee verschillende controles nodig zijn:
+- **Authentication**: ==Wie ben je?== Dat bewijs je door in te loggen.
+- **Authorisation**: ==Mag je dit zien?== Dat moet de website bij elke request opnieuw controleren.
+
+Een website met een IDOR doet alleen de eerste controle. Wie is ingelogd, mag daardoor alles bekijken.
+
+> [!notitie]
+> De fout zit er ook als je je eigen account opvraagt. De website controleert dan net zo min of het van jou is, maar je merkt het niet omdat het toevallig klopt.
+
+Een IDOR breekt de Confidentiality (zie The CIA Triad). Kun je de gegevens van een ander ook aanpassen, dan is ook de Integrity geraakt.
+
+## Zo voorkom je het
+- **Controleer op de server**: Kijk bij elke request of het gevraagde account echt van de ingelogde gebruiker is. Dit is de echte oplossing.
+- **Gebruik de sessie**: Voor je eigen accountpagina is geen nummer in de URL nodig. De server weet al wie er is ingelogd.
+- **Rate limiting**: Blokkeer wie te veel requests stuurt. Dat maakt enumeration lastiger, maar lost de fout niet op.
+- **Logs**: Houd bij wie wat opvraagt. Eén account dat honderden nummers achter elkaar opvraagt, valt dan op.
+
+> [!security]
+> Het nummer verstoppen of vervangen door een lange willekeurige code is geen oplossing. Het is dan moeilijker te raden, maar wie de code toch vindt, komt er nog steeds in.
+
+## Quiz
+> [!vraag] Wat gaat er mis bij een IDOR?
+> De website haalt op wat je vraagt, maar controleert niet of je daar toestemming voor hebt.
+
+> [!vraag] Wat is het verschil tussen authentication en authorisation?
+> Authentication controleert wie je bent, bijvoorbeeld met een wachtwoord. Authorisation controleert of je iets mag zien of doen.
+
+> [!vraag] Waarom is het nummer verstoppen niet genoeg?
+> De controle ontbreekt dan nog steeds. Wie het nummer of de code toch vindt, kan de gegevens gewoon bekijken.
 
 ---
 vak: Web
