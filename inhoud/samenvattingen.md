@@ -1473,6 +1473,91 @@ SELECT * FROM Orders WHERE drink = 'Koffie' ORDER BY price DESC;
 > Eerst `WHERE` om te filteren, daarna `ORDER BY` om te sorteren. Andersom geeft een fout.
 
 ---
+vak: Databases
+datum: 2026-12-28
+titel: SQL Injection
+labels: Databases, Cyber Security, SQL Injection, SQLi, SQL, Database, Query, Web, Login, Authentication bypass, Tautology, Comment, Parameterised queries, Prepared statements, Input validation, Least privilege
+
+## In het kort
+Bij **SQL injection** typt een aanvaller stukjes SQL in een invoerveld van een website. Plakt de website die invoer zomaar in een query, dan ==voert de database de tekst van de aanvaller uit als code==. Zo kan iemand inloggen zonder wachtwoord of een hele database uitlezen.
+
+## Hoe werkt een login?
+De meeste websites bewaren hun data in een database en praten daarmee via SQL (zie Database SQL Basics). Log je in, dan zet een onveilige website jouw invoer rechtstreeks in een query:
+
+```sql
+SELECT * FROM users WHERE username = 'jamie' AND password = 'geheim123';
+```
+
+Vindt de database een rij waarbij de username én het wachtwoord kloppen, dan ben je ingelogd.
+
+De quotes `'` geven aan waar de tekst begint en eindigt. Typ je zelf een quote, dan denkt de database dat de tekst daar stopt. ==Alles wat je daarna typt, wordt gelezen als SQL.==
+
+> [!notitie]
+> Dit is een simpel voorbeeld. Een goede website bewaart een wachtwoord nooit leesbaar, maar als hash.
+
+## Zo werkt de aanval
+De aanvaller typt dit in het veld voor de username en laat het wachtwoord leeg:
+
+```
+' OR 1=1 -- 
+```
+
+De query wordt dan:
+
+```sql
+SELECT * FROM users WHERE username = '' OR 1=1 -- ' AND password = '';
+```
+
+### De query stap voor stap
+- **De quote**: Sluit de username meteen af. Die is nu leeg.
+- **OR 1=1**: `1=1` is altijd waar. Door de `OR` hoeft maar één van de twee kanten te kloppen, dus de hele voorwaarde is altijd waar. Zo'n voorwaarde heet een **tautology**.
+- **De twee streepjes**: Hiermee begint een comment in SQL. De database negeert alles wat erachter staat, dus ook de controle van het wachtwoord.
+
+De vraag was eerst: "Zoek de gebruiker met deze username en dit wachtwoord." Nu is het: "Zoek alle gebruikers waarbij de username leeg is of 1 gelijk is aan 1." Dat klopt voor elke rij in de tabel.
+
+De website krijgt rijen terug, denkt dat het inloggen gelukt is en laat de aanvaller binnen. Dat heet een **authentication bypass**. Vaak gebruikt de website de eerste rij, en dat is regelmatig het account van een beheerder.
+
+> [!tip]
+> Zet een spatie achter de twee streepjes. In MySQL is het anders geen comment en werkt de query niet.
+
+> [!let op]
+> Probeer dit alleen in een lab, op je eigen website of als je toestemming hebt. Zonder toestemming is het strafbaar.
+
+## Wat kan een aanvaller ermee?
+- **Inloggen zonder wachtwoord**: Zoals in het voorbeeld hierboven.
+- **Data stelen**: Usernames, wachtwoorden en andere gegevens uit de database lezen.
+- **Data veranderen of verwijderen**: Bijvoorbeeld een saldo aanpassen of een tabel weggooien.
+
+SQL injection kan dus alle drie de onderdelen van de CIA Triad raken (zie The CIA Triad).
+
+## Zo voorkom je het
+De beste oplossing is een **parameterised query**, ook wel *prepared statement* genoemd. De query en de invoer gaan dan apart naar de database:
+
+```sql
+SELECT * FROM users WHERE username = ? AND password = ?;
+```
+
+Op de plek van de vraagtekens komt de invoer. De database weet al wat de query is, dus ==invoer is altijd data en nooit code==. Typt iemand `' OR 1=1 -- `, dan zoekt de database gewoon naar een gebruiker met die rare naam.
+
+Dit helpt daarnaast:
+- **Input validation**: Controleer of de invoer klopt, bijvoorbeeld alleen cijfers bij een leeftijd.
+- **Least privilege**: Geef het databaseaccount van de website alleen de rechten die nodig zijn. Dan is de schade kleiner als het toch misgaat.
+- **Geen details tonen**: Laat bezoekers nooit een query of een foutmelding van de database zien. Daar leert een aanvaller veel van.
+
+> [!security]
+> Alleen quotes weghalen of woorden zoals `OR` blokkeren is niet genoeg. Aanvallers vinden daar vaak een weg omheen. Gebruik altijd parameterised queries.
+
+## Quiz
+> [!vraag] Hoe ontstaat SQL injection?
+> De website plakt invoer van een gebruiker rechtstreeks in een query, waardoor de database die invoer kan uitvoeren als code.
+
+> [!vraag] Waarom werkt `' OR 1=1 -- ` bij een onveilige login?
+> De quote sluit de username af, `1=1` is altijd waar en de streepjes maken van de controle op het wachtwoord een comment.
+
+> [!vraag] Wat is de beste bescherming tegen SQL injection?
+> Parameterised queries. De invoer gaat apart naar de database en wordt altijd als data gezien, nooit als code.
+
+---
 vak: Netwerken
 datum: 2026-12-23
 titel: OSI Model
