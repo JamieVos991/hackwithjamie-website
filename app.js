@@ -37,16 +37,12 @@
       groupKey: 'soort',
       words: ['project', 'projecten'],
       all: 'Alle projecten',
-      emptyTitle: 'Nog geen projecten',
-      emptyText: 'Zet je eerste project in inhoud/projecten.md.',
     },
     certificaten: {
       prefix: 'c-',
       groupKey: 'organisatie',
       words: ['certificaat', 'certificaten'],
       all: 'Alle certificaten',
-      emptyTitle: 'Nog geen certificaten',
-      emptyText: 'Zet je eerste certificaat in inhoud/certificaten.md.',
     },
     links: {
       prefix: 'o-',
@@ -560,7 +556,7 @@
 
     if (!own.length) {
       // Staan er al lekken van buiten, dan is de pagina niet leeg en is de melding niet nodig.
-      if (!list.length) showMessage(cfg.emptyTitle, cfg.emptyText);
+      if (!list.length && cfg.emptyTitle) showMessage(cfg.emptyTitle, cfg.emptyText);
     }
 
     // Lijst links
