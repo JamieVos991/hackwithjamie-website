@@ -33,3 +33,7 @@ onderwerp: OSINT
 onderwerp: Linux
 - [Crontab Guru](https://crontab.guru/) Een cronschema intypen en in gewone taal zien wanneer het draait.
 - [Crontab Generator](https://crontab-generator.org/) Een cronregel in elkaar klikken in plaats van hem zelf te schrijven.
+
+---
+onderwerp: Phishing
+- [Fraude van 120 miljoen dollar](https://www.justice.gov/usao-sdny/pr/lithuanian-man-sentenced-5-years-prison-theft-over-120-million-fraudulent-business) Persbericht uit 2019 over een echte zaak: 5 jaar cel voor het oplichten van grote bedrijven met nepmails die van een leverancier leken te komen (business email compromise).
