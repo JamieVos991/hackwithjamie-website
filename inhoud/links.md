@@ -41,3 +41,7 @@ onderwerp: Phishing
 ---
 onderwerp: Cryptography
 - [Cipher Decoder](https://www.code.live/tools/cipher-decoder) Tekst versleutelen en ontcijferen met klassieke ciphers, zoals Caesar, Vigenère, Atbash en ROT13.
+
+---
+onderwerp: Data
+- [ASCII, Hex, Binary en Decimal Converter](https://www.rapidtables.com/convert/number/ascii-hex-bin-dec-converter.html) Tekst omrekenen naar hexadecimaal, binair, decimaal en Base64, en weer terug.
