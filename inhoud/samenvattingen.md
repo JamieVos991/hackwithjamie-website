@@ -3189,7 +3189,7 @@ Group Policy                             nee    ja
 Voor grote bedrijven en scholen zijn er ook nog Enterprise en Education.
 
 > [!notitie]
-> Wil je weten welke versie jij hebt? Druk op Windows toets + R, typ `winver` en druk op Enter. Meer over het gebruik van Windows staat in Windows Basics.
+> Wil je weten welke versie jij hebt? Druk op Windows toets + R, typ `winver` en druk op Enter. Hoe je Windows gebruikt, staat in Windows Fundamentals 2.
 
 ## Quiz
 > [!vraag] Waarom richten hackers zich vaak op Windows?
@@ -3203,9 +3203,9 @@ Voor grote bedrijven en scholen zijn er ook nog Enterprise en Education.
 
 ---
 vak: Besturingssystemen
-datum: 2026-12-13
-titel: Windows Basics
-labels: Windows, Besturingssysteem, Verkenner, Taakbeheer, Windows beveiliging, Windows Update, Firewall, Accounts
+datum: 2026-12-30
+titel: Windows Fundamentals 2
+labels: Windows, Windows Basics, Besturingssysteem, Verkenner, Taakbeheer, Windows beveiliging, Windows Update, Firewall, Accounts
 
 ## In het kort
 Elk besturingssysteem werkt net een beetje anders. Windows van Microsoft is het systeem dat de meeste mensen al kennen, van school, werk of thuis.
