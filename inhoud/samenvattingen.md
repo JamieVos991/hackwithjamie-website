@@ -2960,6 +2960,103 @@ Kwaadaardige programma's (malware) kunnen alle drie de delen van de CIA driehoek
 
 ---
 vak: Besturingssystemen
+datum: 2026-12-30
+titel: Windows Fundamentals 3
+labels: Windows, NTFS, File system, FAT16, FAT32, exFAT, HPFS, Journaling, Permissions, Bestandsrechten, EFS, Encryption, ADS, Alternate Data Streams, PowerShell, icacls, Mark of the Web, Malware
+
+## In het kort
+Windows bewaart bestanden met een **file system**: de manier waarop bestanden en mappen op een schijf worden opgeslagen. Moderne versies gebruiken **NTFS**. Daarmee kun je ==per bestand en map bepalen wie wat mag==. NTFS heeft ook een verborgen kant: Alternate Data Streams.
+
+## Welke file systems zijn er?
+- **NTFS**: *New Technology File System*. De standaard voor de schijf waar Windows op staat.
+- **FAT16 en FAT32**: *File Allocation Table*. Ouder en simpel. Je ziet FAT32 nog op USB sticks en geheugenkaarten, omdat bijna elk apparaat het kan lezen.
+- **exFAT**: Een nieuwere versie van FAT voor USB sticks en geheugenkaarten. Kan wel grote bestanden aan.
+- **HPFS**: *High Performance File System*. Een oud systeem dat je bijna niet meer tegenkomt.
+
+### Welke gebruikt jouw computer?
+1. Open Verkenner en ga naar **Deze pc**.
+2. Klik met de rechtermuisknop op de schijf `C:` en kies **Eigenschappen** (*Properties*).
+3. Achter **Bestandssysteem** (*File system*) staat welke het is.
+
+## Wat kan NTFS meer dan FAT32?
+- **Grote bestanden**: Bij FAT32 mag een bestand niet groter zijn dan 4 GB. Bij NTFS kan dat wel.
+- **Permissions**: Je bepaalt per bestand en map wie wat mag.
+- **Compressie**: Bestanden en mappen kleiner opslaan.
+- **Encryption**: Bestanden versleutelen met *Encrypting File System* (EFS). Dit zit niet in Windows Home.
+- **Journaling**: NTFS schrijft in een log welke veranderingen het gaat maken. Valt de stroom uit, dan kan Windows daarmee de schijf herstellen.
+
+> [!let op]
+> Journaling is geen backup. Het zorgt dat het file system blijft kloppen, maar wat je nog niet had opgeslagen, kan gewoon weg zijn.
+
+## Permissions
+Met permissions sta je iets toe of weiger je iets, voor een gebruiker of een hele groep. Er zijn zes standaardrechten:
+
+- **Full control**: Alles, ook de permissions zelf veranderen en eigenaar worden.
+- **Modify**: Lezen, aanpassen en verwijderen.
+- **Read & execute**: Bestanden lezen en programma's starten.
+- **List folder contents**: Zien wat er in een map staat. Dit bestaat alleen voor mappen.
+- **Read**: Alleen bekijken.
+- **Write**: Bij een bestand de inhoud aanpassen, bij een map nieuwe bestanden en mappen maken.
+
+### Permissions bekijken
+1. Klik met de rechtermuisknop op een bestand of map en kies **Eigenschappen** (*Properties*).
+2. Open het tabblad **Beveiliging** (*Security*).
+3. Kies bij **Namen van groepen of gebruikers** (*Group or user names*) wie je wilt bekijken.
+
+In de terminal kan het met `icacls`:
+
+```
+icacls C:\Windows
+```
+
+Achter elke naam staat een afkorting: `F` is Full control, `M` is Modify en `RX` is Read & execute.
+
+> [!security]
+> Geef niemand meer rechten dan nodig is. Heeft iedereen Full control op een map, dan kan malware er ook alles aanpassen. Dit idee heet *least privilege*.
+
+## Alternate Data Streams
+Elk bestand op NTFS heeft een vaste plek voor de inhoud: de stream `$DATA`. Een bestand kan daarnaast extra streams hebben. Die heten **Alternate Data Streams** (ADS).
+
+Je kunt het zien als een envelop met een geheim vakje. Je haalt de brief eruit en denkt dat je alles hebt gezien, maar in het vakje zit nog een briefje. ==Verkenner laat die extra streams niet zien==, en telt ze ook niet mee bij de grootte.
+
+### Zelf proberen in PowerShell
+Dit maakt een bestand met een extra stream die `geheim` heet:
+
+```
+Set-Content notitie.txt "Hallo"
+Set-Content notitie.txt -Stream geheim "Verborgen tekst"
+```
+
+Open je het bestand, dan zie je alleen `Hallo`. Met deze commands vind je de rest:
+
+```
+Get-Item notitie.txt -Stream *
+Get-Content notitie.txt -Stream geheim
+```
+
+- **Get-Item met -Stream**: Laat alle streams van een bestand zien.
+- **Get-Content met -Stream**: Laat de inhoud van één stream zien.
+- **dir /r**: Laat streams zien in de gewone opdrachtprompt (CMD).
+
+### Goed en slecht gebruik
+- **Goed**: Download je een bestand, dan zet je browser er een stream bij die `Zone.Identifier` heet. Daardoor weet Windows dat het van internet komt en kan het je waarschuwen. Dit heet ook wel *Mark of the Web*.
+- **Slecht**: Malware kan er data of code in verstoppen, omdat bijna niemand daar kijkt.
+
+> [!notitie]
+> ADS werkt alleen op NTFS. Kopieer je een bestand naar een USB stick met FAT32 of exFAT, dan verdwijnen de extra streams.
+
+## Quiz
+> [!vraag] Noem twee dingen die NTFS wel kan en FAT32 niet.
+> Bijvoorbeeld permissions instellen, bestanden groter dan 4 GB opslaan, bestanden versleutelen of herstellen met journaling.
+
+> [!vraag] Wat is het verschil tussen Modify en Full control?
+> Met Modify kun je lezen, aanpassen en verwijderen. Met Full control kun je ook de permissions zelf veranderen en eigenaar worden.
+
+> [!vraag] Waarom gebruiken makers van malware Alternate Data Streams?
+> Verkenner laat ze niet zien, dus je kunt er data in verstoppen zonder dat het opvalt.
+
+---
+vak: Besturingssystemen
 datum: 2026-12-14
 titel: Windows CLI Basics
 labels: Windows, CMD, Opdrachtprompt, Terminal, dir, cd, type, whoami, systeminfo, ipconfig, Netwerk
