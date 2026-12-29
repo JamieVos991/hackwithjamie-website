@@ -3057,6 +3057,96 @@ Get-Content notitie.txt -Stream geheim
 
 ---
 vak: Besturingssystemen
+datum: 2026-12-30
+titel: Windows Fundamentals 4
+labels: Windows, Windows map, System32, SysWOW64, Environment variables, windir, Path, hosts, svchost, PowerShell, CMD, Malware, Masquerading
+
+## In het kort
+In de map `C:\Windows` staat het besturingssysteem zelf. De belangrijkste map daarin is **System32**, met ==bestanden waar Windows niet zonder kan==. Met environment variables vindt Windows deze mappen altijd terug, ook als ze op een andere plek staan.
+
+## De Windows map
+Windows staat meestal in `C:\Windows`, maar dat hoeft niet. Bij de installatie kan ook een andere schijf of map gekozen zijn.
+
+Een paar mappen die erin staan:
+- **System32**: De belangrijkste bestanden en tools van Windows.
+- **SysWOW64**: Bestanden voor oudere programma's van 32 bit, op een Windows van 64 bit.
+- **Fonts**: De lettertypes.
+- **Temp**: Tijdelijke bestanden van Windows en programma's.
+- **Logs**: Logbestanden van onderdelen van Windows.
+
+> [!notitie]
+> De namen zijn verwarrend. Op een Windows van 64 bit staan de bestanden van 64 bit in System32, en die van 32 bit in SysWOW64.
+
+## Environment variables
+Een **environment variable** is een naam waarachter Windows informatie bewaart, zoals de plek van een map. Programma's gebruiken die naam in plaats van een vast adres. Zo werken ze ook als Windows ergens anders staat.
+
+Je kunt het vergelijken met "thuis" in je navigatie. Je kiest steeds hetzelfde woord, en het adres erachter kan per persoon anders zijn.
+
+- **%windir%**: De map van Windows, meestal `C:\Windows`.
+- **%USERPROFILE%**: De map van de ingelogde gebruiker, zoals `C:\Users\jamie`.
+- **%TEMP%**: De map met tijdelijke bestanden van de gebruiker.
+- **%PATH%**: Een lijst met mappen waarin Windows naar programma's zoekt.
+
+Er zijn twee soorten: **system** variables gelden voor de hele computer, **user** variables alleen voor één gebruiker.
+
+### Een variable bekijken
+In de opdrachtprompt (CMD) zet je er procenttekens omheen:
+
+```
+echo %windir%
+```
+
+In PowerShell werkt dat niet. Daar gebruik je `$env:`:
+
+```
+$env:windir
+```
+
+Allebei laten ze de map van Windows zien. In Verkenner kun je `%windir%` ook gewoon in de adresbalk typen.
+
+### Waarom werkt een command overal?
+Typ je `ipconfig`, dan hoef je niet te zeggen waar dat programma staat. Windows zoekt het op in de mappen van `%PATH%`, en System32 is er daar één van.
+
+## System32
+In System32 staan bestanden die Windows nodig heeft om te starten en te werken. Ook veel tools staan hier:
+- **cmd.exe**: De opdrachtprompt.
+- **Taskmgr.exe**: Taakbeheer.
+- **ipconfig.exe**: Laat je netwerkinstellingen zien.
+- **svchost.exe**: Draait services van Windows op de achtergrond.
+
+Twee plekken in System32 zijn extra interessant voor cyber security:
+- **config**: Hier staan delen van het register, met onder andere de hashes van wachtwoorden.
+- **drivers\etc\hosts**: Een lijst waarmee je een domeinnaam zelf aan een IP adres koppelt. Past malware die aan, dan kun je op een nepwebsite uitkomen.
+
+> [!security]
+> ==Verwijder of verander niks in System32== als je niet precies weet wat het is. Windows kan daarna stuk zijn. Zegt iemand op internet dat je System32 moet verwijderen om je computer sneller te maken, dan is dat een gemene grap.
+
+### Malware die zich vermomt
+Malware krijgt vaak de naam van een echt Windows bestand, zodat het niet opvalt. Kijk daarom ook waar een bestand staat:
+
+```
+C:\Windows\System32\svchost.exe        normaal
+C:\Users\jamie\Downloads\svchost.exe   verdacht
+C:\Windows\System32\svch0st.exe        verdacht, met een nul in de naam
+```
+
+Dit heet **masquerading**. In Taakbeheer klik je met de rechtermuisknop op een proces en kies je **Bestandslocatie openen** om te zien waar het staat.
+
+> [!let op]
+> Een bestand in System32 is niet automatisch veilig. Heeft een aanvaller administratorrechten, dan kan die er ook bestanden neerzetten.
+
+## Quiz
+> [!vraag] Waarom gebruiken programma's `%windir%` in plaats van `C:\Windows`?
+> Windows kan op een andere schijf of in een andere map staan. De variable wijst altijd naar de goede plek.
+
+> [!vraag] Wat staat er in de map System32?
+> De belangrijkste bestanden en tools van Windows. Verwijder je daar iets, dan kan Windows stuk gaan.
+
+> [!vraag] Je ziet `svchost.exe` draaien vanuit de map Downloads. Waarom is dat verdacht?
+> De echte `svchost.exe` staat in System32. Malware gebruikt vaak de naam van een echt Windows bestand om niet op te vallen.
+
+---
+vak: Besturingssystemen
 datum: 2026-12-14
 titel: Windows CLI Basics
 labels: Windows, CMD, Opdrachtprompt, Terminal, dir, cd, type, whoami, systeminfo, ipconfig, Netwerk
