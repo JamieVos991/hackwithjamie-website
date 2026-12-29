@@ -711,8 +711,43 @@
       if (ranges.length) CSS.highlights.set('zoek', new Highlight(...ranges));
     };
 
+    // Op je plek blijven als de zoekresultaten veranderen, ook als je het zoekveld leegmaakt.
+    // Onthoudt het blok dat je nu leest en schuift de pagina zo dat het op dezelfde hoogte blijft staan.
+    // Op smalle schermen niet: daar staat het zoekveld boven de tekst en zou het tijdens het typen uit beeld schuiven.
+    let place = null;
+    const savePlace = () => {
+      const line = innerHeight * 0.3;
+      const shown = visible();
+      if (!shown.length) return;
+      let unit = shown[0];
+      for (const el of shown) { if (el.getBoundingClientRect().top <= line) unit = el; else break; }
+      let block = unit;
+      for (const el of unit.querySelectorAll('.panels > *, .panels > section > *')) {
+        const box = el.getBoundingClientRect();
+        if (box.height && box.top <= line) block = el;
+      }
+      place = { unit, block, top: block.getBoundingClientRect().top };
+    };
+    const restorePlace = () => {
+      const shown = visible();
+      if (!place || !shown.length) return;
+      const stays = !place.unit.hidden;
+      const unit = stays ? place.unit : shown[0];
+      const row = links.get(unit).parentElement.getBoundingClientRect();
+      const box = days.getBoundingClientRect();
+      if (row.top < box.top || row.bottom > box.bottom) days.scrollTop += row.top - box.top - box.height / 3;
+      if (!stays) unit.scrollIntoView({ block: 'start', behavior: 'instant' });
+      else if (place.block.getClientRects().length) {
+        scrollBy({ top: place.block.getBoundingClientRect().top - place.top, behavior: 'instant' });
+      }
+      track();
+    };
+
     // Zoeken
+    let ready = false;
     q.addEventListener('input', () => {
+      const keep = ready && !narrow.matches;
+      if (keep) savePlace();
       const term = q.value.trim().toLowerCase();
       let shown = 0;
       list.forEach((e) => {
@@ -746,11 +781,12 @@
         else if (!hit && 'zoek' in d.dataset) { d.open = false; delete d.dataset.zoek; }
       });
       mark(term);
+      if (keep) restorePlace();
     });
     document.getElementById('clear-search').addEventListener('click', () => {
       q.value = '';
       q.dispatchEvent(new Event('input'));
-      q.focus();
+      q.focus({ preventScroll: !narrow.matches });
     });
 
     // Zoekwoord onthouden als je de pagina ververst (per pagina, tot je het tabblad sluit)
@@ -760,6 +796,7 @@
     const saved = store((s) => s.getItem(KEY));
     if (saved && !q.value) q.value = saved;
     if (q.value.trim()) q.dispatchEvent(new Event('input'));
+    ready = true;
 
     // Toetsen: k = volgende, j = vorige, / = zoeken
     document.addEventListener('keydown', (e) => {
