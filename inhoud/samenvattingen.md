@@ -3126,6 +3126,83 @@ Met deze gegevens zie je hoe een computer met het netwerk verbonden is. In Linux
 
 ---
 vak: Besturingssystemen
+datum: 2026-12-30
+titel: Windows Fundamentals 1
+labels: Windows, Besturingssysteem, Windows XP, Windows Vista, Windows 7, Windows 8, Windows 10, Windows 11, Windows Server, Home, Pro, End of support, Patch, BitLocker, Remote Desktop, Legacy
+
+## In het kort
+Windows bestaat sinds 1985 en is het meest gebruikte besturingssysteem op desktops en laptops, thuis en bij bedrijven. Daardoor is het ook ==een populair doelwit voor hackers==. Elke versie krijgt een aantal jaar updates. Daarna wordt het steeds onveiliger om die versie te gebruiken.
+
+## Waarom is Windows een doelwit?
+Een aanvaller wil met één stuk malware zoveel mogelijk computers raken. Omdat zoveel mensen en bedrijven Windows gebruiken, levert een aanval daarop het meeste op.
+
+Dat betekent niet dat andere systemen veilig zijn. Ook voor macOS en Linux bestaat malware.
+
+## De versies van Windows
+- **Windows XP** (2001): Heel populair en jarenlang gebruikt, ook door bedrijven.
+- **Windows Vista** (2007): Zag er heel anders uit en had veel problemen. Veel mensen bleven daarom bij XP.
+- **Windows 7** (2009): De opvolger waar veel mensen en bedrijven wel naar overstapten.
+- **Windows 8 en 8.1** (2012 en 2013): Gemaakt met touchscreens in gedachten. Was niet erg geliefd.
+- **Windows 10** (2015): Jarenlang de standaard. De gewone ondersteuning stopte op 14 oktober 2025.
+- **Windows 11** (2021): De huidige versie voor desktops en laptops.
+
+Voor servers is er een aparte versie: **Windows Server**. De nieuwste is Windows Server 2025. Bedrijven gebruiken die bijvoorbeeld om accounts, bestanden en websites te beheren.
+
+## End of support
+Microsoft maakt niet voor altijd updates voor een versie. Op de datum van **end of support** stopt dat. De computer blijft gewoon werken, maar ==nieuwe lekken worden niet meer gedicht==.
+
+> [!security]
+> Een systeem zonder updates wordt elke maand een makkelijker doelwit. Vindt iemand een nieuw lek, dan blijft dat openstaan.
+
+### Voorbeeld: het einde van Windows XP
+In april 2014 stopte de ondersteuning van Windows XP. Veel bedrijven en ziekenhuizen gebruikten het toen nog en moesten snel overstappen naar Windows 7.
+
+Dat was lastig, want alle programma's en apparaten moesten eerst getest worden met de nieuwe versie. Werkte iets niet, dan moest de leverancier het aanpassen of moest het bedrijf een andere leverancier zoeken.
+
+### Waarom blijven bedrijven op een oude versie?
+- Een belangrijk programma of apparaat werkt niet op de nieuwe versie.
+- Overstappen kost veel tijd en geld.
+- Het systeem mag niet uitvallen, zoals een apparaat in een ziekenhuis.
+
+Zo'n oud systeem dat nog steeds wordt gebruikt, heet een **legacy** systeem. Kan het echt niet weg, zet het dan in een apart deel van het netwerk, zodat een aanvaller er lastiger bij kan.
+
+> [!tip]
+> Voor sommige versies kun je na de einddatum nog tijdelijk beveiligingsupdates krijgen, vaak tegen betaling. Dat heet *Extended Security Updates* (ESU). Voor Windows 10 kan dat thuis tot 12 oktober 2027, maar je moet je er wel voor aanmelden.
+
+## Home en Pro
+Thuis kom je vooral twee versies van Windows 11 tegen. Pro heeft alles van Home, met extra functies voor bedrijven:
+
+```
+Functie                                  Home   Pro
+Windows beveiliging en firewall          ja     ja
+BitLocker beheren                        nee    ja
+Je computer overnemen met Remote Desktop nee    ja
+Computer aan een domein koppelen         nee    ja
+Group Policy                             nee    ja
+```
+
+- **BitLocker**: Versleutelt je hele schijf, zodat niemand bij je bestanden kan als je laptop gestolen wordt. Home heeft op veel computers een simpele versie: apparaatversleuteling.
+- **Remote Desktop**: Je computer op afstand bedienen. Met Home kun je wel andere computers overnemen, maar andere computers de jouwe niet.
+- **Domein**: Een netwerk van een organisatie waarin alle computers en accounts vanaf één plek beheerd worden.
+- **Group Policy**: Instellingen en regels die een beheerder voor veel computers tegelijk vastlegt.
+
+Voor grote bedrijven en scholen zijn er ook nog Enterprise en Education.
+
+> [!notitie]
+> Wil je weten welke versie jij hebt? Druk op Windows toets + R, typ `winver` en druk op Enter. Meer over het gebruik van Windows staat in Windows Basics.
+
+## Quiz
+> [!vraag] Waarom richten hackers zich vaak op Windows?
+> Het is het meest gebruikte besturingssysteem op desktops en laptops. Met één aanval kunnen ze dus veel computers raken.
+
+> [!vraag] Wat gebeurt er na de datum van end of support?
+> De computer blijft werken, maar krijgt geen gewone beveiligingsupdates meer. Nieuwe lekken blijven dus openstaan.
+
+> [!vraag] Noem twee functies die Windows 11 Pro wel heeft en Home niet.
+> Bijvoorbeeld BitLocker beheren, je computer laten overnemen met Remote Desktop, een domein gebruiken of Group Policy.
+
+---
+vak: Besturingssystemen
 datum: 2026-12-13
 titel: Windows Basics
 labels: Windows, Besturingssysteem, Verkenner, Taakbeheer, Windows beveiliging, Windows Update, Firewall, Accounts
