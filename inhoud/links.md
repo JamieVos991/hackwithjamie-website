@@ -37,3 +37,7 @@ onderwerp: Linux
 ---
 onderwerp: Phishing
 - [Fraude van 120 miljoen dollar](https://www.justice.gov/usao-sdny/pr/lithuanian-man-sentenced-5-years-prison-theft-over-120-million-fraudulent-business) Persbericht uit 2019 over een echte zaak: 5 jaar cel voor het oplichten van grote bedrijven met nepmails die van een leverancier leken te komen (business email compromise).
+
+---
+onderwerp: Cryptography
+- [Cipher Decoder](https://www.code.live/tools/cipher-decoder) Tekst versleutelen en ontcijferen met klassieke ciphers, zoals Caesar, Vigenère, Atbash en ROT13.
