@@ -3059,10 +3059,10 @@ Get-Content notitie.txt -Stream geheim
 vak: Besturingssystemen
 datum: 2026-12-30
 titel: Windows Fundamentals 4
-labels: Windows, Windows map, System32, SysWOW64, Environment variables, windir, Path, hosts, svchost, PowerShell, CMD, Malware, Masquerading
+labels: Windows, Windows map, System32, SysWOW64, Environment variables, windir, Path, hosts, svchost, PowerShell, CMD, Malware, Masquerading, UAC, User Account Control, Administrator, Rechten
 
 ## In het kort
-In de map `C:\Windows` staat het besturingssysteem zelf. De belangrijkste map daarin is **System32**, met ==bestanden waar Windows niet zonder kan==. Met environment variables vindt Windows deze mappen altijd terug, ook als ze op een andere plek staan.
+In de map `C:\Windows` staat het besturingssysteem zelf. De belangrijkste map daarin is **System32**, met ==bestanden waar Windows niet zonder kan==. Met environment variables vindt Windows deze mappen altijd terug, ook als ze op een andere plek staan. **User Account Control** zorgt dat een programma niet zomaar iets aan het systeem kan veranderen.
 
 ## De Windows map
 Windows staat meestal in `C:\Windows`, maar dat hoeft niet. Bij de installatie kan ook een andere schijf of map gekozen zijn.
@@ -3135,12 +3135,38 @@ Dit heet **masquerading**. In Taakbeheer klik je met de rechtermuisknop op een p
 > [!let op]
 > Een bestand in System32 is niet automatisch veilig. Heeft een aanvaller administratorrechten, dan kan die er ook bestanden neerzetten.
 
+## User Account Control
+De meeste mensen gebruiken Windows thuis met een administrator account. Dat is handig, maar ook een risico. Malware draait namelijk met ==dezelfde rechten als de gebruiker die het opent==. Mag jij alles, dan mag de malware dat ook.
+
+Voor surfen of een document typen heb je die hoge rechten niet nodig. Daarom bestaat **User Account Control** (UAC), sinds Windows Vista. Je kent het als het venster dat vraagt of een app wijzigingen mag aanbrengen aan je apparaat.
+
+### Hoe werkt het?
+1. Je logt in als administrator, maar je programma's draaien met gewone rechten.
+2. Een programma heeft hogere rechten nodig, bijvoorbeeld om iets te installeren.
+3. Windows stopt en vraagt om toestemming.
+4. Zeg je ja, dan krijgt alleen dat programma de hogere rechten. Zeg je nee of doe je niks, dan gaat het niet door.
+
+Je kunt het vergelijken met een sleutel van de kluis die je in een la bewaart. Je mag hem gebruiken, maar je loopt er niet de hele dag mee rond.
+
+### Wat zie je op het scherm?
+- **Administrator**: Je hoeft alleen op **Ja** te klikken.
+- **Standaard gebruiker**: Je moet het wachtwoord van een administrator invullen. Weet je dat niet, dan kun je niet verder.
+- **Schildje op een icoon**: Dit programma gaat om hogere rechten vragen.
+
+Wil je een programma zelf met hogere rechten starten, klik er dan met de rechtermuisknop op en kies **Als administrator uitvoeren** (*Run as administrator*).
+
+> [!notitie]
+> Voor het ingebouwde account dat Administrator heet, staat UAC standaard uit. Alles draait daar meteen met de hoogste rechten. Gebruik dat account dus niet voor dagelijks werk.
+
+> [!security]
+> Krijg je een UAC venster terwijl je zelf niks hebt gestart, klik dan op **Nee**. UAC houdt niet alle malware tegen, want er bestaan manieren om eromheen te komen. Een standaard account voor dagelijks gebruik is daarom veiliger.
+
 ## Quiz
 > [!vraag] Waarom gebruiken programma's `%windir%` in plaats van `C:\Windows`?
 > Windows kan op een andere schijf of in een andere map staan. De variable wijst altijd naar de goede plek.
 
-> [!vraag] Wat staat er in de map System32?
-> De belangrijkste bestanden en tools van Windows. Verwijder je daar iets, dan kan Windows stuk gaan.
+> [!vraag] Wat doet User Account Control?
+> Het vraagt eerst om toestemming als een programma hogere rechten nodig heeft. Zo kan malware niet ongemerkt het hele systeem aanpassen.
 
 > [!vraag] Je ziet `svchost.exe` draaien vanuit de map Downloads. Waarom is dat verdacht?
 > De echte `svchost.exe` staat in System32. Malware gebruikt vaak de naam van een echt Windows bestand om niet op te vallen.

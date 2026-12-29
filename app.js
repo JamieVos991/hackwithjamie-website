@@ -826,6 +826,16 @@
     if (!(box && box.scrollHeight > box.clientHeight)) e.preventDefault();
   }, { passive: false });
 
+  // Menu rechtsboven: sluit met Escape, met een klik ernaast of als je er met Tab uit gaat
+  const menu = document.getElementById('menu');
+  document.addEventListener('click', (e) => { if (!menu.contains(e.target)) menu.open = false; });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !menu.open) return;
+    menu.open = false;
+    menu.querySelector('summary').focus();
+  });
+  menu.addEventListener('focusout', (e) => { if (e.relatedTarget && !menu.contains(e.relatedTarget)) menu.open = false; });
+
   // Naar-boven-knop op smalle schermen
   const toTop = document.getElementById('to-top');
   toTop.hidden = false;
@@ -835,7 +845,7 @@
   syncTop();
   toTop.addEventListener('click', () => {
     scrollTo({ top: 0 });
-    document.querySelector('.switch a').focus({ preventScroll: true });
+    menu.querySelector('summary').focus({ preventScroll: true });
   });
 
   // Kopieerknop op codeblokken. Bij een terminal of Python shell gaan alleen de commando's mee, zonder $ of >>> en zonder uitvoer.

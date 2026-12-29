@@ -2,7 +2,6 @@
  * nav: aside with every day on one spine, a menu under 60rem · signature: the day spine, newest first, the open day marked in amber · states: empty, filtered-empty, full · console: graphite
  * axes: dark/grotesk-sans/chromatic-amber · posture: restrained · contrast: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V4 · weakest: P, a logbook is a known form; gave each day one large date in the measured face so the record itself is the page */
-/* Hallmark · waive 24b · .switch a padding 13px around a 10px cap-trimmed line · centres the page buttons optically in a 36px box */
 @import url("./tokens.css");
 @import url("./base.css");
 
@@ -13,7 +12,7 @@ html { scroll-behavior: smooth; }
 /* ---------- shell ---------- */
 .shell {
   display: grid;
-  grid-template-columns: 19rem minmax(0, 1fr);
+  grid-template-columns: 20rem minmax(0, 1fr);
   min-height: 100dvh;
 }
 
@@ -26,8 +25,8 @@ html { scroll-behavior: smooth; }
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: var(--space-lg);
-  padding: var(--space-xl) var(--space-lg) var(--space-lg);
+  gap: var(--space-md);
+  padding: 2rem;
   background: var(--color-paper-3);
   border-inline-end: var(--rule-hair) solid var(--color-rule);
   scrollbar-width: thin;
@@ -161,38 +160,79 @@ kbd {
   border-radius: 4px;
 }
 
-/* ---------- wisselen tussen pagina's ---------- */
-.switch {
+/* ---------- menu: wisselen tussen pagina's ---------- */
+/* Staat rechtsboven in de marge naast de tekst (64px breed), dus de knop van 48px bedekt nooit iets. */
+.menu { position: fixed; top: var(--space-md); right: var(--space-xs); z-index: var(--z-sticky-nav); }
+.menu summary {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  /* De 1px-naden tussen de knoppen zijn de achtergrond die door de gap heen schijnt. */
-  gap: var(--rule-hair);
-  background: var(--color-rule);
-  border: var(--rule-hair) solid var(--color-rule);
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-inline-start: auto;
+  color: var(--color-ink);
+  background: var(--color-paper-2);
+  border: var(--rule-hair) solid var(--color-rule-2);
   border-radius: var(--radius-pill);
-  overflow: hidden;
+  cursor: pointer;
+  list-style: none;
+  transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+}
+.menu summary::-webkit-details-marker { display: none; }
+.menu summary:hover { background: var(--color-rule); }
+.menu summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+/* Drie streepjes van verschillende lengte, de middelste oranje. Bij hover groeien ze naar dezelfde lengte,
+   en als het menu open is, schuift de middelste weg en vormen de andere twee een oranje kruisje. */
+.menu-bars {
+  position: relative;
+  width: 24px;
+  height: 2px;
+  background: linear-gradient(var(--color-accent), var(--color-accent)) no-repeat left / 55% 100%;
+  transition: background-size var(--dur-short) var(--ease-out);
+}
+.menu-bars::before, .menu-bars::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--color-ink);
+  transition: transform var(--dur-long) var(--ease-out), width var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+}
+.menu-bars::before { transform: translateY(-7px); }
+.menu-bars::after { width: 80%; transform: translateY(7px); }
+.menu summary:hover .menu-bars { background-size: 100% 100%; }
+.menu summary:hover .menu-bars::after { width: 100%; }
+.menu[open] summary { border-color: var(--color-accent); }
+.menu[open] .menu-bars, .menu[open] summary:hover .menu-bars { background-size: 0 100%; }
+.menu[open] .menu-bars::before, .menu[open] .menu-bars::after { width: 100%; background: var(--color-accent); }
+.menu[open] .menu-bars::before { transform: rotate(45deg); }
+.menu[open] .menu-bars::after { transform: rotate(-45deg); }
+
+.switch {
+  position: absolute;
+  top: calc(100% + var(--space-xs));
+  right: 0;
+  width: 13rem;
+  padding: var(--space-2xs);
+  background: var(--color-paper-2);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  border-radius: var(--radius-card);
 }
 .switch a {
-  /* De regel wordt bijgesneden tot hoofdletterhoogte (10px), met 13px erboven en eronder:
-     zo staan de zichtbare letters precies in het midden van de 36px hoge knop.
-     De zes knoppen staan in 3 rijen van 2, allemaal even breed. */
-  display: block;
-  padding: 13px var(--space-2xs);
-  font-size: var(--text-sm);
-  line-height: 1;
-  text-box: trim-both cap alphabetic;
-  text-align: center;
-  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-sm);
   font-weight: 500;
-  color: var(--color-muted);
+  color: var(--color-ink-2);
   text-decoration: none;
-  background: var(--color-paper);
+  border-radius: var(--radius-pill);
   transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
 }
-.switch a:hover { color: var(--color-ink); background: var(--color-paper-2); }
-.switch a:active { background: var(--color-rule); }
+.switch a:hover { color: var(--color-ink); background: var(--color-rule); }
+.switch a:active { background: var(--color-rule-2); }
 .switch a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
-.switch a[aria-current="page"] { color: var(--color-ink); background: var(--color-paper-2); box-shadow: inset 0 -2px 0 var(--color-accent); }
+.switch a[aria-current="page"] { color: var(--color-accent); }
 
 /* ---------- main ---------- */
 .main { padding: var(--space-2xl) var(--gutter) var(--space-3xl); }
@@ -467,6 +507,9 @@ pre.log {
 /* ---------- narrow: the aside becomes a menu ---------- */
 @media (max-width: 60rem) {
   .shell { grid-template-columns: minmax(0, 1fr); }
+  /* Hier is geen marge naast de tekst, dus de knop scrollt mee naar boven */
+  .menu { position: absolute; right: var(--gutter); }
+  .who { padding-inline-end: 60px; }
   .aside {
     position: static;
     height: auto;
