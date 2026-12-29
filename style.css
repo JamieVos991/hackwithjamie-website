@@ -290,6 +290,8 @@ kbd {
   border-radius: var(--radius-pill);
   transition: border-color var(--dur-short) var(--ease-out);
 }
+/* Certificaten altijd op volledige breedte, zonder balken aan de zijkant */
+[data-page="certificaten"] .shot img { height: auto; max-height: none; }
 .shot a:hover img { border-color: var(--color-rule-2); }
 .shot figcaption { margin-top: var(--space-xs); font-size: var(--text-sm); color: var(--color-muted); }
 .shot.is-missing { padding: var(--space-md); border: var(--rule-hair) dashed var(--color-rule-2); border-radius: var(--radius-pill); }
