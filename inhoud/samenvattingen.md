@@ -106,6 +106,8 @@ Alice wist alleen de naam van de pizzeria, niet waar die zat. Bob typte "Luigi's
 
 **DNS** (Domain Name System) doet hetzelfde voor computers: je geeft de naam van een website, en DNS zoekt het **IP adres** van de server erbij. Een IP adres is het huisadres van een computer op het netwerk.
 
+Hoe dat precies werkt, lees je in [DNS Basics](#s-dns-basics).
+
 ## Quiz
 > [!vraag] Wat is het verschil tussen een request en een response?
 > Een request is de vraag van de client aan de server. De response is het antwoord van de server, dat ook een foutmelding kan zijn.
@@ -2013,6 +2015,119 @@ Die twee adressen zijn van de switch zelf. Elk VLAN heeft er één nodig om bij 
 
 > [!vraag] Waarom zet je twee afdelingen in een apart VLAN?
 > Ze kunnen dan niet zomaar bij elkaar, ook al hangen ze aan dezelfde switch. Dat is veiliger, en ze kunnen allebei nog wel het internet op.
+
+---
+vak: Netwerken
+datum: 2026-12-30
+titel: DNS Basics
+labels: Netwerken, DNS, Domain Name System, IP adres, Domeinnaam, Subdomein, TLD, Resolver, Root server, Authoritative server, Nameserver, A record, AAAA, CNAME, MX, TXT, NS, TTL, Cache, nslookup, dig, DNS spoofing, DNS tunneling, DNSSEC
+
+## In het kort
+Computers vinden elkaar met een IP adres, maar mensen onthouden liever een naam. **DNS** (Domain Name System) ==zoekt bij een naam het juiste IP adres==. Je kunt het vergelijken met de contacten in je telefoon: je kiest een naam en je telefoon weet het nummer.
+
+DNS gebruikt poort 53. Meestal gaat dat via UDP, omdat het snel is. Bij grote antwoorden wordt TCP gebruikt.
+
+## Hoe is een domeinnaam opgebouwd?
+Een domeinnaam ==lees je van rechts naar links==. Neem `blog.voorbeeld.nl`:
+- `.nl`: Het **TLD** (Top Level Domain), het laatste deel van de naam.
+- `voorbeeld`: Het domein dat iemand heeft geregistreerd.
+- `blog`: Een **subdomein**. Die maak je zelf aan, zoveel als je wilt.
+
+Er zijn twee soorten TLD's:
+- **ccTLD**: Hoort bij een land, zoals `.nl` en `.be`.
+- **gTLD**: Hoort niet bij een land, zoals `.com`, `.org` en `.dev`.
+
+> [!let op]
+> Kijk bij een link altijd naar het stuk vlak voor en na de laatste punt. `voorbeeld.nl.inloggen.com` is niet van voorbeeld.nl, maar van `inloggen.com`. Bij adressen als `.co.uk` hoort er nog een deel bij.
+
+## Wat gebeurt er als je een website opent?
+Je typt `voorbeeld.nl` in je browser. Dan gebeurt dit:
+1. Je computer kijkt eerst in zijn eigen **cache** of hij het adres nog weet. Ook het bestand `hosts` telt mee.
+2. Zo niet, dan vraagt hij het aan de **resolver**. Die is meestal van je internetprovider.
+3. Weet de resolver het ook niet, dan vraagt hij het aan een **root server**. Die weet welke servers over `.nl` gaan.
+4. De resolver vraagt het aan de **TLD server** van `.nl`. Die weet welke nameservers bij `voorbeeld.nl` horen.
+5. De resolver vraagt het aan de **authoritative server** van `voorbeeld.nl`. Die geeft het IP adres.
+6. De resolver bewaart het antwoord en stuurt het naar je computer. Je browser kan nu verbinding maken.
+
+Dit duurt meestal maar een paar milliseconden.
+
+### De servers
+- **Resolver**: Zoekt het antwoord voor jou op. Bekende openbare resolvers zijn `1.1.1.1` van Cloudflare en `8.8.8.8` van Google.
+- **Root server**: Het beginpunt. Verwijst door naar de juiste TLD server.
+- **TLD server**: Kent alle domeinen onder één TLD, zoals `.nl`.
+- **Authoritative server**: Heeft het echte antwoord, want hier staan de records van het domein. Heet ook wel **nameserver**.
+
+## DNS records
+De gegevens van een domein staan in **records**. Elk soort record heeft een eigen doel:
+- **A**: Het IPv4 adres dat bij de naam hoort.
+- **AAAA**: Het IPv6 adres dat bij de naam hoort.
+- **CNAME**: Verwijst naar een andere naam in plaats van naar een IP adres.
+- **MX**: Welke server de mail voor dit domein ontvangt.
+- **TXT**: Vrije tekst, bijvoorbeeld om te bewijzen dat een domein van jou is of om nep mail tegen te gaan (SPF).
+- **NS**: Welke nameservers bij dit domein horen.
+
+Zo kan dat er samen uitzien:
+
+```
+naam                soort   waarde
+voorbeeld.nl        A       203.0.113.25
+www.voorbeeld.nl    CNAME   voorbeeld.nl
+voorbeeld.nl        MX      mail.voorbeeld.nl
+voorbeeld.nl        TXT     "v=spf1 mx -all"
+```
+
+## Cache en TTL
+Zonder cache moet elke vraag opnieuw langs alle servers. Daarom bewaren je computer en de resolver het antwoord een tijdje. Hoelang, staat in de **TTL** (Time To Live), in seconden. Een TTL van 3600 is dus een uur.
+
+Pas je een record aan, dan ==zien sommige mensen nog het oude adres== tot de TTL voorbij is. Je website lijkt dan stuk, terwijl je instellingen al goed staan.
+
+> [!tip]
+> Je maakt de DNS cache van Windows zelf leeg met `ipconfig /flushdns`.
+
+## Zelf een domein opzoeken
+Met `nslookup` vraag je een adres op. Dat werkt op Windows, Linux en macOS:
+
+```
+C:\Users\Jamie>nslookup voorbeeld.nl
+Server:  router
+Address:  192.168.1.1
+
+Non-authoritative answer:
+Name:    voorbeeld.nl
+Address:  203.0.113.25
+```
+
+**Non-authoritative** betekent dat het antwoord van een resolver komt, en niet van de nameserver van het domein zelf.
+
+Je kunt ook om een bepaald soort record vragen:
+- `nslookup -type=mx voorbeeld.nl`: Welke server de mail ontvangt.
+- `nslookup voorbeeld.nl 1.1.1.1`: De vraag aan een andere resolver stellen.
+- `dig voorbeeld.nl`: Hetzelfde idee op Linux en macOS, met meer details zoals de TTL.
+
+## DNS en security
+Bijna alles begint met een DNS lookup, dus het is interessant voor aanvallers en verdedigers.
+- **DNS spoofing**: Een aanvaller geeft een vals antwoord, zodat je op een nep website komt terwijl het adres in je browser klopt. Dit heet ook wel cache poisoning als het valse antwoord in de cache van een resolver komt.
+- **DNS tunneling**: Malware verstopt gestolen gegevens in DNS requests. Dat valt minder op, omdat DNS bijna overal is toegestaan.
+- **Domain hijacking**: Een aanvaller krijgt toegang tot het account waar het domein is geregistreerd en past de records aan.
+- **Subdomain takeover**: Een subdomein verwijst nog naar een dienst die niet meer wordt gebruikt. Een aanvaller maakt die dienst opnieuw aan en krijgt zo het subdomein in handen.
+
+Zo bescherm je het:
+- **DNSSEC**: Zet een digitale handtekening onder records, zodat een vals antwoord opvalt. Het versleutelt niks.
+- **DNS over HTTPS**: Versleutelt je DNS requests, zodat anderen op het netwerk niet kunnen meelezen.
+- **MFA**: Zet dit aan op het account van je domein, want wie daar in kan, kan je hele website omleiden.
+
+> [!security]
+> DNS logs zijn handig bij een onderzoek. Vraagt een computer steeds lange, willekeurige subdomeinen op, dan kan dat DNS tunneling zijn.
+
+## Quiz
+> [!vraag] Wat is het verschil tussen een resolver en een authoritative server?
+> Een resolver zoekt het antwoord voor jou op. De authoritative server heeft het echte antwoord, want daar staan de records van het domein.
+
+> [!vraag] Wat is het verschil tussen een A record en een CNAME record?
+> Een A record wijst een naam naar een IPv4 adres. Een CNAME verwijst naar een andere naam.
+
+> [!vraag] Je hebt een DNS record aangepast, maar een vriend ziet nog de oude website. Hoe kan dat?
+> Het oude antwoord staat nog in een cache. Pas als de TTL voorbij is, wordt het nieuwe adres opgehaald.
 
 ---
 vak: Cyber Security
