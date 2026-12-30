@@ -2133,6 +2133,146 @@ Zo bescherm je het:
 > Het oude antwoord staat nog in een cache. Pas als de TTL voorbij is, wordt het nieuwe adres opgehaald.
 
 ---
+vak: Netwerken
+datum: 2026-12-30
+titel: Wireshark
+labels: Netwerken, Wireshark, Packet, Packet capture, pcap, pcapng, Display filter, Capture filter, Follow Stream, HTTP, User-Agent, Authorization, Basic authentication, Base64, SOC, Sniffing, Beaconing, C2, Command and Control
+
+## In het kort
+**Wireshark** is een gratis programma waarmee je ==netwerkverkeer packet voor packet bekijkt==. Je ziet wie met wie praat, met welk protocol en wat er verstuurd wordt. Het wordt gebruikt om storingen te zoeken en om aanvallen te onderzoeken.
+
+Een bestand met opgenomen verkeer heet een **packet capture**. Het eindigt meestal op `.pcap` of `.pcapng`. Je kunt zo'n bestand openen, of zelf verkeer opnemen. Je ziet dan vooral het verkeer van je eigen computer, want een switch stuurt dat van anderen niet naar jou.
+
+> [!let op]
+> Neem alleen verkeer op in je eigen netwerk, in een lab of als je toestemming hebt. Het verkeer van anderen afluisteren is strafbaar.
+
+## Het scherm
+Wireshark heeft drie delen:
+- **Packet list**: De lijst met alle packets, één per regel. Hier werk je het meest.
+- **Packet details**: De details van het packet dat je hebt aangeklikt, verdeeld per layer (zie [OSI Model](#s-osi-model)).
+- **Packet bytes**: De ruwe data van dat packet. Die heb je in het begin bijna nooit nodig.
+
+### De kolommen
+- **No.**: Het nummer van het packet in de capture.
+- **Time**: Wanneer het is opgenomen, standaard in seconden vanaf het begin.
+- **Source**: Het adres van de verzender, meestal een IP adres.
+- **Destination**: Het adres van de ontvanger.
+- **Protocol**: Het protocol, zoals HTTP of DNS.
+- **Length**: Hoe groot het packet is, in bytes.
+- **Info**: Een korte samenvatting van wat het packet doet.
+
+Zo kan de lijst eruitzien:
+
+```
+No.  Time   Source         Destination    Protocol  Info
+1    0.000  192.168.1.25   192.168.1.1    DNS       query A voorbeeld.nl
+2    0.012  192.168.1.1    192.168.1.25   DNS       response A 203.0.113.25
+3    0.034  192.168.1.25   203.0.113.25   HTTP      GET / HTTP/1.1
+4    0.058  203.0.113.25   192.168.1.25   HTTP      HTTP/1.1 200 OK
+```
+
+## Filteren
+In een capture staan vaak duizenden packets, en de meeste heb je niet nodig. Boven de lijst zit een balk voor een **display filter**. Typ een filter en druk op Enter. Groen betekent dat het filter klopt, rood dat er een fout in zit.
+
+Een display filter ==verwijdert niks==. De andere packets zijn alleen verborgen. Maak de balk leeg en je ziet ze weer.
+
+Handige filters:
+- `http`: Alleen HTTP.
+- `dns`: Alleen DNS.
+- `ip.addr == 192.168.1.25`: Alles van en naar dit IP adres.
+- `ip.src == 192.168.1.25`: Alleen wat dit IP adres verstuurt.
+- `ip.dst == 192.168.1.25`: Alleen wat dit IP adres ontvangt.
+- `tcp.port == 443`: Alles op TCP poort 443.
+- `http.request.method == "POST"`: Requests die iets versturen, zoals een formulier.
+- `http.request.uri == "/login"`: Requests naar precies deze pagina.
+- `http.request.uri contains "login"`: Requests met dit woord ergens in het adres.
+- `http.response.code == 401`: Responses waarbij het inloggen niet is gelukt.
+- `frame contains "wachtwoord"`: Packets waar deze tekst ergens in staat. Let op hoofdletters, want die tellen mee.
+
+Met `&&` moeten beide filters kloppen, met `||` minstens één:
+
+```
+ip.src == 192.168.1.25 && http
+```
+
+> [!tip]
+> Vindt `frame contains` niks, dan kan de tekst versleuteld, ingepakt of in Base64 geschreven zijn, of over meerdere packets verdeeld.
+
+> [!notitie]
+> Er bestaat ook een **capture filter**. Dat stel je in voordat je begint met opnemen. Wat er niet doorheen komt, wordt niet opgeslagen en krijg je dus ook niet meer terug.
+
+## Een heel gesprek lezen
+Eén packet is maar een klein stukje van een gesprek. Met **Follow Stream** zet Wireshark alle stukjes achter elkaar, zodat je de request en de response samen kunt lezen:
+1. Klik met de rechtermuisknop op een packet.
+2. Kies **Follow** en daarna **HTTP Stream** of **TCP Stream**.
+3. Er opent een venster met het hele gesprek.
+
+> [!tip]
+> Na Follow Stream staat er vanzelf een filter in de balk. Zie je daarna bijna geen packets meer, maak de balk dan leeg.
+
+## User-Agent
+In een HTTP request staat meestal een **User-Agent**. Die header vertelt welk programma de request heeft verstuurd. Bij een browser ziet dat er ongeveer zo uit:
+
+```
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36
+```
+
+Scripts en tools hebben vaak een eigen User-Agent, zoals `curl/8.5.0` of `python-requests/2.32.3`. Zo zie je soms snel welk verkeer niet van een gewone bezoeker komt.
+
+> [!let op]
+> Een User-Agent is makkelijk te vervalsen. Een normale User-Agent bewijst dus niet dat het een gewone bezoeker is.
+
+## Inloggegevens in een request
+Sommige websites gebruiken **Basic authentication**. Je browser stuurt je username en wachtwoord dan mee in de header `Authorization`:
+
+```
+Authorization: Basic amFtaWU6Z2VoZWltMTIz
+```
+
+Dat lijkt versleuteld, maar het is **Base64**. ==Base64 is geen encryption==: het is een andere manier om tekst op te schrijven. Je hebt geen key nodig om het terug te lezen. Hier staat `jamie:geheim123`.
+
+In Wireshark hoef je dat niet zelf om te zetten:
+1. Klik op het packet met de login.
+2. Open in de packet details **Hypertext Transfer Protocol**.
+3. Open daaronder **Authorization**. Bij **Credentials** staan de leesbare gegevens.
+
+Wil je weten of het inloggen gelukt is, kijk dan naar de response. Bij `401` is het geweigerd, bij `200` is het meestal gelukt.
+
+> [!security]
+> Dit werkt alleen als het verkeer niet versleuteld is. Bij HTTPS zie je wel de IP adressen en vaak de naam van de website, maar niet de inhoud. Log daarom nooit in op een website met alleen HTTP.
+
+## Beaconing
+Een besmette computer meldt zich vaak steeds opnieuw bij de server van de aanvaller, om te vragen of er nieuwe opdrachten zijn. Dat heet **beaconing**. De server van de aanvaller heet een **C2 server** (*Command and Control*).
+
+In Wireshark kan dat er zo uitzien:
+
+```
+Time      Source         Destination    Info
+0.000     192.168.1.25   203.0.113.25   GET /checkin?id=1
+60.021    192.168.1.25   203.0.113.25   GET /checkin?id=2
+120.018   192.168.1.25   203.0.113.25   GET /checkin?id=3
+```
+
+Je herkent het aan een paar dingen:
+- **Vaste tussentijd**: De requests komen ==steeds na ongeveer dezelfde tijd==, hier elke minuut.
+- **Zelfde bestemming**: Het verkeer gaat steeds naar hetzelfde adres.
+- **Kleine requests**: Ze lijken veel op elkaar en bevatten weinig data.
+- **Op rare tijden**: Het gaat ook door als niemand de computer gebruikt.
+
+> [!notitie]
+> Niet elk vast patroon is malware. Ook updates, mail en chatapps vragen regelmatig of er iets nieuws is. Zoek dus altijd uit van wie het adres is. Slimme malware wisselt de tussentijd juist af, zodat het minder opvalt.
+
+## Quiz
+> [!vraag] Wat is het verschil tussen een display filter en een capture filter?
+> Een display filter verbergt packets die je niet wilt zien. Een capture filter bepaalt vooraf wat er wordt opgenomen, dus de rest krijg je niet terug.
+
+> [!vraag] Wat is beaconing, en hoe herken je het?
+> Een besmette computer meldt zich steeds bij de server van de aanvaller. Je herkent het aan kleine requests naar hetzelfde adres, met steeds ongeveer dezelfde tussentijd.
+
+> [!vraag] Waarom is Base64 geen beveiliging?
+> Het is geen encryption. Iedereen kan het zonder key of wachtwoord weer leesbaar maken.
+
+---
 vak: Cyber Security
 datum: 2026-12-24
 titel: OSINT
