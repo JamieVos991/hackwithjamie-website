@@ -252,7 +252,9 @@
         }
         const terms = items.map((it) => /^\*\*([^*]+)\*\*\s*[:–-]\s*(.+)$/.exec(it) || /^(`[^`]+`)\s*:\s*(.+)$/.exec(it));
         if (!ordered && terms.every(Boolean)) {
-          out.push('<dl class="terms">' + terms.map((m) => '<div><dt>' + inline(m[1]) + '</dt><dd>' + inline(m[2]) + '</dd></div>').join('') + '</dl>');
+          // Past een stuk code niet in de smalle kolom, dan krijgt de hele lijst een bredere opmaak
+          const long = terms.some((m) => /^`[^`]{17,}`$/.test(m[1]));
+          out.push('<dl class="terms' + (long ? ' terms-code' : '') + '">' + terms.map((m) => '<div><dt>' + inline(m[1]) + '</dt><dd>' + inline(m[2]) + '</dd></div>').join('') + '</dl>');
         } else {
           const tag = ordered ? 'ol' : 'ul';
           out.push('<' + tag + '>' + items.map((it) => '<li>' + inline(it) + '</li>').join('') + '</' + tag + '>');

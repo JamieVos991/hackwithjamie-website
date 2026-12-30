@@ -345,6 +345,16 @@ kbd {
 .terms dt { font-weight: 500; color: var(--color-ink); }
 .terms dd { margin: 0; color: var(--color-ink-2); }
 @media (max-width: 40rem) { .terms > div { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); } }
+/* Lijst met lange code: de eerste kolom is zo breed als de langste code, zodat niks afbreekt.
+   Is het scherm daar te smal voor, dan staat de uitleg onder de code. */
+.terms-code { gap: var(--space-md); }
+.terms-code > div { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); }
+.terms-code dt code { -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+@media (min-width: 80rem) {
+  .terms-code { grid-template-columns: max-content minmax(0, 1fr); gap: var(--space-sm) var(--space-lg); }
+  .terms-code > div { grid-column: 1 / -1; grid-template-columns: subgrid; gap: 0 var(--space-lg); }
+  .terms-code dt { white-space: nowrap; }
+}
 
 /* Quizvragen: > [!vraag] De vraag, met het antwoord eronder. Klik op de vraag en het antwoord klapt open. */
 .vraag { border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-card); background: var(--color-paper); }
