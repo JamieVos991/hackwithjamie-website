@@ -3073,6 +3073,253 @@ Gebruik ze daarom samen, en let altijd op wat je downloadt.
 > De sleutel staat op dezelfde computer. Malware die onder jouw account draait, kan die ook gebruiken.
 
 ---
+vak: Cyber Security
+datum: 2026-12-30
+titel: Digital Forensics
+labels: Cyber Security, Digital Forensics, Forensisch onderzoek, Bewijs, Magic bytes, File signature, Bestandstype, Hexadecimaal, Hex editor, file, xxd, hexedit, sha256sum, JPEG, PNG, PDF, ZIP, Metadata, EXIF, exiftool, GPS, strings, binwalk, unzip, Steganography, Verborgen bestanden
+
+## In het kort
+Bij **digital forensics** onderzoek je computers en bestanden om te achterhalen wat er gebeurd is. Aanvallers proberen hun sporen soms te verbergen door een bestand te beschadigen. Het opent dan niet meer en lijkt waardeloos, maar ==de data zelf is vaak nog heel==. Kun je het bestand weer openen, dan vertelt de metadata je vaak nog meer. Soms zit er zelfs een ander bestand in verstopt.
+
+## Magic bytes
+De naam van een bestand zegt niet wat het is. Iedereen kan `foto.jpg` hernoemen naar `foto.pdf`, en de inhoud verandert dan niet.
+
+De meeste bestandstypes beginnen met een paar vaste bytes: de **magic bytes**, ook wel **file signature**. ==Dat is de ID kaart van het bestand.== Je schrijft ze [hexadecimaal](#s-data-representation).
+
+```
+Type    Magic bytes    Leesbare tekst
+JPEG    FF D8 FF       JFIF of Exif
+PNG     89 50 4E 47    PNG
+PDF     25 50 44 46    %PDF
+ZIP     50 4B 03 04    PK
+```
+
+- Bij PNG, PDF en ZIP is de leesbare tekst een deel van de magic bytes zelf. `50 4E 47` is bijvoorbeeld `PNG` in ASCII.
+- Bij JPEG staat `JFIF` of `Exif` een paar bytes verder. Die tekst kan er dus nog staan als de magic bytes weg zijn.
+- Een `.docx` of `.xlsx` begint ook met `PK`, want dat is eigenlijk een ZIP bestand.
+- Gewone tekstbestanden, zoals `.txt`, hebben geen magic bytes.
+
+> [!security]
+> Aanvallers gebruiken dit ook andersom. Een programma kan `factuur.pdf` heten, maar begint dan nog steeds met `4D 5A` (`MZ`), de magic bytes van een Windows programma. Vertrouw dus niet op de naam.
+
+## Een beschadigd bestand herkennen
+Zijn de magic bytes beschadigd, dan herkennen veel programma's het bestand niet meer en openen ze het niet. Met twee commando's in Linux zie je wat er aan de hand is.
+
+`file` kijkt naar de inhoud en vertelt welk type het is:
+
+```bash
+file bewijs
+```
+
+```
+bewijs: data
+```
+
+`data` betekent dat `file` het type niet herkent. Het bestand kan beschadigd zijn, maar ook versleuteld of van een onbekend type.
+
+`xxd` laat de bytes zelf zien. Met `head -2` krijg je alleen de eerste twee regels:
+
+```bash
+xxd bewijs | head -2
+```
+
+Dit is de eerste regel van een beschadigde PNG:
+
+```
+00000000: 0050 4e47 0d0a 1a0a 0000 000d 4948 4452  .PNG........IHDR
+```
+
+- **Links**: De positie in het bestand.
+- **Midden**: De bytes in hexadecimaal.
+- **Rechts**: Dezelfde bytes als tekst. Een punt is een byte die je niet als tekst kunt laten zien.
+
+De eerste byte is `00`, maar daarna staat er `50 4E 47`. In de tabel hoort dat bij PNG, en die begint met `89`. Alleen de eerste byte is dus overschreven.
+
+### Twee manieren om het type te vinden
+- **Een deel is nog over**: Vergelijk de bytes die er nog staan met de tabel.
+- **Alles is gewist**: Zoek rechts naar leesbare tekst, zoals `JFIF`. Zoek dat type op in de tabel en zet de magic bytes terug.
+
+## Het bestand repareren
+Werk altijd op een kopie. Het origineel is bewijs en mag niet veranderen:
+
+```bash
+cp bewijs kopie
+sha256sum bewijs kopie
+```
+
+`sha256sum` berekent een hash. Zijn de twee hashes gelijk, dan is de kopie precies hetzelfde. Later kun je er ook mee laten zien dat het origineel niet is aangepast.
+
+Met een **hex editor** pas je losse bytes aan:
+
+```bash
+hexedit kopie
+```
+
+1. Ga met de pijltjestoetsen naar de byte die fout is. Je begint op de eerste.
+2. Typ de goede waarde eroverheen, hier `89`.
+3. Druk op **Ctrl + X** en daarna op **Y** om op te slaan.
+
+Met **Ctrl + C** stop je zonder op te slaan. Controleer daarna of het gelukt is:
+
+```bash
+file kopie
+```
+
+```
+kopie: PNG image data, 800 x 600, 8-bit/color RGB, non-interlaced
+```
+
+> [!let op]
+> Typ over de oude bytes heen en voeg geen bytes toe. Anders schuift de rest van het bestand op en werkt het alsnog niet.
+
+## Metadata van een foto
+Een foto bewaart meer dan alleen het beeld. Camera's en telefoons schrijven er vanzelf **metadata** bij, zoals de datum, het toestel en soms de plek. Bij foto's heet dat **EXIF** (*Exchangeable Image File Format*). In een onderzoek zie je zo ==wanneer en waar een foto is gemaakt==.
+
+Met `exiftool` lees je alles uit:
+
+```bash
+exiftool foto.jpg
+```
+
+Dat is vaak een lange lijst. Vraag daarom alleen op wat je nodig hebt:
+
+```bash
+exiftool -DateTimeOriginal -GPSPosition foto.jpg
+```
+
+```
+Date/Time Original              : 2026:12:30 14:12:09
+GPS Position                    : 40 deg 41' 21.12" N, 74 deg 2' 40.20" W
+```
+
+- **Date/Time Original**: Wanneer de foto is gemaakt, volgens de klok van het toestel.
+- **GPS Position**: Waar de foto is gemaakt, in graden, minuten en seconden.
+
+### De plek opzoeken op een kaart
+Een kaart werkt het makkelijkst met decimale getallen. Die krijg je met `-c "%.6f"`, dus met zes cijfers achter de punt:
+
+```bash
+exiftool -c "%.6f" -GPSPosition foto.jpg
+```
+
+```
+GPS Position                    : 40.689200 N, 74.044500 W
+```
+
+Zo zet je dat om:
+1. Schrijf eerst de **latitude** (noord of zuid) en daarna de **longitude** (oost of west).
+2. Zet een min voor het getal bij **S** (zuid) en **W** (west). Bij **N** en **E** hoeft dat niet.
+3. Haal de letters weg en plak het resultaat in bijvoorbeeld Google Maps.
+
+```
+40.689200, -74.044500
+```
+
+Dit is het Vrijheidsbeeld in New York. Vergeet je de min, dan kom je aan de andere kant van de wereld uit.
+
+> [!let op]
+> Metadata is een aanwijzing, geen bewijs. Iedereen kan het aanpassen, en de klok van een toestel kan verkeerd staan. Vergelijk het dus met andere sporen, zoals logs.
+
+> [!notitie]
+> Zie je geen metadata, dan is dat niet meteen verdacht. Veel sociale media en chatapps halen het weg bij het uploaden. Hoe je dat zelf doet, staat bij [OSINT](#s-osint--metadata).
+
+## Verborgen bestanden
+In een gewone foto kan nog een heel bestand zitten. Aanvallers plakken bijvoorbeeld een ZIP bestand achter een foto. ==De foto opent dan nog gewoon==, want een programma voor foto's stopt met lezen waar de foto eindigt. Informatie verstoppen in iets onschuldigs heet **steganography**.
+
+### Leesbare tekst zoeken
+`strings` laat alle leesbare tekst in een bestand zien:
+
+```bash
+strings foto.jpg
+```
+
+```
+JFIF
+Exif
+...
+notitie.txt
+notitie.txt
+```
+
+De meeste regels zijn onzin die toevallig op tekst lijkt. Let op dingen die niet in een foto horen: een bestandsnaam, een wachtwoord, een IP adres of een zin. Hier valt `notitie.txt` op. Een ZIP bestand bewaart elke naam twee keer, dus daarom staat hij er dubbel.
+
+Is de lijst te lang, dan laat je korte stukjes weg of zoek je op een woord:
+
+```bash
+strings -n 8 foto.jpg
+strings foto.jpg | grep -i "pass"
+```
+
+### Een bestand in een bestand vinden
+`binwalk` zoekt in het hele bestand naar magic bytes van andere bestanden:
+
+```bash
+binwalk foto.jpg
+```
+
+```
+DECIMAL    HEXADECIMAL    DESCRIPTION
+0          0x0            JPEG image data, JFIF standard 1.01
+30         0x1E           TIFF image data, big-endian
+48210      0xBC52         Zip archive data, name: notitie.txt
+```
+
+- **DECIMAL**: De plek waar het begint, geteld in bytes.
+- **HEXADECIMAL**: Dezelfde plek in hexadecimaal.
+- **DESCRIPTION**: Wat voor bestand het is.
+
+De regel met TIFF is normaal, dat is de EXIF metadata van de foto. De laatste regel is wat je zoekt: na 48210 bytes begint er een ZIP bestand.
+
+> [!let op]
+> `binwalk` kan zich vergissen. Een paar bytes kunnen toevallig op magic bytes lijken. Je weet het pas zeker als je het bestand eruit hebt gehaald.
+
+### Het bestand eruit halen
+Een ZIP bestand pak je direct uit de foto uit:
+
+```bash
+unzip foto.jpg
+```
+
+```
+warning [foto.jpg]:  48210 extra bytes at beginning or within zipfile
+  (attempting to process anyway)
+ extracting: notitie.txt
+```
+
+Die waarschuwing is normaal. De extra bytes zijn de foto die voor het ZIP bestand staat.
+
+Zit er een wachtwoord op, dan vraagt `unzip` erom. Je kunt het ook meegeven met `-P`:
+
+```bash
+unzip -P wachtwoord foto.jpg
+```
+
+Het wachtwoord staat soms ergens anders in hetzelfde bestand, bijvoorbeeld in de tekst van `strings` of in de metadata.
+
+> [!security]
+> Open een gevonden bestand niet zomaar op je eigen computer, want het kan malware zijn. Doe dat in een VM. Een wachtwoord achter `-P` komt ook in de geschiedenis van je terminal te staan.
+
+## Alle commando's op een rij
+- `file`: Welk type is het bestand?
+- `xxd`: Welke bytes staan erin?
+- `hexedit`: Bytes aanpassen.
+- `sha256sum`: Is de kopie gelijk aan het origineel?
+- `exiftool`: Wanneer, waar en waarmee is het gemaakt?
+- `strings`: Welke leesbare tekst zit erin?
+- `binwalk`: Zit er een ander bestand in verstopt?
+- `unzip`: Een ZIP bestand uitpakken.
+
+## Quiz
+> [!vraag] Waarom kun je niet vertrouwen op de naam van een bestand?
+> Die kan iedereen veranderen. De magic bytes aan het begin van het bestand zeggen meer over het echte type.
+
+> [!vraag] Hoe zet je `40.689200 N, 74.044500 W` om voor een kaart?
+> Haal de letters weg en zet een min voor het getal bij west: `40.689200, -74.044500`. Bij zuid doe je dat ook.
+
+> [!vraag] Hoe ontdek je dat er een ZIP bestand in een foto verstopt zit?
+> Met `strings` zie je soms een bestandsnaam die niet in een foto hoort. Met `binwalk` zie je welk bestand erin zit en waar het begint.
+
+---
 vak: HTML
 datum: 2026-12-10
 titel: De basis van HTML

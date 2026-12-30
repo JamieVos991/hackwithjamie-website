@@ -687,6 +687,16 @@
       setSub(first, innerHeight * 0.3);
       if (target !== first && subLinks.has(first)) fold(links.get(first).parentElement, true);
       if (days.open) links.get(first).parentElement.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+      // Het lettertype komt soms pas later binnen en dan verschuift alle tekst. Ga dan nog een keer
+      // naar de goede plek, behalve als iemand zelf al iets heeft gedaan.
+      const moved = new AbortController();
+      for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown']) {
+        addEventListener(type, () => moved.abort(), { passive: true, signal: moved.signal });
+      }
+      const again = () => { if (!moved.signal.aborted && !first.hidden) target.scrollIntoView({ block: 'start', behavior: 'instant' }); };
+      const settle = () => document.fonts.ready.then(() => requestAnimationFrame(() => { again(); moved.abort(); }));
+      if (document.readyState === 'complete') settle();
+      else addEventListener('load', settle, { once: true });
     }
 
     // Zoekwoorden markeren

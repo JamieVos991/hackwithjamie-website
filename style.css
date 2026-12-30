@@ -12,7 +12,7 @@ html { scroll-behavior: smooth; }
 /* ---------- shell ---------- */
 .shell {
   display: grid;
-  grid-template-columns: 20rem minmax(0, 1fr);
+  grid-template-columns: clamp(22.5rem, 30vw, 24.5rem) minmax(0, 1fr);
   min-height: 100dvh;
 }
 
@@ -89,9 +89,8 @@ html { scroll-behavior: smooth; }
   opacity: 0;
   transition: opacity var(--dur-short) var(--ease-out);
 }
-.spine .measured { color: var(--color-cool); font-size: var(--text-sm); }
-/* Een lange titel loopt door op de volgende regel, zodat je altijd de hele titel ziet */
-.spine .t { overflow-wrap: break-word; line-height: 1.35; font-size: var(--text-sm); }
+.spine .measured { white-space: nowrap; color: var(--color-cool); font-size: var(--text-sm); }
+.spine .t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--text-sm); }
 .spine a:hover { background: var(--color-paper-2); color: var(--color-ink); }
 .spine a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
 .spine a:active { background: var(--color-rule); }
@@ -101,7 +100,7 @@ html { scroll-behavior: smooth; }
 
 /* Submenu: de kopjes van een samenvatting, open en dicht te klappen met het pijltje */
 .spine li.has-sub { position: relative; }
-.spine li.has-sub > a { padding-inline-end: 2.25rem; }
+.spine li.has-sub > a { padding-inline-end: 1.75rem; }
 .spine .fold {
   position: absolute;
   top: 0;
