@@ -2793,6 +2793,60 @@ Een analist stelt daarbij vragen zoals:
 > Bij een false negative is er echt een aanval, maar krijgt niemand een melding. Een false positive kost vooral tijd.
 
 ---
+vak: Cyber Security
+datum: 2026-12-30
+titel: Malware
+labels: Cyber Security, Malware, Virus, Worm, Trojan, Ransomware, Spyware, Info stealer, Adware, Antivirus, Backup
+
+## In het kort
+**Malware** is een afkorting van *malicious software*: software die is gemaakt om schade te doen. Dat kan schade zijn aan jou, je computer of je gegevens. Meestal merk je er niks van, want ==goede malware houdt zich juist verborgen==.
+
+Technisch is het een programma zoals elk ander. Het verschil zit in het doel: het werkt tegen je in plaats van voor je.
+
+## Soorten malware
+Malware is een verzamelnaam. Dit zijn de bekendste soorten:
+
+- **Virus**: Zit verstopt in een bestand of programma en verspreidt zich als jij dat opent. Net als een verkoudheid die je doorgeeft als je spullen deelt.
+- **Worm**: Verspreidt zich vanzelf via een netwerk, zonder dat iemand ergens op klikt. Net als onkruid dat vanzelf verder groeit.
+- **Trojan**: Doet alsof het iets veiligs is, zodat jij het zelf opent. Net als een cadeau met iets gevaarlijks erin.
+- **Ransomware**: Versleutelt je bestanden en vraagt geld om ze terug te geven. Net als een inbreker die je sloten vervangt en geld vraagt voor de sleutel.
+- **Spyware**: Kijkt stiekem mee met wat je doet en verzamelt je gegevens. Net als iemand die ongemerkt over je schouder meekijkt.
+- **Info stealer**: Spyware die in korte tijd zoveel mogelijk gegevens steelt en verstuurt, zoals opgeslagen wachtwoorden en cookies. Net als een zakkenroller.
+- **Adware**: Laat steeds advertenties zien en houdt vaak bij wat je doet. Net als reclamepost die maar blijft komen.
+
+> [!notitie]
+> Eén programma kan bij meer soorten horen. Een trojan kan bijvoorbeeld een info stealer of ransomware op je computer zetten.
+
+### Virus of worm?
+Mensen halen deze twee vaak door elkaar. Een virus heeft jou nodig, want je moet eerst een bestand openen. Een worm heeft niemand nodig en gebruikt vaak een lek in software. Daardoor kan een worm in korte tijd een heel netwerk besmetten.
+
+## Wat mensen vaak denken
+- **"Ik merk het als mijn computer besmet is"**: Meestal niet. Malware laat je computer vaak gewoon werken, zodat je niks doorhebt.
+- **"Het gebeurt alleen op vage websites"**: Het kan ook in een gewone download, een bijlage in een mail of een advertentie op een bekende website zitten.
+- **"Met antivirus ben ik helemaal veilig"**: Antivirus helpt goed, maar houdt niet alles tegen. Er komt steeds nieuwe malware bij.
+- **"Het is alleen een probleem voor grote bedrijven"**: Gewone mensen zijn ook een doelwit. Hun wachtwoorden en accounts zijn geld waard en vaak minder goed beveiligd.
+
+## Zo bescherm je jezelf
+- Installeer updates snel, want die maken lekken dicht.
+- Download programma's alleen van de officiële website of een app store.
+- Open geen bijlagen die je niet verwacht, ook niet van iemand die je kent.
+- Zet multi factor authentication aan op je accounts.
+- Maak backups en bewaar er één los van je computer. Dan kan ransomware daar niet bij.
+
+> [!security]
+> Denk je dat je computer besmet is? Haal hem van het internet en laat een virusscan lopen. Verander je wachtwoorden daarna op een ander apparaat, want op een besmette computer kan malware meekijken. Log ook overal uit, want met gestolen cookies komt iemand soms binnen zonder wachtwoord.
+
+## Quiz
+> [!vraag] Wat is het verschil tussen een virus en een worm?
+> Een virus verspreidt zich als iemand een besmet bestand opent. Een worm verspreidt zich vanzelf via een netwerk.
+
+> [!vraag] Je downloadt een gratis spel, maar er zit stiekem malware in. Welke soort is dat?
+> Een trojan. Het doet alsof het iets veiligs is, zodat je het zelf opent.
+
+> [!vraag] Je computer werkt normaal en je antivirus meldt niks. Weet je dan zeker dat er geen malware op staat?
+> Nee. Malware houdt zich vaak verborgen en antivirus herkent niet alles.
+
+---
 vak: Web
 datum: 2026-12-10
 titel: De basis van HTML
