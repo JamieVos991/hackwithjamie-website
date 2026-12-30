@@ -552,9 +552,15 @@
     const total = PAGE === 'links' ? list.reduce((n, e) => n + e.rows, 0) : list.length;
     const own = list.filter((e) => !e.extern);
     const counted = PAGE === 'logboek' ? own.filter((e) => !e.empty).length
-      : PAGE === 'hacks' ? list.reduce((n, e) => n + (e.rows || 0), 0) : own.length;
-    countEl.textContent = counted;
-    countLabel.textContent = counted === 1 ? cfg.words[0] : cfg.words[1];
+      : PAGE === 'hacks' ? list.reduce((n, e) => n + (e.rows || 0), 0)
+      : PAGE === 'links' ? total : own.length;
+    // De teller boven het zoekveld: het totaal, of tijdens het zoeken hoeveel er gevonden zijn
+    const setCount = (found) => {
+      countEl.textContent = found ?? counted;
+      countLabel.textContent = found != null ? 'gevonden' : counted === 1 ? cfg.words[0] : cfg.words[1];
+    };
+    setCount();
+    countEl.parentElement.setAttribute('aria-live', 'polite');
 
     if (!own.length) {
       // Staan er al lekken van buiten, dan is de pagina niet leeg en is de melding niet nodig.
@@ -755,6 +761,71 @@
       track();
     };
 
+    // Met twee knoppen door de zoekresultaten: op Links en Hacks per regel, anders per samenvatting, dag enzovoort
+    const found = document.createElement('span');
+    found.className = 'found';
+    found.hidden = true;
+    found.innerHTML = '<span class="found-pos" aria-hidden="true"></span>' +
+      '<button type="button" class="found-btn" data-step="-1" aria-label="Vorige resultaat" title="Vorige resultaat"></button>' +
+      '<button type="button" class="found-btn is-next" data-step="1" aria-label="Volgende resultaat" title="Volgende resultaat"></button>';
+    const countRow = document.createElement('div');
+    countRow.className = 'count-row';
+    countEl.parentElement.replaceWith(countRow);
+    countRow.append(countEl.parentElement, found);
+    let at = -1;
+    const results = () => visible().flatMap((el) => {
+      const rows = [...el.querySelectorAll('li.link:not([hidden])')];
+      return rows.length ? rows : [el];
+    });
+    // De plek van het zoekwoord in een resultaat, of anders het begin van het resultaat
+    const firstHit = (el, term) => {
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+        const i = n.textContent.toLowerCase().indexOf(term);
+        if (i === -1) continue;
+        const range = new Range();
+        range.setStart(n, i);
+        range.setEnd(n, i + term.length);
+        if (range.getClientRects().length) return range;
+      }
+      // Staat het woord alleen in de naam van het onderwerp, kleur dan de link zelf
+      const link = el.matches('li.link') && el.querySelector('a');
+      if (!link) return null;
+      const range = new Range();
+      range.selectNodeContents(link);
+      return range;
+    };
+    const showPos = (n) => { found.querySelector('.found-pos').textContent = at < 0 ? n + ' gevonden' : (at + 1) + ' van ' + n; };
+    const goFound = (step) => {
+      const term = q.value.trim().toLowerCase();
+      const all = term ? results() : [];
+      if (!all.length) return;
+      at = at < 0 ? (step > 0 ? 0 : all.length - 1) : (at + step + all.length) % all.length;
+      const el = all[at];
+      const unit = units.find((u) => u.contains(el));
+      const hit = firstHit(el, term);
+      scrollBy({ top: (hit || el).getBoundingClientRect().top - innerHeight * 0.2, behavior: 'instant' });
+      if (canMark) {
+        CSS.highlights.delete('zoek-nu');
+        if (hit) { const h = new Highlight(hit); h.priority = 1; CSS.highlights.set('zoek-nu', h); }
+      }
+      setCurrent(unit);
+      const row = links.get(unit).getBoundingClientRect();
+      const box = days.getBoundingClientRect();
+      if (!narrow.matches && (row.top < box.top || row.bottom > box.bottom)) days.scrollTop += row.top - box.top - box.height / 3;
+      countEl.textContent = at + 1;
+      countLabel.textContent = 'van ' + all.length + ' gevonden';
+      showPos(all.length);
+    };
+    found.addEventListener('click', (ev) => {
+      const btn = ev.target.closest('.found-btn');
+      if (btn) goFound(Number(btn.dataset.step));
+    });
+    // Enter in het zoekveld is volgende, Shift + Enter is vorige
+    q.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Enter' && !ev.isComposing) { ev.preventDefault(); goFound(ev.shiftKey ? -1 : 1); }
+    });
+
     // Zoeken
     let ready = false;
     q.addEventListener('input', () => {
@@ -764,18 +835,20 @@
       let shown = 0;
       list.forEach((e) => {
         let hit;
-        if (PAGE === 'links') {
+        if (PAGE === 'links' || e.extern) {
+          // Per link of lek zoeken, niet per hele lijst
           const topicHit = term && e.title.toLowerCase().includes(term);
           hit = 0;
-          e.el.querySelectorAll('li.link').forEach((li) => {
+          e.el.querySelectorAll(e.extern ? 'li.lek' : 'li.link').forEach((li) => {
             const ok = !term || topicHit || li.textContent.toLowerCase().includes(term);
             li.hidden = !ok;
             if (ok) hit++;
           });
-          counts.get(e.el).textContent = hit;
+          if (counts.has(e.el)) counts.get(e.el).textContent = hit;
         } else {
           hit = !term || e.el.textContent.toLowerCase().includes(term) ? 1 : 0;
         }
+        if (!term) hit = hit || 1; // zonder zoekwoord is alles te zien, ook een lijst die niet geladen is
         e.el.hidden = !hit;
         links.get(e.el).parentElement.hidden = !hit;
         shown += hit;
@@ -785,6 +858,11 @@
       noResults.hidden = shown > 0 || !term || !list.length;
       noResultsTerm.textContent = '“' + q.value.trim() + '”';
       setSummary(shown, term);
+      setCount(term ? shown : null);
+      at = -1;
+      found.hidden = !term || !shown;
+      showPos(shown);
+      if (canMark) CSS.highlights.delete('zoek-nu');
       entries.querySelectorAll('.feed').forEach((f) => f.classList.toggle('is-searching', !!term));
       // Quizantwoorden met het zoekwoord erin klappen open. Wat zoeken heeft opengeklapt, gaat weer dicht als het woord verandert.
       entries.querySelectorAll('details.vraag').forEach((d) => {

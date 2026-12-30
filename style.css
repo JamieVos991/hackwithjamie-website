@@ -42,6 +42,36 @@ html { scroll-behavior: smooth; }
 .count { display: flex; align-items: baseline; gap: var(--space-xs); color: var(--color-muted); font-size: var(--text-sm); }
 .count .measured { font-size: var(--text-2xl); font-variant-numeric: tabular-nums slashed-zero; color: var(--color-cool); }
 
+/* Knoppen om door de zoekresultaten te gaan */
+.count-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-xs); }
+.found { display: flex; align-items: center; gap: var(--space-2xs); margin-block: -4px; }
+.found-pos { display: none; }
+.found-btn {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  color: var(--color-ink-2);
+  background: var(--color-paper-2);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+}
+.found-btn::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-top: 2px solid currentColor;
+  border-left: 2px solid currentColor;
+  transform: translateY(2px) rotate(45deg);
+}
+.found-btn.is-next::before { transform: translateY(-2px) rotate(225deg); }
+.found-btn:hover { background: var(--color-rule); color: var(--color-ink); }
+.found-btn:active { transform: translateY(1px); }
+.found-btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
 .search label { display: block; margin-bottom: var(--space-2xs); font-size: var(--text-sm); font-weight: 500; color: var(--color-muted); }
 .search input {
   width: 100%;
@@ -429,6 +459,8 @@ mark { padding: 0 0.2em; border-radius: 3px; background: color-mix(in oklch, var
 }
 
 ::highlight(zoek) { background-color: var(--color-accent); color: var(--color-accent-ink); }
+/* Het resultaat waar je nu bent, als je er met de knoppen doorheen gaat */
+::highlight(zoek-nu) { background-color: var(--color-cool); color: var(--color-accent-ink); }
 
 .measured { font-family: var(--font-outlier); font-variant-numeric: tabular-nums slashed-zero; }
 
@@ -520,6 +552,21 @@ pre.log {
   /* Hier is geen marge naast de tekst, dus de knop scrollt mee naar boven */
   .menu { position: absolute; right: var(--gutter); }
   .who { padding-inline-end: 60px; }
+  /* Het zoekveld scrolt hier uit beeld, dus de knoppen staan vast onderin */
+  .found {
+    position: fixed;
+    left: var(--gutter);
+    bottom: calc(var(--space-lg) + env(safe-area-inset-bottom, 0px));
+    z-index: var(--z-sticky);
+    margin: 0;
+    height: 48px;
+    padding-inline-start: var(--space-sm);
+    background: var(--color-paper-2);
+    border: var(--rule-hair) solid var(--color-rule-2);
+    border-radius: var(--radius-pill);
+  }
+  .found-pos { display: block; margin-inline-end: var(--space-2xs); font-size: var(--text-sm); color: var(--color-ink-2); white-space: nowrap; }
+  .found-btn { width: 44px; height: 46px; background: none; border: 0; }
   .aside {
     position: static;
     height: auto;
