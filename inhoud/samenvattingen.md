@@ -2796,7 +2796,7 @@ Een analist stelt daarbij vragen zoals:
 vak: Cyber Security
 datum: 2026-12-30
 titel: Malware
-labels: Cyber Security, Malware, Virus, Worm, Trojan, Ransomware, Spyware, Info stealer, Adware, Antivirus, Backup
+labels: Cyber Security, Malware, Virus, Worm, Trojan, Ransomware, Spyware, Info stealer, Adware, Antivirus, Backup, Password manager, Master password, MFA, Multi factor authentication, Browser, Cookies
 
 ## In het kort
 **Malware** is een afkorting van *malicious software*: software die is gemaakt om schade te doen. Dat kan schade zijn aan jou, je computer of je gegevens. Meestal merk je er niks van, want ==goede malware houdt zich juist verborgen==.
@@ -2826,13 +2826,49 @@ Mensen halen deze twee vaak door elkaar. Een virus heeft jou nodig, want je moet
 - **"Met antivirus ben ik helemaal veilig"**: Antivirus helpt goed, maar houdt niet alles tegen. Er komt steeds nieuwe malware bij.
 - **"Het is alleen een probleem voor grote bedrijven"**: Gewone mensen zijn ook een doelwit. Hun wachtwoorden en accounts zijn geld waard en vaak minder goed beveiligd.
 
+## Info stealers
+Een **info stealer** kan niks doen totdat iemand hem start. Aanvallers proberen je dus over te halen om dat zelf te doen.
+
+### Hoe komt hij binnen?
+- **Gekraakte software**: Een betaald programma of spel dat ineens gratis is, of een tool die betaalde functies vrijspeelt. Dit is een van de bekendste manieren.
+- **Nep downloads**: Een website die op de echte lijkt. Je krijgt soms wel het goede programma, maar er zit malware bij.
+- **Advertenties**: Aanvallers betalen om bovenaan de zoekresultaten te staan met een valse downloadlink.
+- **Mail**: Een bijlage of link die je zogenaamd snel moet openen.
+
+> [!let op]
+> Is iets dat normaal geld kost ineens gratis? Vraag je dan af waarom. Vaak betaal je met je gegevens. Gratis is niet altijd verdacht: Firefox, VLC en Linux zijn open source en gewoon veilig, als je ze van de officiële website haalt.
+
+### Waarom wachtwoorden in je browser?
+Een browser kan je wachtwoorden onthouden. Hij bewaart ze versleuteld op je computer, maar ==de sleutel staat op dezelfde computer==. De browser heeft die namelijk nodig om je wachtwoorden in te vullen.
+
+Malware die onder jouw account draait, kan die sleutel vaak ook gebruiken. Voor de computer lijkt het alsof jij het zelf vraagt. De wachtwoorden hoeven dus niet gekraakt of geraden te worden. Nieuwe browsers maken dit moeilijker, maar aanvallers vinden steeds weer manieren om eromheen te komen.
+
 ## Zo bescherm je jezelf
 - Installeer updates snel, want die maken lekken dicht.
 - Download programma's alleen van de officiële website of een app store.
 - Open geen bijlagen die je niet verwacht, ook niet van iemand die je kent.
+- Bewaar je wachtwoorden in een password manager en niet in je browser.
 - Zet multi factor authentication aan op je accounts.
 - Maak backups en bewaar er één los van je computer. Dan kan ransomware daar niet bij.
 
+### Password manager
+Een **password manager** is een app die je wachtwoorden bewaart in een versleutelde kluis. Die gaat open met één sterk wachtwoord dat alleen jij weet: het **master password**. Steelt iemand het bestand van de kluis, dan heeft die persoon er zonder dat wachtwoord weinig aan.
+
+De app maakt ook voor elke website een ander, lang wachtwoord. Lekt er één, dan blijven je andere accounts veilig.
+
+> [!tip]
+> Stap je over op een password manager, verwijder dan daarna de wachtwoorden uit je browser. Anders kan een info stealer ze daar nog steeds vinden.
+
+### Multi factor authentication
+Met **multi factor authentication** (MFA) heb je naast je wachtwoord nog iets nodig om in te loggen, zoals een code uit een app of een fysieke sleutel. Een gestolen wachtwoord is dan niet genoeg.
+
+### Geen enkele oplossing is perfect
+- **Password manager**: Malware kan soms meelezen terwijl je het master password typt.
+- **MFA**: Een info stealer kan je cookies stelen. Daarmee ben je al ingelogd, dus wordt er niet meer om de tweede stap gevraagd.
+
+Gebruik ze daarom samen, en let altijd op wat je downloadt.
+
+### Als je computer besmet is
 > [!security]
 > Denk je dat je computer besmet is? Haal hem van het internet en laat een virusscan lopen. Verander je wachtwoorden daarna op een ander apparaat, want op een besmette computer kan malware meekijken. Log ook overal uit, want met gestolen cookies komt iemand soms binnen zonder wachtwoord.
 
@@ -2843,8 +2879,8 @@ Mensen halen deze twee vaak door elkaar. Een virus heeft jou nodig, want je moet
 > [!vraag] Je downloadt een gratis spel, maar er zit stiekem malware in. Welke soort is dat?
 > Een trojan. Het doet alsof het iets veiligs is, zodat je het zelf opent.
 
-> [!vraag] Je computer werkt normaal en je antivirus meldt niks. Weet je dan zeker dat er geen malware op staat?
-> Nee. Malware houdt zich vaak verborgen en antivirus herkent niet alles.
+> [!vraag] Waarom kan een info stealer de wachtwoorden in je browser vaak lezen, terwijl ze versleuteld zijn?
+> De sleutel staat op dezelfde computer. Malware die onder jouw account draait, kan die ook gebruiken.
 
 ---
 vak: Web
