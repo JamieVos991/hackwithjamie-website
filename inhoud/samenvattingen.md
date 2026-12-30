@@ -444,7 +444,7 @@ Wiskundig schrijf je 213 zo:
 ```
 
 ### Binair naar decimaal
-Binair (grondtal 2) gebruikt alleen 0 en 1, en elke plek is een macht van 2. Het rechtercijfer keer je met 2⁰, het volgende met 2¹, enzovoort:
+Binair (grondtal 2) gebruikt alleen 0 en 1, en elke plek is een macht van 2. Het rechtercijfer vermenigvuldig je met 2⁰, het volgende met 2¹, enzovoort:
 
 ```
 1001 = 1 × 2³ + 0 × 2² + 0 × 2¹ + 1 × 2⁰
@@ -667,7 +667,7 @@ titel: Python Simple Demo
 labels: Python, Programmeren, Variables, random, input, print, int, if, elif, else, Pseudocode, while, Loop
 
 ## In het kort
-We bouwen een raadspel in Python. Het programma kiest een geheim getal tussen 1 en 20, en de gebruiker blijft raden tot het goed is. Deze eerste versie kiest het getal en leest één gok in, maar vergelijkt ze nog niet.
+We bouwen een raadspel in Python. Het programma kiest een geheim getal tussen 1 en 20, en de gebruiker blijft raden tot het goed is. De eerste versie leest één gok in, de tweede geeft een hint en de derde laat de gebruiker blijven raden tot het goed is.
 
 ## Variables
 - `secret`: Het geheime getal dat het programma kiest.
@@ -909,13 +909,13 @@ Op het internet werkt het net zo: apparaten die netwerken met elkaar verbinden, 
 
 ### Privé en publiek
 Er zijn twee soorten netwerken:
-- **Privé netwerk**: Een klein netwerk, zoals je thuisnetwerk of het netwerk van een bedrijf.
+- **Privé netwerk**: Een afgeschermd netwerk, zoals je thuisnetwerk of het netwerk van een bedrijf.
 - **Publiek netwerk**: Het netwerk dat al die privé netwerken met elkaar verbindt: het internet.
 
 ## Apparaten herkennen
 Om met elkaar te praten moeten apparaten op een netwerk weten wie wie is. Net als mensen hebben ze twee manieren om herkend te worden:
 - **Naam**: Die kun je veranderen. Voor een apparaat is dat het **IP adres**.
-- **Vingerafdruk**: Die blijft altijd hetzelfde. Voor een apparaat is dat het **MAC adres**, een soort serienummer.
+- **Vingerafdruk**: Die blijft normaal hetzelfde. Voor een apparaat is dat het **MAC adres**, een soort serienummer.
 
 ### IP adressen
 Een **IP adres** (Internet Protocol) wijst een apparaat aan op een netwerk, voor een bepaalde tijd. Later kan hetzelfde adres aan een ander apparaat gegeven worden. Binnen één netwerk mag een IP adres wel ==maar door één apparaat tegelijk== gebruikt worden.
@@ -962,6 +962,9 @@ a4:c3:f0:85:ac:2d
 
 - **Eerste 6 tekens**: Het bedrijf dat de netwerkadapter maakte.
 - **Laatste 6 tekens**: Een uniek nummer voor deze adapter.
+
+> [!notitie]
+> Telefoons en nieuwe laptops gebruiken op wifi vaak een willekeurig MAC adres in plaats van het echte. Zo kunnen winkels en wifi netwerken je minder makkelijk volgen.
 
 ### MAC spoofing
 Een MAC adres kun je vervalsen. Dat heet **spoofing**: een apparaat doet zich voor als een ander apparaat door diens MAC adres over te nemen.
@@ -1400,8 +1403,8 @@ SELECT * FROM Orders WHERE drink = 'Koffie' ORDER BY price DESC;
 > [!vraag] Wat is een rij in een tabel?
 > Eén compleet record, zoals één bestelling met al zijn kolommen.
 
-> [!vraag] Wat doet `SELECT * FROM orders;`?
-> Alle kolommen en alle rijen uit de tabel `orders` laten zien.
+> [!vraag] Wat doet `SELECT * FROM Orders;`?
+> Alle kolommen en alle rijen uit de tabel `Orders` laten zien.
 
 > [!vraag] In welke volgorde zet je `WHERE` en `ORDER BY`?
 > Eerst `WHERE` om te filteren, daarna `ORDER BY` om te sorteren. Andersom geeft een fout.
@@ -1544,7 +1547,7 @@ Verder zorgt layer 2 ervoor dat de data in een vorm staat die geschikt is om te 
 - **Frame**: Het packet met de MAC adressen erbij.
 
 > [!notitie]
-> Een MAC adres werkt ==alleen binnen je eigen netwerk==. Moet de data naar een computer ergens anders op het internet, dan zet layer 2 het MAC adres van je router erin. De router pakt het frame uit en zet er voor de volgende stap een nieuw MAC adres op. Het IP adres blijft de hele reis hetzelfde.
+> Een MAC adres werkt ==alleen binnen je eigen netwerk==. Moet de data naar een computer ergens anders op het internet, dan zet layer 2 het MAC adres van je router erin. De router pakt het frame uit en zet er voor de volgende stap een nieuw MAC adres op. Het IP adres van de ontvanger blijft hetzelfde. Dat van jou vervangt je router thuis door het publieke adres (NAT).
 
 > [!security]
 > Het MAC adres zit vast in de netwerkkaart, maar je kunt je apparaat wel een ander MAC adres laten gebruiken. Dat heet **MAC spoofing**. Een netwerk dat alleen bekende MAC adressen toelaat, is daardoor niet echt veilig.
@@ -1582,14 +1585,14 @@ TCP controleert ook op fouten. Elk segment krijgt een volgnummer, en de ontvange
 - Er gebeurt veel om de verbinding betrouwbaar te houden.
 
 **Nadelen**
-- Er is een stabiele verbinding nodig. Gaan er stukjes verloren, dan moet de ontvanger wachten tot ze opnieuw binnen zijn.
+- Op een slechte verbinding wordt TCP traag. Gaan er stukjes verloren, dan moet de ontvanger wachten tot ze opnieuw binnen zijn.
 - Een trage verbinding kan het andere apparaat ophouden, omdat de verbinding de hele tijd open blijft.
 - TCP is een stuk langzamer dan UDP, omdat er meer werk gedaan moet worden.
 
 TCP gebruik je als de data compleet en precies moet zijn, zoals bij bestanden delen, websites bekijken en mail versturen. Een half bestand heb je niks aan.
 
 ### UDP
-UDP is veel simpeler dan TCP. Er is geen verbinding vooraf, geen foutcontrole en geen garantie. De data wordt gewoon verstuurd, ==of het nu aankomt of niet==.
+UDP is veel simpeler dan TCP. Er is geen verbinding vooraf en geen garantie. Beschadigde data wordt weggegooid, maar niet opnieuw verstuurd. De data wordt gewoon verstuurd, ==of het nu aankomt of niet==.
 
 **Voordelen**
 - UDP is veel sneller dan TCP.
@@ -1728,7 +1731,7 @@ TCP is **connection-based**: de client en de server maken ==eerst een verbinding
 - Er zijn veel controles die de verbinding betrouwbaar maken.
 
 **Nadelen**
-- Er is een betrouwbare verbinding nodig. Mist er een stukje, dan moet dat opnieuw verstuurd worden en wacht de rest daarop.
+- Op een slechte verbinding wordt TCP traag. Mist er een stukje, dan moet dat opnieuw verstuurd worden en wacht de rest daarop.
 - Een trage verbinding kan een bottleneck zijn, omdat het andere apparaat de verbinding al die tijd openhoudt.
 - TCP is langzamer dan UDP, omdat de apparaten meer werk moeten doen.
 
@@ -1763,7 +1766,7 @@ Het ACK nummer is steeds ==het ontvangen nummer + 1==, want dat is wat het appar
 - **ACK**: Bevestigt dat er iets goed is aangekomen. Beide kanten gebruiken dit, ook na de handshake.
 - **DATA**: De data zelf, zoals de bytes van een bestand. Dit is geen flag, maar gewoon de inhoud.
 - **FIN**: Sluit de verbinding netjes af.
-- **RST**: Breekt de verbinding meteen af. Dit gebeurt als er iets mis is, bijvoorbeeld als de service niet goed werkt of het systeem te weinig geheugen heeft.
+- **RST**: Breekt de verbinding meteen af. Je krijgt dit bijvoorbeeld als je verbinding maakt met een poort die dicht is, of als een programma vastloopt.
 
 > [!security]
 > Bij een **SYN flood** stuurt een aanvaller heel veel SYN berichten, maar nooit de laatste ACK. De server houdt al die halve verbindingen open, tot er geen plek meer is voor echte bezoekers.
@@ -1785,7 +1788,7 @@ Bob mag stap 2 en 3 ook samen in één bericht sturen.
 > Het is het volgnummer van de data. Hiermee zet de ontvanger alles in de goede volgorde en merkt die of er iets mist.
 
 > [!vraag] Wat is het verschil tussen FIN en RST?
-> FIN sluit de verbinding netjes af als alle data binnen is. RST breekt de verbinding meteen af, omdat er iets mis is.
+> FIN sluit de verbinding netjes af als alle data binnen is. RST breekt de verbinding meteen af, bijvoorbeeld omdat de poort dicht is.
 
 ---
 vak: Netwerken
@@ -2191,7 +2194,7 @@ Title         : Jaarverslag 2025
 Kijk vooral naar de regel `Author`. Vaak staat daar geen naam, maar de username waarmee iemand inlogt op de computer.
 
 > [!tip]
-> Haal metadata weg voordat je iets online zet. Met `exiftool -all= bestand.pdf` wis je alles, en Word heeft er een optie voor onder **Document inspecteren**.
+> Haal metadata weg voordat je iets online zet. Bij een foto doe je dat met `exiftool -all= foto.jpg`. Bij een PDF is dat niet genoeg: de oude metadata blijft in het bestand zitten en is terug te halen. Verwijder de metadata daarom in Word, met **Document controleren** (*Inspect Document*), en maak daarna pas de PDF.
 
 ## Eén username, overal
 Bijna niemand bedenkt voor elke website een nieuwe username. Mensen kiezen een naam die ze leuk vinden en gebruiken die jarenlang: op social media, fora, game accounts en werk.
@@ -2930,7 +2933,7 @@ Gebruik ze daarom samen, en let altijd op wat je downloadt.
 > De sleutel staat op dezelfde computer. Malware die onder jouw account draait, kan die ook gebruiken.
 
 ---
-vak: Web
+vak: HTML
 datum: 2026-12-10
 titel: De basis van HTML
 labels: HTML, Web
@@ -3284,7 +3287,7 @@ Wil je een programma zelf met hogere rechten starten, klik er dan met de rechter
 > Het vraagt eerst om toestemming als een programma hogere rechten nodig heeft. Zo kan malware niet ongemerkt het hele systeem aanpassen.
 
 > [!vraag] Je ziet `svchost.exe` draaien vanuit de map Downloads. Waarom is dat verdacht?
-> De echte `svchost.exe` staat in System32. Malware gebruikt vaak de naam van een echt Windows bestand om niet op te vallen.
+> De echte `svchost.exe` staat in System32 (of SysWOW64 voor 32 bit). Malware gebruikt vaak de naam van een echt Windows bestand om niet op te vallen.
 
 ---
 vak: Besturingssystemen

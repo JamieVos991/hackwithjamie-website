@@ -90,7 +90,8 @@ html { scroll-behavior: smooth; }
   transition: opacity var(--dur-short) var(--ease-out);
 }
 .spine .measured { color: var(--color-cool); font-size: var(--text-sm); }
-.spine .t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--text-sm); }
+/* Een lange titel loopt door op de volgende regel, zodat je altijd de hele titel ziet */
+.spine .t { overflow-wrap: break-word; line-height: 1.35; font-size: var(--text-sm); }
 .spine a:hover { background: var(--color-paper-2); color: var(--color-ink); }
 .spine a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
 .spine a:active { background: var(--color-rule); }
