@@ -47,13 +47,16 @@ Hardware is alles van een computer wat je kunt aanraken. Elk onderdeel heeft zij
 - **Moederbord**: De grote printplaat waar alles op aansluit. Het verbindt alle onderdelen, zodat ze met elkaar kunnen praten.
 - **CPU**: De processor, het brein van de computer. Hij voert alle berekeningen en opdrachten uit. Hoe meer kernen (*cores*) en hoe hoger de snelheid (in GHz), hoe meer hij tegelijk aankan.
 - **GPU**: De videokaart. Rekent alles uit wat je op het scherm ziet, zoals games en video. Omdat hij heel veel kleine berekeningen tegelijk doet, wordt hij ook gebruikt voor AI en het kraken van wachtwoorden.
-- **RAM**: Het werkgeheugen. Hier staan programma's en bestanden waar je nu mee werkt, zodat de CPU er snel bij kan. Als de computer uitgaat, is het leeg.
+- **RAM**: Het werkgeheugen. Hier staan programma's en bestanden waar je nu mee werkt, zodat de CPU er snel bij kan. ==Als de computer uitgaat, is het leeg.==
 - **SSD of HDD**: De opslag, waar je bestanden blijven staan als de computer uit is. Een HDD heeft een draaiende schijf en is goedkoop maar traag. Een SSD heeft geen bewegende delen en is veel sneller.
 - **Voeding**: De power supply (PSU). Zet de stroom uit het stopcontact om naar de spanning die de onderdelen nodig hebben.
 - **Netwerkadapter**: Verbindt de computer met een netwerk, via een kabel (ethernet) of draadloos (wifi). Elke adapter heeft een eigen MAC adres.
 
 ## Zo werken ze samen
 Je start een programma. Het staat op de **SSD**, wordt in het **RAM** geladen en de **CPU** voert het uit. Wat je ziet, rekent de **GPU** uit. Haalt het programma iets van internet, dan gaat dat via de **netwerkadapter**. Het **moederbord** verbindt alles, en de **voeding** geeft iedereen stroom.
+
+> [!security]
+> Gooi je een oude computer weg of verkoop je hem, wis dan eerst de schijf. Een bestand dat je gewoon verwijdert, is vaak nog terug te halen.
 
 ## Quiz
 > [!vraag] Wat is het verschil tussen RAM en een SSD?
@@ -94,14 +97,14 @@ Alice bestelt in een taal die Luigi's begrijpt en kiest alleen wat op het menu s
 - wat de server terugstuurt als een request fout is, zoals "geen pepperoni meer".
 
 ## Poort
-Een **poort** geeft aan welke dienst op een computer je wilt bereiken. Stel dat Luigi's drie deuren heeft: deur A voor afhalen, deur B voor het restaurant en deur C voor bezorging. Wie wil afhalen, gaat altijd door deur A.
+Een **poort** geeft aan ==welke dienst op een computer== je wilt bereiken. Stel dat Luigi's drie deuren heeft: deur A voor afhalen, deur B voor het restaurant en deur C voor bezorging. Wie wil afhalen, gaat altijd door deur A.
 
 Een server werkt net zo. Hij kan meerdere diensten tegelijk draaien, en elke dienst luistert op een eigen poortnummer. Een client moet dus het juiste nummer gebruiken, bijvoorbeeld 80 voor HTTP, 443 voor HTTPS en 22 voor SSH.
 
 ## DNS
 Alice wist alleen de naam van de pizzeria, niet waar die zat. Bob typte "Luigi's Pizza" in zijn navigatie en kreeg de locatie terug.
 
-**DNS** (Domain Name System) doet hetzelfde voor computers: je geeft de naam van een website, en DNS zoekt op op welk **IP adres** de server staat. Een IP adres is het huisadres van een computer op het netwerk.
+**DNS** (Domain Name System) doet hetzelfde voor computers: je geeft de naam van een website, en DNS zoekt het **IP adres** van de server erbij. Een IP adres is het huisadres van een computer op het netwerk.
 
 ## Quiz
 > [!vraag] Wat is het verschil tussen een request en een response?
@@ -117,7 +120,7 @@ Alice wist alleen de naam van de pizzeria, niet waar die zat. Bob typte "Luigi's
 vak: Netwerken
 datum: 2026-12-15
 titel: HTTP Basics
-labels: HTTP, HTTPS, Web, Protocol, GET, Request, Response, Statuscode, Cookie, Sessie, Developer Tools
+labels: HTTP, HTTPS, Web, Protocol, GET, Request, Response, Statuscode, 200, 301, 403, 404, 500, Cookie, Sessie, Developer Tools
 
 ## In het kort
 **HTTP** (Hypertext Transfer Protocol) is het protocol waarmee browsers en webservers met elkaar praten. **HTTPS** is dezelfde taal, maar dan versleuteld. HTTP werkt volgens het client server model: de browser stuurt een request, de server stuurt een response terug.
@@ -172,12 +175,35 @@ Een response bestaat uit twee delen:
 
 De body zie je in de Developer Tools onder het tabblad Response.
 
+## Statuscodes
+Elke response heeft een **statuscode** van drie cijfers. ==Het eerste cijfer zegt wat voor antwoord het is==:
+- **1xx**: Informatie, de server is nog bezig.
+- **2xx**: Gelukt.
+- **3xx**: Je wordt doorgestuurd.
+- **4xx**: Er is iets mis met de request.
+- **5xx**: Er ging iets mis op de server.
+
+De codes die je het vaakst ziet:
+- `200 OK`: De request is gelukt.
+- `301 Moved Permanently`: De pagina is voorgoed verhuisd naar een ander adres.
+- `302 Found`: De pagina staat tijdelijk op een ander adres.
+- `400 Bad Request`: De server begrijpt de request niet.
+- `401 Unauthorized`: Je moet eerst inloggen.
+- `403 Forbidden`: De server begrijpt je request, maar je mag dit niet zien.
+- `404 Not Found`: De pagina bestaat niet.
+- `429 Too Many Requests`: Je hebt te veel requests gestuurd in korte tijd.
+- `500 Internal Server Error`: De server heeft een fout gemaakt.
+- `503 Service Unavailable`: De server is overbelast of in onderhoud.
+
+> [!security]
+> Statuscodes vertellen een tester veel. Een `403` laat zien dat er waarschijnlijk iets staat waar je niet bij mag, een `404` dat er niks is. Daarom geven sommige websites ook bij verborgen pagina's een `404`.
+
 ## Quiz
 > [!vraag] Wat betekent het dat HTTP stateless is?
 > Elke request staat op zichzelf: de server onthoudt niets van eerdere requests. Daarom gebruiken websites bijvoorbeeld cookies om te weten wie je bent.
 
-> [!vraag] Wat betekent statuscode `200 OK`?
-> Dat de request gelukt is.
+> [!vraag] Wat is het verschil tussen `404` en `500`?
+> Bij `404` bestaat de pagina niet. Bij `500` ging er iets mis op de server zelf.
 
 > [!vraag] Wat is het verschil tussen de header en de body van een response?
 > De header is informatie over de response, zoals de statuscode en het soort inhoud. De body is de inhoud zelf, bijvoorbeeld de HTML van de pagina.
@@ -185,61 +211,11 @@ De body zie je in de Developer Tools onder het tabblad Response.
 ---
 vak: Virtualisatie
 datum: 2026-12-15
-titel: Hypervisor
-labels: Virtualisatie, Hypervisor, Type 1, Type 2, VM, VirtualBox, VMware, Malware, Containers, Docker, Kernel
-
-## In het kort
-De hypervisor is de kern van virtualisatie. Hij verdeelt een fysieke computer in virtuele machines en houdt die van elkaar gescheiden.
-
-## De hypervisor
-De hypervisor is de software die virtuele machines maakt en beheert. Hij:
-- verdeelt één fysieke computer in meerdere virtuele;
-- geeft elke VM een eigen deel van de CPU, het geheugen en de opslag;
-- houdt de VM's van elkaar gescheiden;
-- start, stopt, pauzeert, kopieert (clone) en verwijdert VM's.
-
-### Type 1 en type 2
-- **Type 1**: Draait direct op de hardware, zonder besturingssysteem eronder. Snel en efficiënt. *Voor:* productieservers, databaseservers en datacenters. *Bijvoorbeeld:* VMware ESXi, Proxmox en Hyper-V.
-- **Type 2**: Draait als programma binnen een bestaand besturingssysteem, zoals Windows. Makkelijk te installeren. *Voor:* Kali Linux draaien, software testen en verdachte bestanden onderzoeken. *Bijvoorbeeld:* VirtualBox en VMware Workstation.
-
-Alles kan op allebei, maar dit is waar elk type het best bij past.
-
-## Malware testen in een VM
-Test je verdachte bestanden in een VM, zorg dan dat de malware niet naar je eigen computer (de host) kan overspringen. Dat kan door:
-- een ander besturingssysteem te gebruiken in de VM dan op de host, bijvoorbeeld Linux in de VM op een Windows host;
-- de VM af te sluiten van de host en het netwerk, zonder gedeelde mappen of klembord.
-
-## Containers
-Een **container** is een kleine, afgesloten omgeving voor één applicatie, met alles wat die applicatie nodig heeft. Een container heeft geen eigen besturingssysteem. Hij leent de **kernel** van de host: het deel van het besturingssysteem dat met de hardware praat en geheugen en programma's beheert.
-
-Daardoor:
-- start een container bijna meteen en gebruikt hij minder dan een VM;
-- zitten de applicatie en alles wat ze nodig heeft (libraries, tools, versies) in één pakket;
-- blijven containers los van elkaar, dus een kapotte container raakt de andere niet;
-- werkt een container op elke computer hetzelfde.
-
-Omdat een container de kernel van de host deelt, moet hij bij het systeem passen. Een Windows container draait dus niet op een Linux host.
-
-De bekendste tool voor containers is **Docker**: open source software waarmee je applicaties in containers bouwt en draait.
-
-## Quiz
-> [!vraag] Wat is het verschil tussen een type 1 en een type 2 hypervisor?
-> Type 1 draait direct op de hardware en is snel, voor servers. Type 2 draait als programma binnen een besturingssysteem zoals Windows, bijvoorbeeld VirtualBox.
-
-> [!vraag] Waarom test je malware in een VM?
-> De VM is afgeschermd van je echte computer. Gaat er iets mis, dan gooi je de VM weg of zet je een snapshot terug.
-
-> [!vraag] Waarom is een container lichter dan een VM?
-> Een container deelt de kernel van de host en heeft geen eigen besturingssysteem nodig. Een VM draait een compleet eigen besturingssysteem.
-
----
-vak: Virtualisatie
-datum: 2026-12-15
 titel: Virtualisation Basics
-labels: Virtualisatie, Hypervisor, VM, Virtuele machine, Server, Hardware, Container, Container image, Poort
+labels: Virtualisatie, Hypervisor, Type 1, Type 2, VM, Virtuele machine, Server, Hardware, VirtualBox, VMware, Malware, Containers, Container image, Docker, Kernel
 
 ## In het kort
-Met virtualisatie kunnen meerdere virtuele computers veilig dezelfde fysieke server delen. Een **hypervisor** verdeelt de hardware, en elke **virtuele machine** (VM) gedraagt zich als een losse computer.
+Met virtualisatie kunnen meerdere virtuele computers veilig dezelfde fysieke server delen. Een **hypervisor** verdeelt de hardware, en elke **virtuele machine** (VM) ==gedraagt zich als een losse computer==.
 
 ## Eén server, één taak
 Vroeger was de regel in de IT: één server is één applicatie. Elke fysieke machine had één duidelijke taak, zoals een website draaien of gegevens opslaan. Wilde een bedrijf een website, een database, een mailserver en een interne app, dan had het vier aparte servers nodig.
@@ -267,6 +243,15 @@ Verdeel je het gebouw in appartementen, dan heeft iedere bewoner een eigen deur,
 - **De bewoners**: De applicaties en besturingssystemen.
 - **De beheerder**: De hypervisor, die het gebouw veilig verdeelt.
 
+## De hypervisor
+De hypervisor is de software die virtuele machines maakt en beheert. Hij geeft elke VM een eigen deel van de CPU, het geheugen en de opslag. Je kunt er VM's mee starten, stoppen, pauzeren, kopiëren (clone) en verwijderen.
+
+### Type 1 en type 2
+- **Type 1**: Draait direct op de hardware, zonder besturingssysteem eronder. Snel en efficiënt. *Voor:* productieservers, databaseservers en datacenters. *Bijvoorbeeld:* VMware ESXi, Proxmox en Hyper-V.
+- **Type 2**: Draait als programma binnen een bestaand besturingssysteem, zoals Windows. Makkelijk te installeren. *Voor:* Kali Linux draaien, software testen en verdachte bestanden onderzoeken. *Bijvoorbeeld:* VirtualBox en VMware Workstation.
+
+Alles kan op allebei, maar dit is waar elk type het best bij past.
+
 ## De virtuele machine
 Een **VM** is een virtuele computer die de hypervisor maakt. Hij gedraagt zich als een echte computer:
 - met een eigen virtuele CPU, RAM, opslag en netwerk;
@@ -275,26 +260,39 @@ Een **VM** is een virtuele computer die de hypervisor maakt. Hij gedraagt zich a
 
 Waarvoor gebruik je een VM? Bijvoorbeeld om Kali Linux te draaien zonder een tweede computer te kopen, of om een bestand veilig te testen zonder je eigen computer te besmetten.
 
-## VM of container?
-In de vergelijking met het flatgebouw is een VM een heel appartement: maximaal gescheiden en vrij in te richten. Een container is een kamer in dat appartement: klein, snel en makkelijk bij te plaatsen.
+## Malware testen in een VM
+Test je verdachte bestanden in een VM, zorg dan dat de malware niet naar je eigen computer (de host) kan overspringen. Dat kan door:
+- een ander besturingssysteem te gebruiken in de VM dan op de host, bijvoorbeeld Linux in de VM op een Windows host;
+- de VM af te sluiten van de host en het netwerk, zonder gedeelde mappen of klembord.
 
-## Begrippen
-- **Virtualisatie**: Eén fysieke computer laten werken als meerdere losse computers.
-- **Hypervisor**: De software die de virtuele computers maakt, draait en beheert.
-- **VM**: Een complete virtuele computer binnen de echte, met een eigen besturingssysteem.
-- **Container**: Een klein, afgesloten pakket voor één applicatie, dat de kernel van de host deelt.
-- **Container image**: Een kant en klaar sjabloon waarmee je containers aanmaakt, een soort recept.
-- **Netwerkpoort**: Een genummerd toegangspunt waarlangs programma's via het netwerk communiceren.
+> [!security]
+> Maak een snapshot voordat je begint. Gaat er iets mis, dan zet je de VM in één keer terug naar hoe hij was.
+
+## Containers
+Een **container** is een kleine, afgesloten omgeving voor één applicatie, met alles wat die applicatie nodig heeft. Een container heeft geen eigen besturingssysteem. Hij ==leent de **kernel** van de host==: het deel van het besturingssysteem dat met de hardware praat en geheugen en programma's beheert.
+
+Daardoor:
+- start een container bijna meteen en gebruikt hij minder dan een VM;
+- zitten de applicatie en alles wat ze nodig heeft (libraries, tools, versies) in één pakket;
+- blijven containers los van elkaar, dus een kapotte container raakt de andere niet;
+- werkt een container op elke computer hetzelfde.
+
+Omdat een container de kernel van de host deelt, moet hij bij het systeem passen. Een Windows container draait dus niet op een Linux host.
+
+Je maakt een container van een **container image**: een kant en klaar sjabloon, een soort recept. De bekendste tool hiervoor is **Docker**, open source software waarmee je applicaties in containers bouwt en draait.
+
+### VM of container?
+In de vergelijking met het flatgebouw is een VM een heel appartement: goed gescheiden en vrij in te richten. Een container is een kamer in dat appartement: klein, snel en makkelijk bij te plaatsen.
 
 ## Quiz
-> [!vraag] Noem twee problemen van "één server, één taak".
-> Bijvoorbeeld: het is duur (stroom, koeling, ruimte), servers worden slecht benut, een nieuwe server opzetten duurt lang en uitbreiden is lastig.
+> [!vraag] Wat is het verschil tussen een type 1 en een type 2 hypervisor?
+> Type 1 draait direct op de hardware en is snel, voor servers. Type 2 draait als programma binnen een besturingssysteem zoals Windows, bijvoorbeeld VirtualBox.
 
-> [!vraag] Wie is in het flatgebouw de beheerder, en wat zijn de appartementen?
-> De beheerder is de hypervisor, die het gebouw veilig verdeelt. De appartementen zijn de virtuele machines.
+> [!vraag] Waarom test je malware in een VM?
+> De VM is afgeschermd van je echte computer. Gaat er iets mis, dan gooi je de VM weg of zet je een snapshot terug.
 
-> [!vraag] Wat is een container image?
-> Een kant en klaar sjabloon waarmee je containers aanmaakt, een soort recept.
+> [!vraag] Waarom is een container lichter dan een VM?
+> Een container deelt de kernel van de host en heeft geen eigen besturingssysteem nodig. Een VM draait een compleet eigen besturingssysteem.
 
 ---
 vak: Cloud
@@ -311,10 +309,13 @@ De cloud is niet ineens ontstaan. Eerst draaide elke applicatie op een eigen fys
 ## Voordelen
 - **Scalability**: Je zet makkelijk meer of minder capaciteit in, net wat je applicatie nodig heeft.
 - **On-demand self-service**: Servers en opslag maak of verwijder je meteen zelf, zonder op hardware te wachten.
-- **Pay as you go**: Je betaalt voor wat je gebruikt, in plaats van alles vooraf te kopen.
+- **Pay as you go**: Je ==betaalt voor wat je gebruikt==, in plaats van alles vooraf te kopen.
 - **Security**: De provider beveiligt de datacenters en de hardware. Wat je zelf in de cloud zet, zoals instellingen, accounts en gegevens, moet je wel zelf goed beveiligen.
 - **High availability**: Je applicatie blijft draaien, ook als een deel van het systeem uitvalt.
 - **Global access**: Gebruikers kunnen er overal ter wereld bij.
+
+> [!security]
+> Veel datalekken in de cloud komen niet door de provider, maar door een verkeerde instelling van de klant. Denk aan opslag die per ongeluk voor iedereen open staat.
 
 ## Soorten cloud
 - **Public cloud**: De servers van een provider worden gedeeld met andere klanten. Goedkoop, makkelijk te schalen en je hoeft geen hardware te beheren. Populair bij startups, websites en apps.
@@ -322,7 +323,7 @@ De cloud is niet ineens ontstaan. Eerst draaide elke applicatie op een eigen fys
 - **Hybrid cloud**: Een mix van beide. Gevoelige gegevens blijven privé, en bij drukte schaal je op in de public cloud. Handig voor bijvoorbeeld webwinkels.
 
 ## Servicemodellen
-Hoeveel regel je zelf, en hoeveel de provider?
+Het verschil zit in ==hoeveel je zelf regelt== en hoeveel de provider doet:
 - **IaaS**: Infrastructure as a Service. Je huurt virtuele servers, opslag en netwerk. Het besturingssysteem en je applicatie beheer je zelf, de provider zorgt voor de hardware.
 - **PaaS**: Platform as a Service. De provider beheert ook het besturingssysteem. Jij bouwt en draait alleen je applicatie.
 - **SaaS**: Software as a Service. Je gebruikt een kant en klare applicatie via de browser of een app, zoals Gmail of Zoom. De provider regelt alles.
@@ -617,7 +618,7 @@ Dan heb je emoji nog niet eens meegeteld. Er was één encoding nodig voor alle 
 Omdat iedereen Unicode gebruikt, hoef je niet meer te raden welke encoding de schrijver koos, en kun je meerdere talen in één bestand of bericht zetten. Unicode 17.0 (2025) bevat ongeveer 160.000 tekens.
 
 ### UTF-8, UTF-16 en UTF-32
-Unicode zegt welk nummer bij een teken hoort. Een **UTF** bepaalt hoe je dat nummer in bytes opslaat.
+Unicode zegt ==welk nummer== bij een teken hoort. Een **UTF** bepaalt ==hoe je dat nummer in bytes opslaat==.
 - **UTF-8**: Gebruikt 1 tot 4 bytes, afhankelijk van het teken. ASCII tekens (`U+0000` tot `U+007F`) kosten precies 1 byte en zijn gelijk aan gewoon ASCII. Daardoor werkt oude ASCII tekst gewoon. Dit is de standaard op het web.
 - **UTF-16**: Gebruikt 2 of 4 bytes. De meeste tekens, ook Chinese, passen in 2 bytes. Zeldzamere tekens zoals de meeste emoji hebben 2 stukken van 2 bytes nodig, een **surrogate pair**. Geen van beide helften is los een teken.
 - **UTF-32**: Altijd precies 4 bytes per teken. Het simpelst, maar verspilt de meeste ruimte.
@@ -1105,18 +1106,6 @@ De code in `finally` wordt ==altijd uitgevoerd==, ook als er in `try` iets fout 
 > [!let op]
 > `try` met alleen `finally` vangt een fout niet op. Het programma stopt dan nog steeds met een foutmelding, alleen wordt `rl` eerst netjes gesloten. Wil je een fout zelf afhandelen, dan heb je ook een `catch` blok nodig.
 
-## Wat het programma nu doet
-1. Het haalt de module `readline` binnen, met `/promises` zodat het kan wachten zonder vast te lopen.
-2. Het haalt `stdin` en `stdout` binnen als `input` en `output`.
-3. Daarmee maakt het de constant `rl`.
-4. Het kiest met `Math.random()` een geheim getal en bewaart dat in de constant `secret`.
-5. Het maakt de variables `tries` en `guess` aan.
-6. Het laat op het scherm zien dat er een getal tussen 1 en 20 gekozen is.
-7. Het bewaart het antwoord van de gebruiker in de constant `text`.
-8. Het zet dat antwoord met `parseInt()` om naar een getal.
-9. Het telt 1 op bij `tries`.
-10. Het sluit `rl` af.
-
 ## De eerste versie
 Alles bij elkaar, opgeslagen als `guess_v1.js`:
 
@@ -1195,46 +1184,7 @@ Stel dat het geheime getal 10 is:
 > Typt de gebruiker geen getal, bijvoorbeeld "hallo", dan geeft `parseInt()` de waarde `NaN` (Not a Number). Elke vergelijking met `NaN` is onwaar, dus het programma komt bij de `else` uit en zegt "goed geraden". Dit kun je opvangen met `Number.isNaN(guess)` in de eerste condition.
 
 ### De tweede versie
-Alles bij elkaar, opgeslagen als `guess_v2.js`:
-
-```javascript
-import * as readline from "node:readline/promises";
-import { stdin as input, stdout as output } from "node:process";
-
-const rl = readline.createInterface({ input, output });
-
-try {
-    const secret = Math.floor(Math.random() * 20) + 1; // 1 t/m 20
-    let tries = 0;
-    let guess = 0; // kan nooit het geheime getal zijn
-
-    console.log("Ik denk aan een getal tussen 1 en 20");
-
-    const text = await rl.question("Doe een gok: "); // geeft altijd tekst terug
-    guess = parseInt(text, 10); // tekst omzetten naar een getal
-
-    tries = tries + 1; // 1 poging erbij
-
-    // Een hint geven met if / else if / else
-    if (guess < 1 || guess > 20) {
-        console.log("Dat getal valt buiten het bereik. Probeer opnieuw.");
-    } else if (guess < secret) {
-        console.log("Te laag, probeer opnieuw.");
-    } else if (guess > secret) {
-        console.log("Te hoog, probeer opnieuw.");
-    } else {
-        console.log("Goed geraden in", tries, "poging(en)!");
-    }
-} finally {
-    rl.close();
-}
-```
-
-Kort samengevat:
-- Het kiest een geheim getal tussen 1 en 20.
-- Het houdt de gok en het aantal pogingen bij.
-- Het vraagt de gebruiker om een gok, zet die tekst om naar een getal en bewaart die in `guess`.
-- Het vergelijkt `guess` met `secret` en geeft een hint.
+Zet het hele `if` blok in de eerste versie, onder `tries = tries + 1;`, en sla het op als `guess_v2.js`. De rest blijft hetzelfde.
 
 Na één gok stopt het programma nog, ook als die fout was. "Probeer opnieuw" klopt dus nog niet helemaal.
 
@@ -1264,27 +1214,9 @@ Elke ronde doet de loop het volgende:
 5. Zo ja, de gok vergelijken met `secret`.
 6. Een hint of "goed geraden" laten zien.
 
-```javascript
-// Herhalen tot de gebruiker het geheime getal raadt
-while (guess !== secret) {
-    const text = await rl.question("Doe een gok: ");
-    guess = parseInt(text, 10);
+De regels die je maar één keer nodig hebt, zoals het kiezen van `secret`, blijven boven de loop staan.
 
-    tries = tries + 1;
-
-    if (guess < 1 || guess > 20) {
-        console.log("Dat getal valt buiten het bereik. Probeer opnieuw.");
-    } else if (guess < secret) {
-        console.log("Te laag, probeer opnieuw.");
-    } else if (guess > secret) {
-        console.log("Te hoog, probeer opnieuw.");
-    } else {
-        console.log("Goed geraden in", tries, "poging(en)!");
-    }
-}
-```
-
-Hier zie je ook waarom `guess` op 0 begint: zo is `guess !== secret` de eerste keer altijd waar, en start de loop.
+Nu zie je ook waarom `guess` op 0 begint: zo is `guess !== secret` de eerste keer altijd waar, en start de loop.
 
 ### Voorbeelden met de loop
 Stel dat het geheime getal 10 is:
@@ -2939,23 +2871,13 @@ Een complete, kleine pagina.
 vak: Besturingssystemen
 datum: 2026-12-14
 titel: Operating System Security
-labels: Besturingssysteem, Beveiliging, Hardware, CIA, Wachtwoorden, Authenticatie, Bestandsrechten, Malware, Ransomware
+labels: Besturingssysteem, Beveiliging, CIA, Wachtwoorden, Authenticatie, 2FA, Bestandsrechten, Least privilege, Malware
 
 ## In het kort
 Of je nu een telefoon, laptop of een andere computer gebruikt: je werkt altijd met een besturingssysteem. Het besturingssysteem zit tussen de hardware en je programma's in. Omdat er op je apparaten veel privé informatie staat, moet je het besturingssysteem goed beveiligen.
 
-## Hardware
-Hardware is alles van een computer wat je kunt aanraken: het scherm, het toetsenbord, de printer, een USB stick en het moederbord.
-
-- **Moederbord**: Het hoofdonderdeel van de computer. Alle andere hardware is erop aangesloten.
-- **CPU**: De processor, die alle berekeningen uitvoert.
-- **RAM**: Het werkgeheugen, waar programma's tijdelijk in staan terwijl ze draaien.
-- **HDD of SSD**: De opslag, waar je bestanden blijven staan als de computer uit is.
-
-Hardware alleen is niet genoeg om je programma's te gebruiken. Er is iets nodig dat de onderdelen aanstuurt: het besturingssysteem.
-
 ## Wat is een besturingssysteem?
-Het besturingssysteem (*Operating System*, OS) is de laag tussen de hardware en de programma's die je gebruikt, zoals een browser (Firefox, Chrome, Safari) of een chatapp (Signal, WhatsApp, Telegram). Programma's draaien niet direct op de hardware, maar bovenop het besturingssysteem. Het besturingssysteem bepaalt met regels hoe programma's de hardware mogen gebruiken.
+Het besturingssysteem (*Operating System*, OS) is de laag tussen de hardware en de programma's die je gebruikt, zoals een browser (Firefox, Chrome, Safari) of een chatapp (Signal, WhatsApp, Telegram). Programma's draaien niet direct op de hardware, maar bovenop het besturingssysteem. Het besturingssysteem ==bepaalt met regels hoe programma's de hardware mogen gebruiken==. Welke onderdelen dat zijn, lees je in [Hardware Basics](#s-hardware-basics).
 
 Er zijn besturingssystemen voor verschillende apparaten:
 
@@ -2966,17 +2888,8 @@ Er zijn besturingssystemen voor verschillende apparaten:
 
 Op [Statcounter](https://gs.statcounter.com/os-market-share) zie je welke besturingssystemen het meest gebruikt worden om te internetten.
 
-## De CIA driehoek
-Bij beveiliging bescherm je altijd drie dingen. Samen heten ze de CIA driehoek:
-
-- **Confidentiality (vertrouwelijkheid)**: Geheime en privé informatie is alleen te zien voor de mensen voor wie het bedoeld is.
-- **Integrity (integriteit)**: Niemand kan je bestanden ongemerkt veranderen, niet op je computer en niet terwijl ze over het netwerk gaan.
-- **Availability (beschikbaarheid)**: Je laptop of telefoon werkt wanneer jij hem wilt gebruiken.
-
-Bij elke aanval gaat minstens een van deze drie mis. Een datalek raakt de vertrouwelijkheid, een aangepast bestand de integriteit en ransomware of een DDoS aanval de beschikbaarheid.
-
 ## Drie zwakke plekken
-Aanvallers proberen altijd een van de drie delen van de CIA driehoek te raken. Daarvoor zoeken ze vaak naar drie zwakke plekken:
+Beveiliging draait om drie dingen: Confidentiality, Integrity en Availability. Die staan uitgelegd in [The CIA Triad](#s-the-cia-triad). Om er één te raken, zoeken aanvallers vaak naar drie zwakke plekken:
 
 1. Zwakke wachtwoorden.
 2. Zwakke bestandsrechten.
@@ -2989,7 +2902,7 @@ Authenticatie is bewijzen wie je bent, op je eigen computer of op een systeem op
 - **Iets wat je bent**: Een vingerafdruk of je gezicht.
 - **Iets wat je hebt**: Je telefoon, waarop je een code per sms of in een app krijgt.
 
-Gebruik je twee van deze manieren samen, dan heet dat tweestapsverificatie (2FA). Zelfs als iemand je wachtwoord heeft, kan hij dan niet zomaar inloggen.
+Gebruik je ==twee van deze manieren samen==, dan heet dat tweestapsverificatie (2FA). Zelfs als iemand je wachtwoord heeft, kan hij dan niet zomaar inloggen.
 
 Wachtwoorden zijn de meest gebruikte manier, en daarom ook het meest aangevallen. Veel mensen kiezen een wachtwoord dat makkelijk te raden is, gebruiken overal hetzelfde wachtwoord, of gebruiken persoonlijke dingen zoals hun geboortedatum of de naam van hun huisdier. Aanvallers weten dat en proberen die als eerste.
 
@@ -3023,30 +2936,27 @@ Een goed wachtwoord:
 Letters vervangen door cijfers, zoals `W4chtw00rd`, helpt nauwelijks. Aanvallers proberen die vervangingen als eerste.
 
 ### Zwakke bestandsrechten
-Goede beveiliging volgt het principe van *least privilege*: iedereen krijgt alleen toegang tot wat hij nodig heeft voor zijn werk, en niet meer. Plan je een reis met vrienden, dan deel je de bestanden alleen met wie meegaat, niet met iedereen. Kort gezegd: wie mag waarbij?
+Goede beveiliging volgt het principe van *least privilege*: ==iedereen krijgt alleen toegang tot wat nodig is==, en niet meer. Plan je een reis met vrienden, dan deel je de bestanden alleen met wie meegaat, niet met iedereen. Kort gezegd: wie mag waarbij?
 
-Zijn de rechten op bestanden te ruim, dan raakt dat twee delen van de CIA driehoek:
+Zijn de rechten op bestanden te ruim, dan raakt dat twee delen van de CIA Triad:
 
-- **Vertrouwelijkheid**: Een aanvaller kan bestanden lezen die hij niet zou mogen zien.
-- **Integriteit**: Een aanvaller kan bestanden veranderen die hij niet zou mogen aanpassen.
+- **Confidentiality**: Een aanvaller kan bestanden lezen die hij niet zou mogen zien.
+- **Integrity**: Een aanvaller kan bestanden veranderen die hij niet zou mogen aanpassen.
 
 ### Kwaadaardige programma's
-Kwaadaardige programma's (malware) kunnen alle drie de delen van de CIA driehoek raken, afhankelijk van het soort.
+Kwaadaardige programma's heten **malware**. Het besturingssysteem helpt je beschermen: het vraagt toestemming voordat een programma iets aan het systeem verandert, en het houdt programma's zo veel mogelijk van elkaar gescheiden. Snel updaten blijft belangrijk, want malware gebruikt vaak bekende lekken.
 
-- **Trojaans paard**: Lijkt een normaal programma, maar geeft de aanvaller stiekem toegang tot je computer. Hij kan dan je bestanden lezen en veranderen. Dat raakt de vertrouwelijkheid en integriteit.
-- **Ransomware**: Versleutelt al je bestanden, zodat ze onleesbaar worden. De aanvaller vraagt losgeld (*ransom*) voor de sleutel om ze terug te krijgen. Dat raakt de beschikbaarheid.
-
-> [!security] De beste bescherming tegen ransomware is een goede backup die niet aan je computer vastzit. Dan kun je je bestanden terugzetten zonder te betalen.
+Welke soorten er zijn en hoe je jezelf beschermt, lees je in [Malware](#s-malware).
 
 ## Quiz
-> [!vraag] Waar staan de drie letters van de CIA driehoek voor?
-> Confidentiality (alleen de juiste mensen zien het), Integrity (niemand verandert het ongemerkt) en Availability (het werkt als je het nodig hebt).
+> [!vraag] Wat betekent least privilege?
+> Iedereen krijgt alleen toegang tot wat nodig is, en niet meer.
 
 > [!vraag] Noem de drie soorten authenticatie.
 > Iets wat je weet (wachtwoord), iets wat je bent (vingerafdruk) en iets wat je hebt (je telefoon).
 
-> [!vraag] Wat doet ransomware?
-> Het versleutelt al je bestanden en de aanvaller vraagt losgeld om ze terug te krijgen.
+> [!vraag] Wat doet een besturingssysteem?
+> Het zit tussen de hardware en je programma's in en bepaalt hoe programma's de hardware mogen gebruiken.
 
 ---
 vak: Besturingssystemen
@@ -3324,7 +3234,7 @@ C:\Users\Jamie>dir /a
 ...
 ```
 
-Verborgen betekent niet geheim. Windows laat die bestanden alleen standaard niet zien, zodat je er niet per ongeluk aan zit.
+==Verborgen betekent niet geheim.== Windows laat die bestanden alleen standaard niet zien, zodat je er niet per ongeluk aan zit.
 
 - `dir`: De bestanden en mappen in deze map laten zien.
 - `dir /a`: Alles laten zien, ook verborgen bestanden en mappen.
@@ -3354,7 +3264,7 @@ Goed gevonden! Je volgende taak: zoek uit op welk systeem je werkt.
 ```
 
 ## Wie ben ik? (whoami)
-Een van de eerste dingen die je op een systeem controleert: met welk account ben je ingelogd? Elk account heeft andere rechten, dus dit bepaalt wat je kunt doen. Het commando is hetzelfde als in Linux.
+Een van de eerste dingen die je op een systeem controleert: ==met welk account ben je ingelogd?== Elk account heeft andere rechten, dus dit bepaalt wat je kunt doen. Het commando is hetzelfde als in Linux.
 
 ```
 C:\Users\Jamie>whoami
@@ -3523,7 +3433,7 @@ Voordat je het bureaublad ziet, moet je bewijzen wie je bent: *authenticatie*. J
 - **Standaard**: Voor dagelijks gebruik: programma's gebruiken en je eigen instellingen aanpassen, maar niets aan het hele systeem veranderen.
 - **Administrator**: Volledige controle: software installeren, instellingen van het systeem aanpassen en gebruikers beheren.
 
-In cybersecurity werk je zo veel mogelijk met een standaardaccount. Krijgt een aanvaller toegang tot een administratoraccount, dan kan hij alles op de computer.
+In cybersecurity ==werk je zo veel mogelijk met een standaard account==. Krijgt een aanvaller toegang tot een administrator account, dan kan hij alles op de computer.
 
 Je kunt het vergelijken met een vliegveld: het inlogscherm is de beveiligingscontrole, het bureaublad is de vertrekhal waar alles begint.
 
@@ -3552,7 +3462,7 @@ In Instellingen staat onder **Systeem > Info** (in het Engels *About*) een overz
 Snel de versie van Windows zien kan ook: druk op Windows toets + R, typ `winver` en druk op Enter.
 
 ## Software bijwerken
-Updates houden je computer veilig en stabiel. Ze bevatten vaak beveiligingspatches, verbeteringen in snelheid en oplossingen voor fouten. Veel aanvallen gebruiken lekken waarvoor al lang een update bestaat, dus bijwerken is een van de belangrijkste dingen die je kunt doen.
+Updates houden je computer veilig en stabiel. Ze bevatten vaak beveiligingspatches, verbeteringen in snelheid en oplossingen voor fouten. ==Veel aanvallen gebruiken lekken waarvoor al lang een update bestaat==, dus bijwerken is een van de belangrijkste dingen die je kunt doen.
 
 **Windows Update** werkt Windows zelf bij, en ook een deel van de ingebouwde programma's en de beveiliging. Je vindt het in Instellingen. Afhankelijk van de instellingen installeert het updates vanzelf.
 
@@ -3574,15 +3484,20 @@ In beide pas je onder andere het scherm en geluid aan, beheer je gebruikersaccou
 ## Taakbeheer
 Met Taakbeheer (*Task Manager*) zie je live wat er op je computer gebeurt: welke programma's en processen draaien en hoeveel CPU en geheugen ze gebruiken. Je opent het snel met Ctrl + Shift + Esc. Het is de Windows versie van `ps` en `top` in Linux.
 
-Taakbeheer heeft vijf tabbladen:
+In Windows 10 en 11 heeft Taakbeheer zeven tabbladen:
 
 - **Processen**: De programma's en achtergrondprocessen die nu draaien, en wat ze gebruiken.
 - **Prestaties**: Grafieken van de CPU, het geheugen, de schijf en het netwerk.
+- **App geschiedenis**: Hoeveel CPU en netwerk apps de afgelopen tijd hebben gebruikt.
+- **Opstart apps**: Welke programma's vanzelf starten als je inlogt. Je kunt ze hier uitzetten.
 - **Gebruikers**: Wie er is ingelogd en wat elke gebruiker gebruikt.
 - **Details**: Een technischer overzicht van alle processen, met hun PID.
 - **Services**: Alle Windows services en of ze draaien of gestopt zijn.
 
 Hangt een programma, dan selecteer je het bij Processen en klik je op **Taak beëindigen**. Dat is hetzelfde als `kill` in Linux.
+
+> [!security]
+> Kijk bij Opstart apps of er iets tussen staat dat je niet kent. Malware zet zichzelf daar soms bij, zodat het na elke herstart weer draait.
 
 ## Windows beveiliging
 Windows heeft ingebouwde beveiliging tegen malware, onveilige programma's en ongewenst netwerkverkeer. Die staat standaard aan. De app **Windows beveiliging** is het dashboard waarin je alles bekijkt en instelt. Het bestaat uit vier delen:
@@ -3667,7 +3582,7 @@ Met `crontab -e` bewerk je je eigen crontab. De eerste keer kies je een editor, 
 
 Het schema is in het begin lastig te lezen. Met [Crontab Guru](https://crontab.guru/) zie je in gewone taal wanneer een regel draait, en met [Crontab Generator](https://crontab-generator.org/) klik je een regel in elkaar.
 
-In cybersecurity is cron interessant omdat aanvallers het gebruiken om hun programma steeds opnieuw te laten starten. Bij een onderzoek check je daarom altijd de crontabs.
+In cybersecurity is cron interessant omdat ==aanvallers het gebruiken om hun programma steeds opnieuw te laten starten==. Bij een onderzoek check je daarom altijd de crontabs.
 
 ## Software installeren (apt)
 Op Ubuntu installeer je software met `apt`, de package manager. Programma's komen uit een *repository*: een online verzameling packages. Ontwikkelaars sturen hun software in, en na goedkeuring kan iedereen het installeren. Ubuntu heeft zijn eigen repositories, maar je kunt er ook die van anderen bij zetten.
@@ -3727,7 +3642,7 @@ Verwijderen gaat andersom: verwijder het bestand uit `/etc/apt/sources.list.d/` 
 - **GPG sleutel**: Een digitale handtekening waarmee je controleert dat software echt van de ontwikkelaar komt.
 - **PPA**: Personal Package Archive: een repository van een persoon of klein team, toe te voegen met `add-apt-repository`.
 
-> [!let op] In oudere uitleg zie je `apt-key add`. Dat werkt nog maar is verouderd, omdat een sleutel dan voor alle repositories geldt. Met `signed-by` hoort een sleutel bij één repository.
+> [!let op] In oudere uitleg zie je `apt-key add`. Gebruik dat niet meer: een sleutel geldt dan voor alle repositories. In de nieuwste versies van Debian en Ubuntu is het commando weggehaald. Met `signed-by` hoort een sleutel bij één repository.
 
 ## Quiz
 > [!vraag] Waarvoor gebruik je cron?
@@ -3798,7 +3713,7 @@ Saving to: 'script.sh'
 Het bestand komt in de map waar je nu staat.
 
 ## Bestanden kopiëren tussen computers (scp)
-`scp` (secure copy) werkt zoals `cp`, maar dan tussen twee computers. Het gebruikt SSH, dus je moet inloggen en alles gaat versleuteld over het netwerk.
+`scp` (secure copy) werkt zoals `cp`, maar dan tussen twee computers. Het gebruikt SSH, dus je moet inloggen en ==alles gaat versleuteld over het netwerk==.
 
 Net als bij `cp` geef je eerst de bron en dan de bestemming:
 
@@ -3883,20 +3798,21 @@ Met `top` zie je de processen live. De lijst ververst zich steeds vanzelf, zodat
 ### Processen stoppen (kill)
 Met `kill` en de PID stop je een proces. Om PID 1337 te stoppen typ je `kill 1337`.
 
-Eigenlijk stuurt `kill` een signaal naar het proces. Het signaal bepaalt hoe netjes het proces stopt:
+Eigenlijk stuurt `kill` ==een signaal naar het proces==. Het signaal bepaalt hoe netjes het proces stopt:
 
 - **SIGTERM**: Stop, maar ruim eerst netjes op. Dit is wat `kill` standaard stuurt.
 - **SIGKILL**: Stop meteen, zonder op te ruimen. Gebruik je met `kill -9 1337` als een proces niet wil stoppen.
 - **SIGSTOP**: Pauzeer het proces, zonder het te stoppen.
 
 ### Hoe processen starten
-Het besturingssysteem verdeelt de computer met *namespaces* in stukken, als de punten van een taart. Elk proces krijgt een deel van de CPU en het geheugen. Processen zien alleen andere processen in dezelfde namespace. Dat is goed voor de veiligheid, omdat processen zo van elkaar gescheiden zijn.
+Linux kan processen van elkaar scheiden met *namespaces*. Een namespace bepaalt ==wat een proces kan zien==: alleen de processen in dezelfde namespace. Hoeveel CPU en geheugen een proces mag gebruiken, regel je met *cgroups*. Containers zoals Docker gebruiken allebei.
 
 Als de computer opstart, start eerst het initproces. Op Ubuntu is dat `systemd`, met PID 1. Het zit tussen het besturingssysteem en de gebruiker in en beheert de andere processen.
 
 Elk programma dat je daarna start, is een *child process* (kindproces) van `systemd`. Het draait als eigen proces met een eigen PID, maar `systemd` houdt er toezicht op.
 
-- **Namespace**: Een afgeschermd deel van het systeem met eigen processen en middelen.
+- **Namespace**: Bepaalt wat een proces van het systeem kan zien.
+- **Cgroup**: Bepaalt hoeveel CPU en geheugen een groep processen mag gebruiken.
 - **systemd**: Het eerste proces na het opstarten, dat alle andere processen beheert.
 - **Child process**: Een proces dat door een ander proces is gestart.
 
@@ -3977,7 +3893,7 @@ Servers staan meestal niet naast je, maar ergens in een datacenter of in de clou
 - Met SSH bedien je een andere computer via het netwerk, alsof je ervoor zit. Alles gaat via de command line.
 - De verbinding is versleuteld: wachtwoorden en commando's zijn onderweg niet te lezen voor anderen.
 - Om in te loggen heb je het IP adres van de computer nodig en een gebruikersnaam en wachtwoord van een account dat daar bestaat.
-- Na het inloggen draait elk commando op de andere computer, niet op je eigen. Aan de prompt zie je waar je zit.
+- Na het inloggen ==draait elk commando op de andere computer==, niet op je eigen. Aan de prompt zie je waar je zit.
 - In cybersecurity gebruik je SSH overal: om servers te beheren, om in te loggen op oefenmachines in een CTF en om te controleren of een server goed beveiligd is.
 
 ## Begrippen
@@ -4102,7 +4018,7 @@ In cybersecurity zijn vooral `/etc` (instellingen en gebruikers), `/var/log` (wa
 vak: Besturingssystemen 
 datum: 2026-12-11
 titel: Linux CLI Basics 1
-labels: Linux, Terminal, Bash, Commando's
+labels: Linux, Terminal, Bash, Commando's, pwd, whoami, uname, ls, find, cd, df, cat
 
 ## In het kort
 In cybersecurity zit Linux overal: op servers, in securitytools en in hacking omgevingen. Maar voordat je iets kunt verdedigen of onderzoeken, moet je eerst weten hoe je je door Linux beweegt met de command line (CLI).
@@ -4127,7 +4043,7 @@ $ pwd
 ```
 
 ## Wie ben ik?
-Met `whoami` zie je met welke gebruiker je bent ingelogd. Bij een onderzoek of CTF is dit vaak het eerste wat je checkt: ben je een gewone gebruiker of `root`?
+Met `whoami` zie je met welke gebruiker je bent ingelogd. Bij een onderzoek of CTF is dit vaak het eerste wat je checkt: ben je een gewone gebruiker of `root`? ==Root mag alles== op het systeem.
 
 ```bash
 $ whoami
@@ -4201,6 +4117,9 @@ mission_brief.txt
 
 - `cd ~`: Terug naar je thuismap.
 - `cd ..`: Eén map omhoog.
+
+> [!tip]
+> Druk op Tab terwijl je een naam typt, dan vult de terminal hem aan. Dat is sneller en je maakt minder typefouten.
 
 ## Hoeveel ruimte is er nog?
 Met `df -h` zie je hoe vol de schijven zijn. Handig voordat je grote tools draait of logbestanden gaat bekijken. De `-h` staat voor *human readable*: je ziet `2G` of `500M` in plaats van lange getallen in bytes.
