@@ -3320,6 +3320,133 @@ Het wachtwoord staat soms ergens anders in hetzelfde bestand, bijvoorbeeld in de
 > Met `strings` zie je soms een bestandsnaam die niet in een foto hoort. Met `binwalk` zie je welk bestand erin zit en waar het begint.
 
 ---
+vak: Cyber Security
+datum: 2026-12-30
+titel: Living Off the Land (LOTL)
+labels: Cyber Security, LOTL, Living Off the Land, LOLBin, LOLBAS, GTFOBins, Fileless malware, PowerShell, CMD, certutil, rundll32, Scheduled Tasks, Antivirus, EDR, Detectie, SOC, ClickFix, CAPTCHA, Phishing, Sysmon, Event ID, Base64, UTF-16LE, CyberChef, IEX, Defangen
+
+## In het kort
+Bij **Living Off the Land** (LOTL) gebruikt een aanvaller ==programma's die al op de computer staan== in plaats van eigen malware. Er komt vaak geen verdacht bestand bij, dus een antivirus ziet het makkelijk over het hoofd.
+
+De naam betekent letterlijk "leven van het land": je neemt niks mee en gebruikt wat er al is.
+
+## LOLBins
+Een programma dat je zo kunt misbruiken heet een **LOLBin** (*Living Off the Land Binary*). Het is geen malware. Systeembeheerders gebruiken deze programma's elke dag. Bekende voorbeelden in Windows:
+- **PowerShell**: Commando's en scripts uitvoeren. Een aanvaller kan er ook code mee downloaden en starten.
+- **CMD**: De Command Prompt, waarmee je andere programma's start.
+- **certutil**: Bedoeld voor certificaten, maar kan ook bestanden downloaden.
+- **rundll32**: Voert code uit een DLL bestand uit, dus ook uit een kwaadaardige DLL.
+- **Scheduled Tasks**: Start programma's op een vast moment. Zo kan een aanvaller na een herstart terugkomen.
+
+Een aanvaller gebruikt ze om code uit te voeren, om naar andere computers in het netwerk te gaan of om data te stelen.
+
+### Lijsten met LOLBins
+- **LOLBAS**: Lijst voor Windows, met per programma hoe het misbruikt kan worden.
+- **GTFOBins**: Dezelfde soort lijst voor Linux en andere Unix systemen.
+
+Je hoeft ze niet uit je hoofd te leren. Zie je een programma iets vreemds doen, dan zoek je het daar op.
+
+## Waarom het zo goed werkt
+- **Vertrouwd**: De programma's hebben een digitale handtekening van Microsoft. Daardoor lijken ze veilig.
+- **Geen bekend slecht bestand**: Een klassieke antivirus vergelijkt bestanden met een lijst van bekende malware. Een normaal programma staat daar niet op.
+- **Valt niet op**: Het lijkt op het gewone werk van een systeembeheerder.
+- **Weinig sporen**: Er is vaak geen nieuw bestand om te onderzoeken. Draait de code alleen in het geheugen, dan heet dat **fileless malware**.
+
+> [!let op]
+> Een digitale handtekening bewijst van wie een programma komt en dat het niet is aangepast. Ze zegt niks over ==wat iemand ermee doet==.
+
+## Hoe je het herkent
+LOTL is lastig te zien, maar niet onzichtbaar. Je stelt alleen een andere vraag:
+- **Niet**: Is dit bestand slecht?
+- **Wel**: Wordt dit normale programma op een vreemde manier gebruikt?
+
+Let daarbij op:
+- **Welk programma het startte**: Word dat PowerShell opent is verdacht. Een document hoort dat bijna nooit te doen.
+- **De opdracht**: `certutil` met een webadres erachter, of PowerShell met een lange reeks Base64.
+- **De gebruiker**: Iemand van de administratie die ineens PowerShell gebruikt.
+- **Het tijdstip**: Beheerwerk midden in de nacht, terwijl niemand werkt.
+- **Het netwerk**: Een programma dat normaal geen internet nodig heeft, maar wel verbinding maakt.
+
+Eén zo'n teken bewijst nog niks. Zie je er meer tegelijk, dan is het tijd om verder te zoeken.
+
+### Waar je het terugvindt
+In Windows staan deze gebeurtenissen in de logs:
+- **Event ID 4688**: Er is een programma gestart. Staat niet altijd aan, en de hele opdracht zie je pas als je dat apart inschakelt.
+- **Event ID 4104**: De inhoud van een PowerShell script.
+- **Sysmon Event ID 1**: Er is een programma gestart, met de opdracht en het programma dat het startte. Sysmon moet je eerst installeren.
+- **Sysmon Event ID 3**: Een programma heeft verbinding gemaakt met het netwerk.
+
+Een [SIEM](#s-siem-basics) verzamelt deze logs van alle computers, zodat je ze samen kunt doorzoeken.
+
+## Voorbeeld: ClickFix
+Een aanval met LOTL begint vaak met [phishing](#s-osint). Bij **ClickFix** krijg je een nep CAPTCHA te zien en ==voer je de opdracht van de aanvaller zelf uit==:
+1. Je krijgt een mail met een link naar een website die echt lijkt.
+2. Daar klik je op "Ik ben geen robot". Op dat moment zet de website stiekem een PowerShell opdracht op je klembord.
+3. De website vraagt je om **Windows + R** te drukken, te plakken met **Ctrl + V** en op **Enter** te drukken.
+4. Windows voert de opdracht uit, met jouw rechten.
+
+Er zit geen bijlage bij en er wordt geen lek misbruikt. Daardoor hebben een mailfilter en een antivirus weinig om op te reageren. Werk je elke dag met een administrator account, dan kan de aanvaller ook meer.
+
+> [!security]
+> Een echte CAPTCHA vraagt je nooit om iets te plakken in Uitvoeren, CMD of PowerShell. Vraagt een website dat wel, sluit hem dan. Heb je het al gedaan, haal de computer dan van het netwerk en meld het meteen.
+
+### De opdracht onderzoeken
+In de logs van Sysmon zoek je twee gebeurtenissen die bij elkaar horen:
+- **Event ID 1**: PowerShell is gestart. Je ziet de hele opdracht en welk programma het startte.
+- **Event ID 3**: Hetzelfde proces maakt verbinding. Je ziet het IP adres en de poort.
+
+Aan de **ProcessGuid** zie je dat het om hetzelfde proces gaat. Hier let je op:
+- `explorer.exe`: Dit programma startte PowerShell. Dat is normaal als iemand PowerShell zelf opent, maar het gebeurt ook bij Windows + R.
+- `-enc` of `-EncodedCommand`: De opdracht staat in Base64, zodat je hem niet meteen kunt lezen.
+- `-w hidden`: Het venster is verborgen, dus de gebruiker ziet niks.
+- `-nop`: PowerShell slaat het profiel met eigen instellingen over. Los is dit niet verdacht, samen met de rest wel.
+
+> [!let op]
+> Event ID 3 bewijst dat er verbinding is gemaakt. Of het script daarna echt is uitgevoerd, zie je bijvoorbeeld in Event ID 4104.
+
+### Base64 terug naar tekst
+[Base64](#s-wireshark--inloggegevens-in-een-request) is geen encryption, dus je kunt het gewoon teruglezen. PowerShell gebruikt daarbij **UTF-16LE**: elke gewone letter krijgt een lege byte erachter. Daardoor zie je veel hoofdletters A:
+
+```
+dwBoAG8AYQBtAGkA
+```
+
+Hier staat `whoami`. In **CyberChef** zet je het zo om:
+1. Kies **From Base64**.
+2. Kies daarna **Decode text** met **UTF-16LE (1200)**.
+
+Je leest de opdracht dan alleen, je voert hem niet uit. In een kwaadaardige opdracht zie je vaak deze twee samen:
+- `DownloadString`: Haalt tekst op van een website, hier een script.
+- `IEX`: Kort voor `Invoke-Expression`. Voert die tekst meteen uit.
+
+Het script wordt zo ==nooit als bestand opgeslagen==. Het draait alleen in het geheugen, en dat is dus fileless malware.
+
+> [!tip]
+> Schrijf een gevaarlijk adres in een verslag altijd zo op dat niemand erop kan klikken, bijvoorbeeld `hxxp://203.0.113[.]25`. Dat heet **defangen**.
+
+## Wat je ertegen doet
+Je kunt deze programma's niet zomaar verwijderen, want Windows en systeembeheerders hebben ze nodig. Dit helpt wel:
+1. Geef gebruikers alleen de rechten die ze nodig hebben.
+2. Blokkeer programma's voor mensen die ze niet gebruiken, bijvoorbeeld met **AppLocker**.
+3. Zet de logs voor PowerShell en gestarte programma's aan.
+4. Gebruik **EDR** (*Endpoint Detection and Response*). Dat kijkt naar gedrag en niet alleen naar bestanden.
+5. Weet wat normaal is in je netwerk, dan valt iets vreemds sneller op.
+6. Leer mensen dat ze nooit een opdracht van een website moeten plakken en uitvoeren.
+
+> [!tip]
+> Geen melding van je antivirus betekent niet dat er niks gebeurd is. Kijk bij een onderzoek dus ook altijd in de logs.
+
+## Quiz
+> [!vraag] Wat is Living Off the Land?
+> Een aanval met programma's die al op de computer staan, zoals PowerShell, in plaats van met eigen malware.
+
+> [!vraag] Waarom mist een klassieke antivirus deze aanvallen vaak?
+> Die zoekt naar bekende slechte bestanden. Hier worden normale, vertrouwde programma's misbruikt.
+
+> [!vraag] Hoe werkt ClickFix?
+> Een nep CAPTCHA zet een opdracht op je klembord en vraagt je om die te plakken en uit te voeren. Je start de aanval dus zelf.
+
+---
 vak: HTML
 datum: 2026-12-10
 titel: De basis van HTML
