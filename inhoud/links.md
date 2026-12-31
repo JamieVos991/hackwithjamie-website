@@ -44,4 +44,5 @@ onderwerp: Cryptography
 
 ---
 onderwerp: Data
+- [CyberChef](https://gchq.github.io/CyberChef/) Tekst en data omzetten door stappen onder elkaar te zetten, zoals Base64 decoderen, hex omrekenen en hashes maken.
 - [ASCII, Hex, Binary en Decimal Converter](https://www.rapidtables.com/convert/number/ascii-hex-bin-dec-converter.html) Tekst omrekenen naar hexadecimaal, binair, decimaal en Base64, en weer terug.
