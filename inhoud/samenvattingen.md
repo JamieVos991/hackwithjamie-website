@@ -2273,6 +2273,147 @@ Je herkent het aan een paar dingen:
 > Het is geen encryption. Iedereen kan het zonder key of wachtwoord weer leesbaar maken.
 
 ---
+vak: Netwerken
+datum: 2026-12-31
+titel: Nmap Basics
+labels: Netwerken, Nmap, Port scanning, Poorten, TCP, UDP, Firewall, Netcat, nc, curl, Banner grabbing, Port knocking, Versies, CVE, Pentest, Cyber Security
+
+## In het kort
+**Nmap** (*Network Mapper*) laat zien ==welke poorten op een computer openstaan== en welk programma erachter draait. Dat heet **port scanning**. Een pentester begint hier vaak mee, en een beheerder controleert er zijn eigen netwerk mee.
+
+Vergelijk het met een flat: je klopt op elke deur en kijkt waar iemand opendoet. Wat een poort precies is, lees je in [Client-Server Basics](#s-client-server-basics--poort).
+
+> [!security]
+> Scan alleen computers die van jou zijn of waar je toestemming voor hebt. Een scan valt op in de logs en kan zonder toestemming strafbaar zijn.
+
+## De eerste scan
+Geef Nmap een IP adres en hij controleert de ==1000 meest gebruikte TCP poorten==:
+
+```
+nmap 192.168.1.25
+```
+
+Je krijgt een lijst met wat hij gevonden heeft:
+
+```
+PORT     STATE    SERVICE
+22/tcp   open     ssh
+80/tcp   open     http
+3000/tcp open     ppp
+8080/tcp open     http-proxy
+```
+
+- **PORT**: Het nummer van de poort en het protocol.
+- **STATE**: Of de poort openstaat.
+- **SERVICE**: Een gok op basis van het nummer. Op poort 3000 draait bijvoorbeeld vaak een website, terwijl Nmap `ppp` zegt.
+
+### Wat STATE betekent
+- **open**: Er luistert een programma op deze poort.
+- **closed**: De computer antwoordt, maar er luistert niks.
+- **filtered**: Nmap kan niet zien of de poort open is. Meestal houdt een [firewall](#s-port-forwarding-firewalls) het tegen.
+- **open|filtered**: Er kwam geen antwoord. De poort kan open zijn of geblokkeerd. Dit zie je vaak bij UDP.
+
+## Zelf poorten kiezen
+Een programma kan ook op een ongewone poort draaien. Die mis je met een gewone scan.
+- `-p 8080`: Alleen deze poort.
+- `-p 22,80,443`: Meerdere losse poorten.
+- `-p 1-1000`: Een reeks poorten.
+- `-p-`: Alle poorten, van 1 tot en met 65535. Dit duurt langer.
+
+> [!tip]
+> Begin met een gewone scan, dan heb je snel een beeld. Laat daarna `-p-` lopen terwijl je de eerste resultaten bekijkt.
+
+## Welk programma en welke versie?
+Met `-sV` stelt Nmap elke open poort een paar vragen. Zo zie je wat er echt draait:
+
+```
+nmap -sV -p 22 192.168.1.25
+```
+
+```
+PORT   STATE SERVICE VERSION
+22/tcp open  ssh     OpenSSH 8.9p1 Ubuntu
+```
+
+De versie is belangrijk. Je kunt ermee opzoeken of er een **CVE** is, een bekend lek met een eigen nummer. Een aanvaller zoekt zo een ingang, een beheerder ziet zo wat een update nodig heeft.
+
+> [!let op]
+> Een oude versie bewijst nog niet dat een lek werkt. Sommige makers repareren het lek zonder het versienummer te veranderen.
+
+## Banner grabbing
+Sommige programma's vertellen meteen wie ze zijn zodra je verbinding maakt. Die tekst heet een **banner**. Met **Netcat** (`nc`) maak je zelf verbinding en lees je wat er terugkomt:
+
+```
+nc 192.168.1.25 22
+```
+
+```
+SSH-2.0-OpenSSH_8.9p1 Ubuntu-3
+```
+
+Met `Ctrl + C` sluit je de verbinding. Komt er niks terug, dan wacht het programma misschien tot jij iets stuurt. Bij een website gebruik je daarom `curl`:
+
+```
+curl http://192.168.1.25
+```
+
+Je ziet dan de HTML van de pagina. Kijk ook naar de comments, want daar blijft soms informatie in staan die niet voor bezoekers bedoeld is.
+
+## UDP scannen
+Een gewone scan kijkt alleen naar TCP. Voor [UDP](#s-udp) gebruik je `-sU`, en daar heb je `sudo` voor nodig:
+
+```
+sudo nmap -sU -sV -sC -p 53 192.168.1.25
+```
+
+- `-sU`: Scan UDP poorten.
+- `-sV`: Zoek de versie op.
+- `-sC`: Voer de standaard scripts van Nmap uit. Die halen extra informatie op.
+
+UDP heeft geen [handshake](#s-tcp--three-way-handshake). Een open poort zegt daarom vaak niks terug:
+- **Er komt een antwoord**: De poort is open.
+- **De computer meldt dat de poort onbereikbaar is**: De poort is dicht.
+- **Er komt niks terug**: Nmap weet het niet en zegt `open|filtered`.
+
+Een UDP scan is dus ==langzamer en minder zeker==. Scan daarom liever een paar poorten dan allemaal.
+
+## Port knocking
+Bij **port knocking** houdt een firewall een poort dicht tot je ==in de juiste volgorde op andere poorten klopt==. Daarna gaat de poort meestal alleen voor jouw IP adres open.
+
+Is de volgorde 7000, 8000 en 9000, dan klop je zo:
+
+```
+nmap -Pn -n -p 7000 192.168.1.25 && nmap -Pn -n -p 8000 192.168.1.25 && nmap -Pn -n -p 9000 192.168.1.25
+```
+
+- `&&`: Start de volgende scan pas als de vorige goed is afgelopen. Zo blijft de volgorde kloppen.
+- `-Pn`: Controleer niet eerst of de computer aanstaat.
+- `-n`: Zoek geen namen op via DNS.
+
+De laatste twee maken de scan sneller. Dat is nodig, want je hebt vaak maar een paar seconden voor de hele reeks. Scan daarna de verborgen poort opnieuw om te zien of hij `open` is.
+
+> [!let op]
+> Port knocking verstopt een poort, maar beveiligt het programma erachter niet. Wie het netwerkverkeer kan meelezen, ziet de volgorde ook. Een goede login blijft dus nodig.
+
+## Een vaste volgorde
+1. Doe een gewone scan om te zien wat er openstaat.
+2. Scan alle TCP poorten met `-p-`.
+3. Zoek met `-sV` de versies op.
+4. Bekijk elk programma zelf, met je browser, `curl` of `nc`.
+5. Scan UDP poorten die belangrijk zijn of waar je een hint over hebt.
+6. Schrijf alles op. Met `-oN scan.txt` slaat Nmap de uitkomst op in een bestand.
+
+## Quiz
+> [!vraag] Wat is het verschil tussen `closed` en `filtered`?
+> Bij `closed` antwoordt de computer, maar luistert er niks. Bij `filtered` kan Nmap het niet zien, meestal door een firewall.
+
+> [!vraag] Waarom gebruik je `-sV`?
+> Zonder `-sV` gokt Nmap het programma op basis van het poortnummer. Met `-sV` zie je welk programma en welke versie er echt draait.
+
+> [!vraag] Waarom is een UDP scan minder zeker dan een TCP scan?
+> UDP heeft geen handshake. Komt er geen antwoord, dan kan de poort open zijn of geblokkeerd.
+
+---
 vak: Cyber Security
 datum: 2026-12-24
 titel: OSINT
@@ -3323,7 +3464,7 @@ Het wachtwoord staat soms ergens anders in hetzelfde bestand, bijvoorbeeld in de
 vak: Cyber Security
 datum: 2026-12-30
 titel: Living Off the Land (LOTL)
-labels: Cyber Security, LOTL, Living Off the Land, LOLBin, LOLBAS, GTFOBins, Fileless malware, PowerShell, CMD, certutil, rundll32, Scheduled Tasks, Antivirus, EDR, Detectie, SOC, ClickFix, CAPTCHA, Phishing, Sysmon, Event ID, Base64, UTF-16LE, CyberChef, IEX, Defangen
+labels: Cyber Security, LOTL, Living Off the Land, LOLBin, LOLBAS, GTFOBins, Fileless malware, PowerShell, CMD, certutil, bitsadmin, curl, mshta, rundll32, Scheduled Tasks, Antivirus, EDR, Detectie, SOC, ClickFix, CAPTCHA, Phishing, Sysmon, Event ID, Base64, UTF-16LE, CyberChef, IEX, Defangen
 
 ## In het kort
 Bij **Living Off the Land** (LOTL) gebruikt een aanvaller ==programma's die al op de computer staan== in plaats van eigen malware. Er komt vaak geen verdacht bestand bij, dus een antivirus ziet het makkelijk over het hoofd.
@@ -3375,6 +3516,7 @@ In Windows staan deze gebeurtenissen in de logs:
 - **Event ID 4104**: De inhoud van een PowerShell script.
 - **Sysmon Event ID 1**: Er is een programma gestart, met de opdracht en het programma dat het startte. Sysmon moet je eerst installeren.
 - **Sysmon Event ID 3**: Een programma heeft verbinding gemaakt met het netwerk.
+- **Sysmon Event ID 11**: Een programma heeft een bestand aangemaakt of overschreven.
 
 Een [SIEM](#s-siem-basics) verzamelt deze logs van alle computers, zodat je ze samen kunt doorzoeken.
 
@@ -3424,6 +3566,31 @@ Het script wordt zo ==nooit als bestand opgeslagen==. Het draait alleen in het g
 > [!tip]
 > Schrijf een gevaarlijk adres in een verslag altijd zo op dat niemand erop kan klikken, bijvoorbeeld `hxxp://203.0.113[.]25`. Dat heet **defangen**.
 
+## Bestanden downloaden met LOLBins
+Het eerste script van een aanval is vaak klein. Het heeft maar één taak: ==de echte malware ophalen==. Dat heet de **second stage**. Ook daarvoor gebruikt een aanvaller programma's die al in Windows zitten:
+- `certutil.exe`: Bedoeld voor certificaten. Met de optie `-urlcache` haalt het ook een bestand van een webadres op.
+- `bitsadmin.exe`: Beheert downloads op de achtergrond, zoals die van Windows Update. Je kunt er ook zelf een download mee starten.
+- `curl.exe`: Een gewoon programma om bestanden te downloaden. Zit standaard in Windows 10 en 11.
+- `mshta.exe`: Opent HTML Applications (HTA). Het kan zo'n bestand direct vanaf een webadres uitvoeren.
+
+### De download onderzoeken
+Een download laat in Sysmon drie gebeurtenissen achter. Samen vertellen ze het hele verhaal:
+1. **Event ID 1**: Het programma start. Kijk naar de opdracht, het webadres en welk programma het startte.
+2. **Event ID 3**: Hetzelfde proces maakt verbinding. Vergelijk het IP adres met het adres in de opdracht.
+3. **Event ID 11**: Er is een bestand aangemaakt. Bij **TargetFilename** zie je de naam en de map.
+
+Controleer steeds of de **ProcessGuid** gelijk is. Zoek daarna in Event ID 1 of het nieuwe bestand ook is gestart.
+
+> [!let op]
+> Event ID 11 bewijst dat het bestand op de computer staat, niet dat het is uitgevoerd. Sysmon legt ook alleen vast wat in de instellingen staat, dus een ontbrekende regel zegt niet alles.
+
+### Normaal of verdacht?
+Systeembeheerders gebruiken `certutil` ook echt. Aan de naam alleen zie je dus niks. Kijk naar de ==combinatie==:
+- **Het programma dat het startte**: PowerShell met een verborgen venster is verdacht.
+- **De opdracht**: Er staat een webadres in, terwijl het programma voor certificaten is.
+- **Het adres**: Een los IP adres in plaats van een bekende website.
+- **Het bestand**: Een `.exe` in een map als Temp of Downloads.
+
 ## Wat je ertegen doet
 Je kunt deze programma's niet zomaar verwijderen, want Windows en systeembeheerders hebben ze nodig. Dit helpt wel:
 1. Geef gebruikers alleen de rechten die ze nodig hebben.
@@ -3437,14 +3604,14 @@ Je kunt deze programma's niet zomaar verwijderen, want Windows en systeembeheerd
 > Geen melding van je antivirus betekent niet dat er niks gebeurd is. Kijk bij een onderzoek dus ook altijd in de logs.
 
 ## Quiz
-> [!vraag] Wat is Living Off the Land?
-> Een aanval met programma's die al op de computer staan, zoals PowerShell, in plaats van met eigen malware.
-
 > [!vraag] Waarom mist een klassieke antivirus deze aanvallen vaak?
 > Die zoekt naar bekende slechte bestanden. Hier worden normale, vertrouwde programma's misbruikt.
 
 > [!vraag] Hoe werkt ClickFix?
 > Een nep CAPTCHA zet een opdracht op je klembord en vraagt je om die te plakken en uit te voeren. Je start de aanval dus zelf.
+
+> [!vraag] Hoe zie je dat `certutil` is misbruikt om iets te downloaden?
+> Aan de combinatie: welk programma het startte, een webadres in de opdracht en een onbekend IP adres. In Sysmon kijk je naar Event ID 1, 3 en 11.
 
 ---
 vak: HTML
