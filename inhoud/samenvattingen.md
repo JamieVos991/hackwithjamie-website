@@ -4349,6 +4349,19 @@ Ethernet adapter Ethernet:
 
 Met deze gegevens zie je hoe een computer met het netwerk verbonden is. In Linux doe je dit met `ip a`.
 
+Wil je meer details, gebruik dan `ipconfig /all`. Dan zie je ook het fysieke adres (het MAC adres van de netwerkkaart), de DNS servers en of DHCP aanstaat.
+
+```
+C:\Users\Jamie>ipconfig /all
+   Physical Address. . . . . . . . . : 02-B7-DF-1D-0D-99
+   DHCP Enabled. . . . . . . . . . . : Yes
+   DNS Servers . . . . . . . . . . . : 10.0.0.2
+```
+
+- **Physical Address**: Het MAC adres, een uniek nummer van de netwerkkaart.
+- **DHCP Enabled**: Of de computer zijn IP adres automatisch krijgt van een DHCP server.
+- **DNS Servers**: De servers die domeinnamen omzetten naar IP adressen.
+
 ## Linux en Windows naast elkaar
 - `pwd`: In Windows is dit `cd` zonder iets erachter.
 - `ls`: In Windows is dit `dir`.
@@ -4498,7 +4511,9 @@ TCP    192.168.1.25:52210 10.10.12.34:443     ESTABLISHED  8344
 ```
 
 - `netstat -ano`: Open verbindingen en luisterende poorten, met PID.
+- `netstat -abno`: zoals `-ano`, maar met `-b` zie je ook de naam van het programma achter elke poort (vereist beheerrechten).
 - `ping 10.10.12.34`: Kijken of een ander systeem bereikbaar is.
+- `tracert voorbeeld.nl`: De route naar een doel volgen, router voor router. Handig om te zien waar verkeer vastloopt.
 - `nslookup voorbeeld.nl`: Het IP adres achter een domeinnaam opzoeken.
 
 ## Diensten (services)
